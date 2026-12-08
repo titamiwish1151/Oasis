@@ -88,6 +88,22 @@
   <div class="card stat"><div class="label" id="lblKCashIn">Thu tiền mặt</div><div class="value money" id="kCashIn">0đ</div><div class="small muted" id="subKCashIn">Không gồm chuyển khoản</div></div>
   <div class="card stat"><div class="label" id="lblKUnpaid">Chưa thanh toán</div><div class="value amber money" id="kUnpaid">0đ</div><div class="small muted" id="subKUnpaid">Bill còn mở</div></div>
  </div>
+ <div class="grid" style="margin-top:12px">
+  <div class="card stat" style="grid-column:span 2">
+   <div class="label" id="lblKOutIce">Tổng tiền OUT — Đá</div>
+   <div class="value red money" id="kOutIceDay">0đ</div>
+   <div class="small muted" id="subKOutIceDay">OUT đá đã trả (ngày chọn)</div>
+   <div class="small red" id="subKOutIceMonth" style="margin-top:3px;font-weight:700">Tổng tháng: 0đ</div>
+   <div class="small amber" id="subKOutIcePending" style="margin-top:2px;font-weight:650">Chưa trả (nợ): 0đ</div>
+  </div>
+  <div class="card stat" style="grid-column:span 2">
+   <div class="label" id="lblKOutStock">Tổng tiền OUT — Hàng nhập</div>
+   <div class="value red money" id="kOutStockDay">0đ</div>
+   <div class="small muted" id="subKOutStockDay">OUT hàng nhập đã trả (ngày chọn)</div>
+   <div class="small red" id="subKOutStockMonth" style="margin-top:3px;font-weight:700">Tổng tháng: 0đ</div>
+   <div class="small amber" id="subKOutStockPending" style="margin-top:2px;font-weight:650">Chưa trả (nợ): 0đ</div>
+  </div>
+ </div>
  <div class="section"><h2 id="secUnpaidOut">Công nợ đá & OUT chưa thanh toán</h2><span class="pill warn" id="kUnpaidOutPill">0 khoản</span></div>
  <div class="card" id="unpaidOutList"></div>
  <div class="section">
@@ -182,7 +198,7 @@
    <button type="button" class="btn secondary" id="lblImportBackup" onclick="triggerImportBackup()">Nhập bản sao lưu</button><input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
    <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v47: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ. File JSON đã tải trước đây không tự cập nhật, cần xuất lại bằng v40.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v48: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ. File JSON đã tải trước đây không tự cập nhật, cần xuất lại bằng v40.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -199,7 +215,7 @@
   <div class="small muted" style="margin-top:15px" id="menuFootnote">Lưu ý: các nhóm có dấu * trên menu ảnh (Soft Drinks, Coffee & Tea, Juices, Huda) được đánh dấu đủ điều kiện free drink. Kiểm tra lại chính sách thực tế của quán trước khi sử dụng.</div>
  </div>
 </section>
-<div class="footer" id="footerText">OASIS MANAGEMENT v47 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v48 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 <script>
@@ -213,7 +229,7 @@ const I18N={
     lblKSales:'Tổng bán hàng đã thu',subKSales:'Bill đã thanh toán',
     lblKExpense:'Chi tiền mặt',subKExpense:'OUT đã thanh toán',
     lblKCashIn:'Thu tiền mặt',subKCashIn:'Không gồm chuyển khoản',
-    lblKUnpaid:'Chưa thanh toán',subKUnpaid:'Bill còn mở',
+    lblKUnpaid:'Chưa thanh toán',subKUnpaid:'Bill còn mở',lblKOutIce:'Tổng tiền OUT — Đá',subKOutIceDay:'OUT đá đã trả (ngày chọn)',lblKOutStock:'Tổng tiền OUT — Hàng nhập',subKOutStockDay:'OUT hàng nhập đã trả (ngày chọn)',
     secUnpaidOut:'Công nợ đá & OUT chưa thanh toán',secRecent:'Hoạt động gần đây',btnOpenCashSec:'Mở sổ giao đá',
     secBills:'Bill bán hàng',subBills:'Tạo bill, thêm món sau đó và theo dõi free drink',btnNewBillTab:'＋ Tạo bill',
     searchBillPh:'Tìm mã bill / tên khách...',optBillAll:'Tất cả bill',optBillOpen:'Chưa thanh toán',optBillPaid:'Đã thanh toán',
@@ -248,7 +264,7 @@ const I18N={
     lblKSales:'Collected sales',subKSales:'Paid bills',
     lblKExpense:'Cash expenses',subKExpense:'Paid OUT',
     lblKCashIn:'Cash collected',subKCashIn:'Excludes bank transfer',
-    lblKUnpaid:'Unpaid',subKUnpaid:'Open bills',
+    lblKUnpaid:'Unpaid',subKUnpaid:'Open bills',lblKOutIce:'Total OUT — Ice',subKOutIceDay:'Paid ice OUT (selected date)',lblKOutStock:'Total OUT — Stock In',subKOutStockDay:'Paid stock-in OUT (selected date)',
     secUnpaidOut:'Unpaid ice & OUT payables',secRecent:'Recent activity',btnOpenCashSec:'Open ice & purchases',
     secBills:'Sales bills',subBills:'Create bills, add items later, and track free drinks',btnNewBillTab:'＋ New bill',
     searchBillPh:'Search bill code / guest...',optBillAll:'All bills',optBillOpen:'Unpaid',optBillPaid:'Paid',
@@ -289,7 +305,7 @@ function applyStaticLang(){
   document.getElementById('langVi').classList.toggle('active',lang==='vi');
   document.getElementById('langEn').classList.toggle('active',lang==='en');
   const ids=['subTitle','navHome','navBills','navCash','navStockIn','navBuy','navSettings','secStockIn','subStockIn','btnNewStockIn','stockInNotice','thSiDate','thSiItem','thSiPay','thSiAmt','lblReportDate','btnNewBillHome',
-    'lblKSales','subKSales','lblKExpense','subKExpense','lblKCashIn','subKCashIn','lblKUnpaid','subKUnpaid',
+    'lblKSales','subKSales','lblKExpense','subKExpense','lblKCashIn','subKCashIn','lblKUnpaid','subKUnpaid','lblKOutIce','subKOutIceDay','lblKOutStock','subKOutStockDay',
     'secUnpaidOut','secRecent','secBills','subBills','btnStaffFreeTab','btnNewBillTab','optBillAll','optBillOpen','optBillPaid',
     'secCash','subCash','btnNewCash','btnAllDates','optCashTypeAll','optCashTypeOut','optCashPayAll','optCashPayPending','optCashPayPaid',
     'thDate','thItem','thPay','thAmt','secBuy','subBuy','btnNewBuy','buyFootnote','secSettings','subSettings',
@@ -394,11 +410,25 @@ function renderHome(){
   let mExpStock=(db.stockIns||[]).filter(x=>String(x.paidDate||x.date||'').slice(0,7)===mKey&&x.status==='paid').reduce((s,x)=>s+Number(x.amount||0),0);
   let mExpBuy=(db.purchases||[]).filter(x=>x.done&&String(x.paidDate||today()).slice(0,7)===mKey&&Number(x.paidAmount||0)>0).reduce((s,x)=>s+Number(x.paidAmount||0),0);
   let mExpTotal=mExpIce+mExpStock+mExpBuy;
+  let pendingIceAmt=db.cash.filter(x=>x.type==='out'&&x.status==='pending').reduce((s,x)=>s+Number(x.amount||0),0);
+  let pendingStockAmt=(db.stockIns||[]).filter(x=>x.status==='pending').reduce((s,x)=>s+Number(x.amount||0),0);
   let cin=db.cash.filter(x=>(x.paidDate||x.date)===d&&x.type==='in'&&x.status==='paid'&&x.method==='cash').reduce((s,x)=>s+x.amount,0);
   document.getElementById('kSales').textContent=money(sales);
   document.getElementById('kExpense').textContent=money(exp);
   const subM=document.getElementById('subKExpenseMonth');
   if(subM)subM.textContent=(lang==='en'?`Month ${mKey} total paid OUT: `:`Tổng OUT cả tháng ${mKey}: `)+money(mExpTotal);
+  const elIceDay=document.getElementById('kOutIceDay');
+  const elIceM=document.getElementById('subKOutIceMonth');
+  const elIceP=document.getElementById('subKOutIcePending');
+  const elStockDay=document.getElementById('kOutStockDay');
+  const elStockM=document.getElementById('subKOutStockMonth');
+  const elStockP=document.getElementById('subKOutStockPending');
+  if(elIceDay)elIceDay.textContent=money(expIce);
+  if(elIceM)elIceM.textContent=(lang==='en'?`Month ${mKey} paid: `:`Tháng ${mKey} đã trả: `)+money(mExpIce);
+  if(elIceP)elIceP.textContent=(lang==='en'?`Unpaid balance: `:`Chưa trả (còn nợ): `)+money(pendingIceAmt);
+  if(elStockDay)elStockDay.textContent=money(expStock);
+  if(elStockM)elStockM.textContent=(lang==='en'?`Month ${mKey} paid: `:`Tháng ${mKey} đã trả: `)+money(mExpStock);
+  if(elStockP)elStockP.textContent=(lang==='en'?`Unpaid balance: `:`Chưa trả (còn nợ): `)+money(pendingStockAmt);
   document.getElementById('kCashIn').textContent=money(cashSales(d)+cin);
   document.getElementById('kUnpaid').textContent=money(unpaid);
   let pendingOuts=[
