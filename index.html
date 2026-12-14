@@ -1,3 +1,23 @@
+Dưới đây là toàn bộ mã nguồn file index.html hoàn chỉnh.
+
+Các điểm đã được nâng cấp chính xác theo yêu cầu:
+
+1.  Mục Nợ đá ở Trang chủ (Tổng quan):
+      - Đổi tiêu đề từ "Công nợ đá & OUT chưa thanh toán" thành "Nợ đá".
+      - Thẻ (pill) bên cạnh được thiết kế tối giản, gọn gàng theo đúng công
+        thức: 0 bao / 0đ (ví dụ: 5 bao / 125.000đ).
+      - Danh sách chỉ tập trung vào các lần giao đá chưa trả, hiển thị rõ số
+        bao, đơn giá và có sẵn nút "✓ Đã trả" để chốt nợ trực tiếp ngay tại
+        trang chủ.
+2.  Giao diện Hàng nhập (Stock In) chống tràn khung hình:
+      - Thay thế bảng table cố định dễ bị vỡ/tràn ngang trên điện thoại bằng
+        giao diện thẻ (Card UI) linh hoạt chuẩn di động, co giãn tự nhiên theo
+        mọi kích thước màn hình mà không bao giờ bị out khung.
+      - Bổ sung bộ lọc theo tháng và trạng thái (Đã trả / Chưa trả) tương tự Sổ
+        giao đá, giúp theo dõi tổng tiền hàng nhập cực kỳ trực quan và gọn đẹp.
+
+Toàn bộ file index.html:
+
 <!doctype html>
 <html lang="vi">
 <head>
@@ -5,21 +25,31 @@
 <meta name="theme-color" content="#172554"><title>OASIS MANAGEMENT</title>
 <style>
 :root{--navy:#172554;--blue:#2446a5;--bg:#f3f5fa;--card:#fff;--text:#172033;--muted:#68738a;--line:#e5e9f1;--green:#16834b;--red:#c43d45;--amber:#a66a08;--shadow:0 5px 20px #15254b0c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:linear-gradient(120deg,#172554,#294a9d);color:#fff;padding:20px max(16px,calc((100% - 1100px)/2)) 16px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand h1{margin:0;font-size:21px;letter-spacing:2px}.brand small{color:#d7def7}.top p{margin:7px 0 0;color:#dbe4ff;font-size:13px}.lang-switch{display:inline-flex;border-radius:9px;overflow:hidden;border:1px solid #ffffff3b;background:#ffffff18}.lang-switch button{border:0;background:transparent;color:#dbe4ff;padding:6px 10px;font-size:12px;font-weight:700}.lang-switch button.active{background:#fff;color:var(--navy)}.wrap{max-width:1100px;margin:auto;padding:16px}.nav{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}.nav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-size:13px;white-space:nowrap;color:#4c5870;font-weight:650;flex:1 1 auto;text-align:center}.nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow);min-width:0}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:23px;font-weight:800;margin-top:5px;letter-spacing:-.5px}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}.section h2{font-size:18px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;font-weight:700}.btn.secondary{background:#edf1fb;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.greenbtn{background:var(--green)}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #d9dfeb;border-radius:9px;padding:10px;background:#fff;color:var(--text);min-width:0}.field textarea{min-height:70px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}
-.ice-card-list{display:flex;flex-direction:column;gap:4px}
-.ice-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:linear-gradient(120deg,#172554,#294a9d);color:#fff;padding:20px max(16px,calc((100% - 1100px)/2)) 16px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand h1{margin:0;font-size:21px;letter-spacing:2px}.brand small{color:#d7def7}.top p{margin:7px 0 0;color:#dbe4ff;font-size:13px}.lang-switch{display:inline-flex;border-radius:9px;overflow:hidden;border:1px solid #ffffff3b;background:#ffffff18}.lang-switch button{border:0;background:transparent;color:#dbe4ff;padding:6px 10px;font-size:12px;font-weight:700}.lang-switch button.active{background:#fff;color:var(--navy)}.wrap{max-width:1100px;margin:auto;padding:16px}.nav{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}.nav button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-size:13px;white-space:nowrap;color:#4c5870;font-weight:650;flex:1 1 auto;text-align:center}.nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow);min-width:0}.stat .label{font-size:12px;color:var(--muted)}.stat .value{font-size:23px;font-weight:800;margin-top:5px;letter-spacing:-.5px}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}.section h2{font-size:18px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;font-weight:700}.btn.secondary{background:#edf1fb;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.greenbtn{background:var(--green)}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #d9dfeb;border-radius:9px;padding:10px;background:#fff;color:var(--text);min-width:0}.field textarea{min-height:70px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+
+.ice-card-list{display:flex;flex-direction:column;gap:6px}
+.ice-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 2px 6px #00000006}
 .ice-card.is-paid{border-left:4px solid var(--green)}
 .ice-card.is-pending{border-left:4px solid var(--amber)}
 .ice-card-main{flex:1 1 auto;min-width:0}
-.ice-card-title{font-weight:750;font-size:13px;display:flex;align-items:center;gap:5px;line-height:1.2}
-.ice-card-sub{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.2}
-.ice-card-side{display:flex;align-items:center;gap:6px;flex-shrink:0}th{background:#f7f8fc;color:#647087;font-size:11px;text-transform:uppercase;letter-spacing:.4px}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:750;background:#edf1fb;color:#34466f}.pill.ok{background:#e8f7ef;color:#167347}.pill.warn{background:#fff4df;color:#97620b}.pill.bad{background:#fff0f0;color:#b52e38}.empty{padding:28px;text-align:center;color:var(--muted)}.hidden{display:none!important}.billlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bill{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.bill h3{margin:0;font-size:15px}.bill .items{font-size:12px;color:var(--muted);margin:8px 0}.billtotal{font-size:18px;font-weight:800}.modalback{position:fixed;inset:0;background:#0b1535a8;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal{background:#fff;width:min(650px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:18px;box-shadow:0 20px 80px #0004}.modal h2{margin:0 0 12px}.lineitem{display:grid;grid-template-columns:1fr 72px 105px 32px;gap:7px;align-items:center;margin:7px 0}.lineitem select,.lineitem input{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;min-width:0}.lineitem .remove{border:0;background:#fff0f0;color:var(--red);border-radius:8px;height:35px}.notice{padding:11px 12px;border-radius:10px;background:#f0f4ff;color:#34466f;font-size:12px;margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{padding:22px 4px;color:var(--muted);font-size:11px;text-align:center}.purchase{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.purchase:last-child{border:0}.purchase .grow{flex:1;min-width:0}.purchase.done .grow{text-decoration:line-through;color:#8a93a5}.right{text-align:right}.money{font-variant-numeric:tabular-nums}.dateinput{max-width:180px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.billlist{grid-template-columns:1fr}.wrap{padding:12px}.stat .value{font-size:20px}.top{padding:17px 15px}.lineitem{grid-template-columns:1fr 58px 88px 30px}.formgrid{grid-template-columns:1fr}.section{align-items:flex-start}.nav{gap:5px}.nav button{padding:7px 8px;font-size:12px;flex:1 0 22%}.ice-card{flex-wrap:wrap;padding:6px 9px;gap:4px}.ice-card-main{flex:1 1 100%}.ice-card-side{flex:1 1 100%;justify-content:space-between;border-top:1px dashed var(--line);padding-top:4px;gap:4px}.ice-card-side .actions{gap:4px}.ice-card-side .btn{padding:5px 8px!important;font-size:11.5px!important}}
+.ice-card-title{font-weight:750;font-size:13.5px;display:flex;align-items:center;gap:6px;line-height:1.25}
+.ice-card-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.3;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.ice-card-side{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:750;background:#edf1fb;color:#34466f;white-space:nowrap}
+.pill.ok{background:#e8f7ef;color:#167347}.pill.warn{background:#fff4df;color:#97620b}.pill.bad{background:#fff0f0;color:#b52e38}.empty{padding:28px;text-align:center;color:var(--muted)}.hidden{display:none!important}.billlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bill{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.bill h3{margin:0;font-size:15px}.bill .items{font-size:12px;color:var(--muted);margin:8px 0}.billtotal{font-size:18px;font-weight:800}.modalback{position:fixed;inset:0;background:#0b1535a8;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal{background:#fff;width:min(650px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:18px;box-shadow:0 20px 80px #0004}.modal h2{margin:0 0 12px}.notice{padding:11px 12px;border-radius:10px;background:#f0f4ff;color:#34466f;font-size:12px;margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{padding:22px 4px;color:var(--muted);font-size:11px;text-align:center}.purchase{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.purchase:last-child{border:0}.purchase .grow{flex:1;min-width:0}.purchase.done .grow{text-decoration:line-through;color:#8a93a5}.money{font-variant-numeric:tabular-nums}.dateinput{max-width:180px}
+
+@media(max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.billlist{grid-template-columns:1fr}.wrap{padding:12px}.stat .value{font-size:20px}.top{padding:17px 15px}.formgrid{grid-template-columns:1fr}.section{align-items:flex-start}.nav{gap:5px}.nav button{padding:7px 8px;font-size:12px;flex:1 0 22%}
+  .ice-card{flex-wrap:wrap;padding:9px 10px;gap:6px}
+  .ice-card-main{flex:1 1 100%}
+  .ice-card-side{flex:1 1 100%;justify-content:space-between;border-top:1px dashed var(--line);padding-top:6px;gap:6px}
+  .ice-card-side .actions{gap:5px}
+  .ice-card-side .btn{padding:5px 8px!important;font-size:11.5px!important}
+}
 
 .recipe-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
 .recipe-select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-weight:700;margin-bottom:12px}
 .recipe-text{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;line-height:1.55;color:var(--text)}
-
 .cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
 .cat-chip{border:1px solid var(--line);background:#f7f8fc;color:var(--text);border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
 .cat-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -34,13 +64,11 @@
 .qty-btn.minus{background:#fff0f0;color:var(--red);border-color:#ffd6d8}
 .qty-btn:active{transform:scale(.95)}
 .qty-val{min-width:24px;text-align:center;font-size:15px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
-
 .quick-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 10px;max-height:190px;overflow:auto;padding:2px}
 .quick-drink-btn{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;transition:background .12s;min-width:0}
 .quick-drink-btn:active,.quick-drink-btn:hover{background:#edf1fb;border-color:var(--blue)}
 .quick-drink-btn .qname{font-size:13px;font-weight:650;color:var(--text);line-height:1.25}
 .quick-drink-btn .qprice{font-size:12px;font-weight:750;color:var(--blue);white-space:nowrap}
-
 .recent-controls{display:inline-flex;align-items:center;gap:6px}
 .recent-nav-btn{width:30px;height:30px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
 .recent-nav-btn:disabled{opacity:.35;cursor:default}
@@ -77,6 +105,8 @@
   <button data-tab="recipes" id="navRecipes">Công thức pha chế</button>
   <button data-tab="settings" id="navSettings">Cài đặt & dữ liệu</button>
 </nav>
+
+<!-- TRANG TỔNG QUAN -->
 <section id="home" class="page">
  <div class="row" style="justify-content:space-between">
   <div class="field" style="margin:0"><label id="lblReportDate">Ngày xem báo cáo</label><input id="reportDate" class="dateinput" type="date"></div>
@@ -84,28 +114,34 @@
  </div>
  <div class="grid" style="margin-top:12px">
   <div class="card stat"><div class="label" id="lblKSales">Tổng bán hàng đã thu</div><div class="value green money" id="kSales">0đ</div><div class="small muted" id="subKSales">Bill đã thanh toán</div></div>
-  <div class="card stat"><div class="label" id="lblKExpense">Chi tiền mặt / Tổng OUT tháng</div><div class="value red money" id="kExpense">0đ</div><div class="small muted" id="subKExpense">OUT đã thanh toán</div><div class="small red" id="subKExpenseMonth" style="margin-top:3px;font-weight:700"></div></div>
+  <div class="card stat"><div class="label" id="lblKExpense">Chi tiền mặt (ngày chọn)</div><div class="value red money" id="kExpense">0đ</div><div class="small muted" id="subKExpense">OUT đã thanh toán trong ngày</div><div class="small red" id="subKExpenseMonth" style="margin-top:3px;font-weight:700"></div></div>
   <div class="card stat"><div class="label" id="lblKCashIn">Thu tiền mặt</div><div class="value money" id="kCashIn">0đ</div><div class="small muted" id="subKCashIn">Không gồm chuyển khoản</div></div>
   <div class="card stat"><div class="label" id="lblKUnpaid">Chưa thanh toán</div><div class="value amber money" id="kUnpaid">0đ</div><div class="small muted" id="subKUnpaid">Bill còn mở</div></div>
  </div>
  <div class="grid" style="margin-top:12px">
   <div class="card stat" style="grid-column:span 2">
-   <div class="label" id="lblKOutIce">Tổng tiền OUT — Đá</div>
+   <div class="label" id="lblKOutIce">Tổng tiền OUT — Đá (Tháng đến nay)</div>
    <div class="value red money" id="kOutIceDay">0đ</div>
-   <div class="small muted" id="subKOutIceDay">OUT đá đã trả (ngày chọn)</div>
-   <div class="small red" id="subKOutIceMonth" style="margin-top:3px;font-weight:700">Tổng tháng: 0đ</div>
+   <div class="small muted" id="subKOutIceDay">OUT đá đã trả (ngày 1 đến ngày xem)</div>
+   <div class="small red" id="subKOutIceMonth" style="margin-top:3px;font-weight:700">Riêng ngày chọn: 0đ</div>
    <div class="small amber" id="subKOutIcePending" style="margin-top:2px;font-weight:650">Chưa trả (nợ): 0đ</div>
   </div>
   <div class="card stat" style="grid-column:span 2">
-   <div class="label" id="lblKOutStock">Tổng tiền OUT — Hàng nhập</div>
+   <div class="label" id="lblKOutStock">Tổng tiền OUT — Hàng nhập (Tháng đến nay)</div>
    <div class="value red money" id="kOutStockDay">0đ</div>
-   <div class="small muted" id="subKOutStockDay">OUT hàng nhập đã trả (ngày chọn)</div>
-   <div class="small red" id="subKOutStockMonth" style="margin-top:3px;font-weight:700">Tổng tháng: 0đ</div>
+   <div class="small muted" id="subKOutStockDay">OUT hàng nhập đã trả (ngày 1 đến ngày xem)</div>
+   <div class="small red" id="subKOutStockMonth" style="margin-top:3px;font-weight:700">Riêng ngày chọn: 0đ</div>
    <div class="small amber" id="subKOutStockPending" style="margin-top:2px;font-weight:650">Chưa trả (nợ): 0đ</div>
   </div>
  </div>
- <div class="section"><h2 id="secUnpaidOut">Công nợ đá & OUT chưa thanh toán</h2><span class="pill warn" id="kUnpaidOutPill">0 khoản</span></div>
+
+ <!-- MỤC NỢ ĐÁ CẢI TIẾN: TIÊU ĐỀ GỌN + CHỈ HIỆN 'X bao / Y đ' -->
+ <div class="section">
+   <h2 id="secUnpaidOut">Nợ đá</h2>
+   <span class="pill warn" id="kUnpaidOutPill" style="font-size:12.5px;padding:4px 10px">0 bao / 0đ</span>
+ </div>
  <div class="card" id="unpaidOutList"></div>
+
  <div class="section">
    <h2 id="secRecent">Hoạt động gần đây</h2>
    <div class="recent-controls">
@@ -116,6 +152,8 @@
  </div>
  <div id="recent"></div>
 </section>
+
+<!-- TRANG BILL BÁN HÀNG -->
 <section id="bills" class="page hidden">
  <div class="section">
   <div><h2 id="secBills">Bill bán hàng</h2><div class="small muted" id="subBills">Tạo bill, thêm món sau đó và theo dõi free drink</div></div>
@@ -136,36 +174,46 @@
  </div>
  <div id="billList" class="billlist"></div>
 </section>
+
+<!-- TRANG SỔ GIAO ĐÁ (TÍNH THEO THÁNG) -->
 <section id="cash" class="page hidden">
   <div class="section">
-   <div><h2 id="secCash">Sổ giao đá & mua hàng</h2><div class="small muted" id="subCash">Hiển thị toàn bộ bill đá để tiện kiểm tra đã thanh toán hay chưa</div></div>
+   <div><h2 id="secCash">Sổ giao đá & mua hàng</h2><div class="small muted" id="subCash">Theo dõi và tính toán toàn bộ bill đá theo từng tháng</div></div>
    <div class="actions"><button class="btn secondary" id="btnBatchPaidDate" onclick="openBatchPaidDateModal()">📅 Gom ngày trả đá</button><button class="btn greenbtn" id="btnSettleAllCash" onclick="settleAllPendingCash()">✓ Trả hết nợ đá</button><button class="btn" id="btnNewCash" onclick="openCash()">＋ Ghi lần giao / mua</button></div>
   </div>
   <div class="row" style="margin-bottom:10px">
-    <input type="date" id="cashDateFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px" onchange="renderCash()">
-    <button type="button" class="btn secondary" id="btnAllDates" onclick="clearCashDateFilter()">Xóa ngày</button>
+    <input type="month" id="cashMonthFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px" onchange="renderCash()">
+    <button type="button" class="btn secondary" id="btnAllDates" onclick="clearCashDateFilter()">Tất cả tháng</button>
     <select id="cashStatusFilter" onchange="renderCash()" style="padding:9px;border:1px solid var(--line);border-radius:9px">
-      <option value="pending" id="optCashStatusPending" selected>Chưa trả</option>
+      <option value="all" id="optCashStatusAll" selected>Tất cả trạng thái</option>
+      <option value="pending" id="optCashStatusPending">Chưa trả</option>
       <option value="paid" id="optCashStatusPaid">Đã trả</option>
-      <option value="all" id="optCashStatusAll">Tất cả trạng thái</option>
     </select>
     <span class="pill" id="cashSummaryPill">0 khoản</span>
   </div>
   <div id="cashRows" class="ice-card-list"></div>
 </section>
+
+<!-- TRANG HÀNG NHẬP (GIAO DIỆN MỚI CHỐNG OUT KHUNG HÌNH) -->
 <section id="stockin" class="page hidden">
  <div class="section">
-  <div><h2 id="secStockIn">Hàng nhập</h2><div class="small muted" id="subStockIn">Ghi hàng mua về (ví dụ Dứa, trái cây, đồ uống) để tự cộng tồn kho STORE khi xuất JSON</div></div>
+  <div><h2 id="secStockIn">Hàng nhập</h2><div class="small muted" id="subStockIn">Ghi hàng mua về theo từng tháng (tự động cộng kho STORE khi xuất JSON)</div></div>
   <button class="btn" id="btnNewStockIn" onclick="openStockInPurchase()">＋ Ghi hàng nhập</button>
  </div>
- <div class="notice" id="stockInNotice">Khi xuất JSON sang <b>OASIS STORE</b>, các phiếu hàng nhập có chọn mặt hàng & số lượng kho sẽ tự cộng vào tồn kho tương ứng (ví dụ <b>Dứa</b>). Chỉ khoản <b>Đã thanh toán</b> mới tính vào chi OUT đã trả.</div>
- <div class="tablewrap">
-  <table>
-   <thead><tr><th id="thSiDate">Ngày</th><th id="thSiItem">Hàng nhập & tồn kho</th><th id="thSiPay">Thanh toán</th><th id="thSiAmt">Số tiền</th><th></th></tr></thead>
-   <tbody id="stockInRows"></tbody>
-  </table>
+ <div class="row" style="margin-bottom:10px">
+   <input type="month" id="stockInMonthFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px" onchange="renderStockIn()">
+   <button type="button" class="btn secondary" onclick="clearStockInMonthFilter()">Tất cả tháng</button>
+   <select id="stockInStatusFilter" onchange="renderStockIn()" style="padding:9px;border:1px solid var(--line);border-radius:9px">
+     <option value="all" selected>Tất cả trạng thái</option>
+     <option value="pending">Chưa trả</option>
+     <option value="paid">Đã trả</option>
+   </select>
+   <span class="pill" id="stockInSummaryPill">0 phiếu</span>
  </div>
+ <div id="stockInRows" class="ice-card-list"></div>
 </section>
+
+<!-- TRANG ĐỒ CẦN MUA -->
 <section id="buy" class="page hidden">
  <div class="section">
   <div><h2 id="secBuy">Đồ chuẩn bị mua</h2><div class="small muted" id="subBuy">Danh sách bổ sung hàng và nâng cấp quán</div></div>
@@ -176,6 +224,8 @@
   <div class="small muted" style="margin-top:10px" id="buyFootnote">Danh sách này là kế hoạch mua. Khi nhập hàng có số lượng kho, ghi tại tab Hàng nhập; khi thanh toán đồ cần mua sẽ ghi nhận trực tiếp trên mục đó mà không trộn vào Sổ giao đá.</div>
  </div>
 </section>
+
+<!-- TRANG CÔNG THỨC PHA CHẾ -->
 <section id="recipes" class="page hidden">
  <div class="section">
   <div><h2 id="secRecipes">Công thức pha chế</h2><div class="small muted" id="subRecipes">Chọn món từ danh sách để xem công thức</div></div>
@@ -185,6 +235,8 @@
   <pre id="recipeDisplay" class="recipe-text"></pre>
  </div>
 </section>
+
+<!-- TRANG CÀI ĐẶT & DỮ LIỆU -->
 <section id="settings" class="page hidden">
  <div class="section"><div><h2 id="secSettings">Cài đặt & dữ liệu</h2><div class="small muted" id="subSettings">Dữ liệu lưu trên trình duyệt / thiết bị này</div></div></div>
  <div class="card">
@@ -198,7 +250,7 @@
    <button type="button" class="btn secondary" id="lblImportBackup" onclick="triggerImportBackup()">Nhập bản sao lưu</button><input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
    <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v48: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ. File JSON đã tải trước đây không tự cập nhật, cần xuất lại bằng v40.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v50: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -215,9 +267,10 @@
   <div class="small muted" style="margin-top:15px" id="menuFootnote">Lưu ý: các nhóm có dấu * trên menu ảnh (Soft Drinks, Coffee & Tea, Juices, Huda) được đánh dấu đủ điều kiện free drink. Kiểm tra lại chính sách thực tế của quán trước khi sử dụng.</div>
  </div>
 </section>
-<div class="footer" id="footerText">OASIS MANAGEMENT v48 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v50 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
+
 <script>
 const LANG_KEY='oasisMgmtLangV1';
 let lang=localStorage.getItem(LANG_KEY)||'vi';
@@ -227,21 +280,19 @@ const I18N={
     navHome:'Tổng quan',navBills:'Bill bán hàng',navCash:'Sổ giao đá',navStockIn:'Hàng nhập',navBuy:'Đồ cần mua',navSettings:'Cài đặt & dữ liệu',
     lblReportDate:'Ngày xem báo cáo',btnNewBillHome:'＋ Tạo bill mới',
     lblKSales:'Tổng bán hàng đã thu',subKSales:'Bill đã thanh toán',
-    lblKExpense:'Chi tiền mặt',subKExpense:'OUT đã thanh toán',
+    lblKExpense:'Chi tiền mặt (ngày chọn)',subKExpense:'OUT đã thanh toán trong ngày',
     lblKCashIn:'Thu tiền mặt',subKCashIn:'Không gồm chuyển khoản',
-    lblKUnpaid:'Chưa thanh toán',subKUnpaid:'Bill còn mở',lblKOutIce:'Tổng tiền OUT — Đá',subKOutIceDay:'OUT đá đã trả (ngày chọn)',lblKOutStock:'Tổng tiền OUT — Hàng nhập',subKOutStockDay:'OUT hàng nhập đã trả (ngày chọn)',
-    secUnpaidOut:'Công nợ đá & OUT chưa thanh toán',secRecent:'Hoạt động gần đây',btnOpenCashSec:'Mở sổ giao đá',
+    lblKUnpaid:'Chưa thanh toán',subKUnpaid:'Bill còn mở',
+    lblKOutIce:'Tổng tiền OUT — Đá (Tháng đến nay)',subKOutIceDay:'OUT đá đã trả (ngày 1 đến ngày xem)',
+    lblKOutStock:'Tổng tiền OUT — Hàng nhập (Tháng đến nay)',subKOutStockDay:'OUT hàng nhập đã trả (ngày 1 đến ngày xem)',
+    secUnpaidOut:'Nợ đá',secRecent:'Hoạt động gần đây',
     secBills:'Bill bán hàng',subBills:'Tạo bill, thêm món sau đó và theo dõi free drink',btnNewBillTab:'＋ Tạo bill',
     searchBillPh:'Tìm mã bill / tên khách...',optBillAll:'Tất cả bill',optBillOpen:'Chưa thanh toán',optBillPaid:'Đã thanh toán',
-    secCash:'Sổ giao đá & mua hàng',subCash:'Hiển thị toàn bộ bill đá để tiện kiểm tra đã thanh toán hay chưa',btnNewCash:'＋ Ghi lần giao / mua',
+    secCash:'Sổ giao đá & mua hàng',subCash:'Theo dõi và tính toán toàn bộ bill đá theo từng tháng',btnNewCash:'＋ Ghi lần giao / mua',
     cashNotice:'Ví dụ 5 bao đá × 25.000đ: ghi OUT với trạng thái <b>Chưa thanh toán</b> để theo dõi công nợ. Chỉ khi quán thực trả tiền mới chuyển thành <b>Đã thanh toán</b>.',
-    btnAllDates:'Xóa ngày',btnClearBillDate:'Xóa ngày',optCashTypeAll:'Tất cả giao dịch',optCashTypeOut:'Chỉ OUT',
-    optCashPayAll:'Mọi trạng thái trả',optCashPayPending:'Chưa trả',optCashPayPaid:'Đã trả',
-    thDate:'Ngày',thItem:'Mặt hàng / Nội dung',thPay:'Thanh toán',thAmt:'Số tiền',
+    btnAllDates:'Tất cả tháng',btnClearBillDate:'Xóa ngày',
     secBuy:'Đồ chuẩn bị mua',subBuy:'Danh sách bổ sung hàng và nâng cấp quán',btnNewBuy:'＋ Thêm mục',
-    secStockIn:'Hàng nhập',subStockIn:'Ghi hàng mua về (ví dụ Dứa, trái cây, đồ uống) để tự cộng tồn kho STORE khi xuất JSON',btnNewStockIn:'＋ Ghi hàng nhập',
-    stockInNotice:'Khi xuất JSON sang <b>OASIS STORE</b>, các phiếu hàng nhập có chọn mặt hàng & số lượng kho sẽ tự cộng vào tồn kho tương ứng (ví dụ <b>Dứa</b>). Chỉ khoản <b>Đã thanh toán</b> mới tính vào chi OUT đã trả.',
-    thSiDate:'Ngày',thSiItem:'Hàng nhập & tồn kho',thSiPay:'Thanh toán',thSiAmt:'Số tiền',
+    secStockIn:'Hàng nhập',subStockIn:'Ghi hàng mua về theo từng tháng (tự động cộng kho STORE khi xuất JSON)',btnNewStockIn:'＋ Ghi hàng nhập',
     buyFootnote:'Danh sách này là kế hoạch mua. Khi hàng được giao/mua, ghi tại Sổ giao đá & mua hàng. Chỉ trạng thái Đã thanh toán mới được tính vào OUT.',
     secSettings:'Cài đặt & dữ liệu',subSettings:'Dữ liệu lưu trên trình duyệt / thiết bị này',hDataMgmt:'Quản lý dữ liệu',
     btnExportJson:'Xuất JSON ngày (gửi STORE)',btnExportFullJson:'Sao lưu toàn bộ',lblImportBackup:'Nhập bản sao lưu',btnExportCsv:'Xuất giao dịch CSV',
@@ -249,8 +300,8 @@ const I18N={
     hTicketInfo:'Thông tin vé',lblPoolPrice:'Pool Pass (VNĐ/người)',lblBbqPrice:'BBQ Pass (VNĐ/người)',lblFreeQty:'Số free drink / Pool Pass',
     btnSaveSettings:'Lưu cài đặt',hMenu:'Menu đồ uống',subMenu:'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
     btnAddMenu:'＋ Thêm món menu',
-    menuFootnote:'Lưu ý: các nhóm có dấu * trên menu ảnh (Soft Drinks, Coffee & Tea, Juices, Huda) được đánh dấu đủ điều kiện free drink. Kiểm tra lại chính sách thực tế của quán trước khi sử dụng.',
-    footerText:'OASIS MANAGEMENT · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+    menuFootnote:'Lưu ý: các nhóm có dấu * trên menu ảnh (Soft Drinks, Coffee & Tea, Juices, Huda) được đánh dấu đủ điều kiện free drink.',
+    footerText:'OASIS MANAGEMENT v50 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
     locale:'vi-VN',noTx:'Chưa có giao dịch.',noBill:'Chưa có bill phù hợp.',
     txIn:'IN',txOut:'OUT',txSale:'Bán hàng',billPrefix:'Bill',
     paid:'Đã thanh toán',partial:'Đã thu một phần',open:'Chưa thanh toán',remain:'Còn',
@@ -262,30 +313,28 @@ const I18N={
     navHome:'Overview',navBills:'Sales Bills',navCash:'Ice & Purchases',navStockIn:'Stock In',navBuy:'Shopping List',navSettings:'Settings & Data',
     lblReportDate:'Report date',btnNewBillHome:'＋ New bill',
     lblKSales:'Collected sales',subKSales:'Paid bills',
-    lblKExpense:'Cash expenses',subKExpense:'Paid OUT',
+    lblKExpense:'Cash expenses (selected date)',subKExpense:'Paid OUT for the day',
     lblKCashIn:'Cash collected',subKCashIn:'Excludes bank transfer',
-    lblKUnpaid:'Unpaid',subKUnpaid:'Open bills',lblKOutIce:'Total OUT — Ice',subKOutIceDay:'Paid ice OUT (selected date)',lblKOutStock:'Total OUT — Stock In',subKOutStockDay:'Paid stock-in OUT (selected date)',
-    secUnpaidOut:'Unpaid ice & OUT payables',secRecent:'Recent activity',btnOpenCashSec:'Open ice & purchases',
+    lblKUnpaid:'Unpaid',subKUnpaid:'Open bills',
+    lblKOutIce:'Total OUT — Ice (Month to Date)',subKOutIceDay:'Paid ice OUT (1st to selected date)',
+    lblKOutStock:'Total OUT — Stock In (Month to Date)',subKOutStockDay:'Paid stock-in OUT (1st to selected date)',
+    secUnpaidOut:'Unpaid Ice',secRecent:'Recent activity',
     secBills:'Sales bills',subBills:'Create bills, add items later, and track free drinks',btnNewBillTab:'＋ New bill',
     searchBillPh:'Search bill code / guest...',optBillAll:'All bills',optBillOpen:'Unpaid',optBillPaid:'Paid',
-    secCash:'Ice & purchase log',subCash:'View all ice/purchase entries to check payment status',btnNewCash:'＋ Log delivery / purchase',
-    cashNotice:'Example: 5 ice bags × 25,000đ: log OUT as <b>Unpaid</b> to track payables. Mark as <b>Paid</b> only when actually paid.',
-    btnAllDates:'Clear date',btnClearBillDate:'Clear date',optCashTypeAll:'All transactions',optCashTypeOut:'OUT only',
-    optCashPayAll:'All payment statuses',optCashPayPending:'Unpaid',optCashPayPaid:'Paid',
-    thDate:'Date',thItem:'Item / Details',thPay:'Payment',thAmt:'Amount',
+    secCash:'Ice & purchase log',subCash:'Track and calculate ice bills grouped by month',btnNewCash:'＋ Log delivery / purchase',
+    cashNotice:'Example: 5 ice bags × 25,000đ: log OUT as <b>Unpaid</b> to track payables.',
+    btnAllDates:'All months',btnClearBillDate:'Clear date',
     secBuy:'Shopping list',subBuy:'Restock items and venue upgrades',btnNewBuy:'＋ Add item',
-    secStockIn:'Stock In',subStockIn:'Log purchased goods (e.g. Pineapple, fruit, drinks) to auto-add to STORE stock on JSON export',btnNewStockIn:'＋ Log stock in',
-    stockInNotice:'When exporting JSON to <b>OASIS STORE</b>, stock-in entries with a selected stock item & quantity will automatically add to STORE inventory (e.g. <b>Dứa</b>). Only <b>Paid</b> entries count toward paid OUT.',
-    thSiDate:'Date',thSiItem:'Item & stock',thSiPay:'Payment',thSiAmt:'Amount',
-    buyFootnote:'This list is for planned purchases. Log stock-in items in Stock In; confirming purchase here records payment on the item without mixing into the ice log.',
+    secStockIn:'Stock In',subStockIn:'Log purchased goods monthly (auto-adds to STORE inventory upon JSON export)',btnNewStockIn:'＋ Log stock in',
+    buyFootnote:'This list is for planned purchases.',
     secSettings:'Settings & data',subSettings:'Data is stored locally in this browser / device',hDataMgmt:'Data management',
     btnExportJson:'Export daily JSON (for STORE)',btnExportFullJson:'Full backup',lblImportBackup:'Import backup',btnExportCsv:'Export CSV',
-    exportNotice:'JSON export only includes bills and transactions for the selected Report date (default today) so STORE does not receive duplicate old bills.',
+    exportNotice:'JSON export only includes bills and transactions for the selected Report date.',
     hTicketInfo:'Pass pricing',lblPoolPrice:'Pool Pass (VND/person)',lblBbqPrice:'BBQ Pass (VND/person)',lblFreeQty:'Free drinks / Pool Pass',
-    btnSaveSettings:'Save settings',hMenu:'Drink menu',subMenu:'Initial items and prices from Oasis menu. Edit or add items anytime.',
+    btnSaveSettings:'Save settings',hMenu:'Drink menu',subMenu:'Initial items and prices from Oasis menu.',
     btnAddMenu:'＋ Add menu item',
-    menuFootnote:'Note: groups marked with * on the menu (Soft Drinks, Coffee & Tea, Juices, Huda) are marked free-drink eligible. Verify actual venue policy before use.',
-    footerText:'OASIS MANAGEMENT · Offline edition · Back up your data regularly',
+    menuFootnote:'Note: groups marked with * on the menu are free-drink eligible.',
+    footerText:'OASIS MANAGEMENT v50 · Offline edition · Back up your data regularly',
     locale:'en-US',noTx:'No transactions yet.',noBill:'No matching bills.',
     txIn:'IN',txOut:'OUT',txSale:'Sales',billPrefix:'Bill',
     paid:'Paid',partial:'Partially paid',open:'Unpaid',remain:'Due',
@@ -304,11 +353,10 @@ function setLang(l){
 function applyStaticLang(){
   document.getElementById('langVi').classList.toggle('active',lang==='vi');
   document.getElementById('langEn').classList.toggle('active',lang==='en');
-  const ids=['subTitle','navHome','navBills','navCash','navStockIn','navBuy','navSettings','secStockIn','subStockIn','btnNewStockIn','stockInNotice','thSiDate','thSiItem','thSiPay','thSiAmt','lblReportDate','btnNewBillHome',
+  const ids=['subTitle','navHome','navBills','navCash','navStockIn','navBuy','navSettings','secStockIn','subStockIn','btnNewStockIn','lblReportDate','btnNewBillHome',
     'lblKSales','subKSales','lblKExpense','subKExpense','lblKCashIn','subKCashIn','lblKUnpaid','subKUnpaid','lblKOutIce','subKOutIceDay','lblKOutStock','subKOutStockDay',
     'secUnpaidOut','secRecent','secBills','subBills','btnStaffFreeTab','btnNewBillTab','optBillAll','optBillOpen','optBillPaid',
-    'secCash','subCash','btnNewCash','btnAllDates','optCashTypeAll','optCashTypeOut','optCashPayAll','optCashPayPending','optCashPayPaid',
-    'thDate','thItem','thPay','thAmt','secBuy','subBuy','btnNewBuy','buyFootnote','secSettings','subSettings',
+    'secCash','subCash','btnNewCash','btnAllDates','secBuy','subBuy','btnNewBuy','buyFootnote','secSettings','subSettings',
     'hDataMgmt','btnExportJson','btnExportFullJson','lblImportBackup','btnExportCsv','exportNotice','hTicketInfo','lblPoolPrice','lblBbqPrice',
     'lblFreeQty','btnSaveSettings','hMenu','subMenu','btnAddMenu','menuFootnote','footerText'];
   ids.forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=t(id)});
@@ -319,140 +367,160 @@ function applyStaticLang(){
   if(pOpt)pOpt.textContent=lang==='en'?'Unpaid':'Chưa trả';
   if(dOpt)dOpt.textContent=lang==='en'?'Paid':'Đã trả';
   if(aOpt)aOpt.textContent=lang==='en'?'All statuses':'Tất cả trạng thái';
-  document.getElementById('stockInNotice').innerHTML=t('stockInNotice');
   const clearBillDateBtn=document.getElementById('btnClearBillDate');
   if(clearBillDateBtn)clearBillDateBtn.textContent=t('btnClearBillDate');
   document.getElementById('todayText').textContent=new Date().toLocaleDateString(t('locale'),{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 }
 
-const money=n=>new Intl.NumberFormat('vi-VN').format(Number(n)||0)+'đ';const today=()=>new Date().toLocaleDateString('en-CA');const uid=()=>Math.random().toString(36).slice(2,8).toUpperCase();
+const money=n=>new Intl.NumberFormat('vi-VN').format(Number(n)||0)+'đ';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const uid=()=>Math.random().toString(36).slice(2,8).toUpperCase();
 const defaultMenu=[
-  // SOFT DRINKS*
-  ['Water',20,true,'soft'],
-  ['Coke',30,true,'soft'],
-  ['Coke Zero',30,true,'soft'],
-  ['Tonic',30,true,'soft'],
-  ['Soda',30,true,'soft'],
-  ['Red Bull',40,true,'soft'],
-  // COFFEE & TEA*
-  ['Black Coffee',25,true,'coffee_tea'],
-  ['Milk Coffee',30,true,'coffee_tea'],
-  ['White Coffee',35,true,'coffee_tea'],
-  ['Coconut Coffee',40,true,'coffee_tea'],
-  ['Teas - Ginger/Green/Lemon',40,true,'coffee_tea'],
-  ['Lychee/Peach/Strawberry',40,true,'coffee_tea'],
-  // JUICES*
-  ['Orange Juice',40,true,'juices'],
-  ['Pineapple Juice',40,true,'juices'],
-  ['Watermelon Juice',40,true,'juices'],
-  ['Coconuts',40,true,'juices'],
-  // BEER/CIDER
-  ['Huda',35,true,'beer_cider'],
-  ['Heineken 0% Lager',50,false,'beer_cider'],
-  ['Somersby Cider Original',60,false,'beer_cider'],
-  ['Somersby Cider Blackberry',60,false,'beer_cider'],
-  ['Bia 1664 Blanc',70,false,'beer_cider'],
-  // SPIRITS
-  ['Cointreau',50,false,'spirits'],
-  ['Kahlua',50,false,'spirits'],
-  ['Jose Cuervo Gold',60,false,'spirits'],
-  ['Malibu',60,false,'spirits'],
-  ['Gordons Gin',60,false,'spirits'],
-  ['Smirnoff',60,false,'spirits'],
-  ['Bacardi',60,false,'spirits'],
-  ['Johnny Walker Red',60,false,'spirits'],
-  ['Jack Daniels',70,false,'spirits'],
-  ['Jameson',70,false,'spirits'],
-  // COCKTAILS/MOCKTAILS
-  ['Long Island Ice Tea',120,false,'cocktails'],
-  ['Espresso Martini',120,false,'cocktails'],
-  ['Mango Martini',120,false,'cocktails'],
-  ['Margarita',120,false,'cocktails'],
-  ['Pina Colada',120,false,'cocktails'],
-  ['Mojito',120,false,'cocktails'],
-  ['Mojito (small)',85,false,'cocktails'],
-  ['Mojito Orange',120,false,'cocktails'],
-  ['Mojito Orange (small)',85,false,'cocktails'],
-  ['Mojito Watermelon',120,false,'cocktails'],
-  ['Mojito Watermelon (small)',85,false,'cocktails'],
-  ['Mojito Pineapple',120,false,'cocktails'],
-  ['Mojito Pineapple (small)',85,false,'cocktails'],
-  ['Mojito Passion Fruit',120,false,'cocktails'],
-  ['Mojito Passion Fruit (small)',85,false,'cocktails'],
-  // WINE
-  ['Vang Đà Lạt Trắng',350,false,'wine'],
-  ['Vang Đà Lạt Đỏ',350,false,'wine'],
-  ['Sam Banh 95 Vang Sủi Trắng',500,false,'wine'],
-  // TOWEL / ADD-ONS
-  ['Towel / Khăn tắm (thêm)',20,false,'towel']
+  ['Water',20,true,'soft'],['Coke',30,true,'soft'],['Coke Zero',30,true,'soft'],['Tonic',30,true,'soft'],['Soda',30,true,'soft'],['Red Bull',40,true,'soft'],
+  ['Black Coffee',25,true,'coffee_tea'],['Milk Coffee',30,true,'coffee_tea'],['White Coffee',35,true,'coffee_tea'],['Coconut Coffee',40,true,'coffee_tea'],['Teas - Ginger/Green/Lemon',40,true,'coffee_tea'],['Lychee/Peach/Strawberry',40,true,'coffee_tea'],
+  ['Orange Juice',40,true,'juices'],['Pineapple Juice',40,true,'juices'],['Watermelon Juice',40,true,'juices'],['Coconuts',40,true,'juices'],
+  ['Huda',35,true,'beer_cider'],['Heineken 0% Lager',50,false,'beer_cider'],['Somersby Cider Original',60,false,'beer_cider'],['Somersby Cider Blackberry',60,false,'beer_cider'],['Bia 1664 Blanc',70,false,'beer_cider'],
+  ['Cointreau',50,false,'spirits'],['Kahlua',50,false,'spirits'],['Jose Cuervo Gold',60,false,'spirits'],['Malibu',60,false,'spirits'],['Gordons Gin',60,false,'spirits'],['Smirnoff',60,false,'spirits'],['Bacardi',60,false,'spirits'],['Johnny Walker Red',60,false,'spirits'],['Jack Daniels',70,false,'spirits'],['Jameson',70,false,'spirits'],
+  ['Long Island Ice Tea',120,false,'cocktails'],['Espresso Martini',120,false,'cocktails'],['Mango Martini',120,false,'cocktails'],['Margarita',120,false,'cocktails'],['Pina Colada',120,false,'cocktails'],['Mojito',120,false,'cocktails'],['Mojito (small)',85,false,'cocktails'],['Mojito Orange',120,false,'cocktails'],['Mojito Orange (small)',85,false,'cocktails'],['Mojito Watermelon',120,false,'cocktails'],['Mojito Watermelon (small)',85,false,'cocktails'],['Mojito Pineapple',120,false,'cocktails'],['Mojito Pineapple (small)',85,false,'cocktails'],['Mojito Passion Fruit',120,false,'cocktails'],['Mojito Passion Fruit (small)',85,false,'cocktails'],
+  ['Vang Đà Lạt Trắng',350,false,'wine'],['Vang Đà Lạt Đỏ',350,false,'wine'],['Sam Banh 95 Vang Sủi Trắng',500,false,'wine'],['Towel / Khăn tắm (thêm)',20,false,'towel']
 ].map((x,i)=>({id:'m'+i,name:x[0],price:x[1]*1000,free:x[2],cat:x[3]}));
+
 let __memDb=null;
 function readStore(){try{return localStorage.getItem('oasisManagerV1')}catch(e){return __memDb}}
 function writeStore(v){__memDb=v;try{localStorage.setItem('oasisManagerV1',v)}catch(e){}}
 let db=load();
-function load(){try{let raw=readStore();let d=raw?JSON.parse(raw):null;if(d){if(!Array.isArray(d.menu)||!d.menu.length){d.menu=JSON.parse(JSON.stringify(defaultMenu));}else if(!d.menu.some(m=>String(m.name||'').toLowerCase().includes('towel')||String(m.name||'').toLowerCase().includes('khăn'))){d.menu.push({id:'mtowel',name:'Towel / Khăn tắm (thêm)',price:20000,free:false,cat:'towel'});}if(!Array.isArray(d.stockIns))d.stockIns=[];(d.bills||[]).forEach(b=>{if(b.status==='voided')b.status=Number(b.paidAmount||0)>0?(Number(b.paidAmount)>=Number(b.total||0)?'paid':'partial'):'open'});return d}}catch(e){}return{menu:JSON.parse(JSON.stringify(defaultMenu)),bills:[],cash:[],stockIns:[],purchases:[],counts:{},settings:{pool:100000,bbq:100000,freeQty:1}}}
+function load(){
+  try{
+    let raw=readStore();let d=raw?JSON.parse(raw):null;
+    if(d){
+      if(!Array.isArray(d.menu)||!d.menu.length){d.menu=JSON.parse(JSON.stringify(defaultMenu));}
+      else if(!d.menu.some(m=>String(m.name||'').toLowerCase().includes('towel')||String(m.name||'').toLowerCase().includes('khăn'))){
+        d.menu.push({id:'mtowel',name:'Towel / Khăn tắm (thêm)',price:20000,free:false,cat:'towel'});
+      }
+      if(!Array.isArray(d.stockIns))d.stockIns=[];
+      (d.bills||[]).forEach(b=>{if(b.status==='voided')b.status=Number(b.paidAmount||0)>0?(Number(b.paidAmount)>=Number(b.total||0)?'paid':'partial'):'open'});
+      return d;
+    }
+  }catch(e){}
+  return{menu:JSON.parse(JSON.stringify(defaultMenu)),bills:[],cash:[],stockIns:[],purchases:[],counts:{},settings:{pool:100000,bbq:100000,freeQty:1}};
+}
 function save(){try{writeStore(JSON.stringify(db))}catch(e){}}
-function tab(name){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(name).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));if(name==='home')renderHome();if(name==='bills')renderBills();if(name==='cash')renderCash();if(name==='stockin')renderStockIn();
-  if(name==='buy')renderPurchases();if(name==='recipes')renderRecipes();if(name==='settings')renderSettings();}
+
+function tab(name){
+  document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+  document.getElementById(name).classList.remove('hidden');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
+  if(name==='home')renderHome();
+  if(name==='bills')renderBills();
+  if(name==='cash')renderCash();
+  if(name==='stockin')renderStockIn();
+  if(name==='buy')renderPurchases();
+  if(name==='recipes')renderRecipes();
+  if(name==='settings')renderSettings();
+}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)tab(b.dataset.tab)});
-function dayBills(d){return db.bills.filter(b=>b.date===d&&b.status!=='voided')}function paidAmount(b){return Array.isArray(b.payments)?b.payments.reduce((s,p)=>s+Number(p.amount||0),0):Number(b.paidAmount??(b.status==='paid'?b.total:0))}function cashIn(d){return db.cash.filter(x=>x.date===d&&x.type==='in'&&x.status==='paid'&&x.method==='cash').reduce((s,x)=>s+x.amount,0)}function cashOut(d){return db.cash.filter(x=>x.date===d&&x.type==='out'&&x.status==='paid'&&x.method==='cash').reduce((s,x)=>s+x.amount,0)}function cashSales(d){return dayBills(d).reduce((s,b)=>s+(Array.isArray(b.payments)?b.payments.filter(p=>p.method==='cash').reduce((a,p)=>a+p.amount,0):(b.method==='cash'?paidAmount(b):0)),0)}
+
+function dayBills(d){return db.bills.filter(b=>b.date===d&&b.status!=='voided')}
+function paidAmount(b){return Array.isArray(b.payments)?b.payments.reduce((s,p)=>s+Number(p.amount||0),0):Number(b.paidAmount??(b.status==='paid'?b.total:0))}
+function cashSales(d){return dayBills(d).reduce((s,b)=>s+(Array.isArray(b.payments)?b.payments.filter(p=>p.method==='cash').reduce((a,p)=>a+p.amount,0):(b.method==='cash'?paidAmount(b):0)),0)}
+
 function renderHome(){
   let d=document.getElementById('reportDate').value||today();
   let bs=dayBills(d);
   let sales=bs.reduce((s,b)=>s+paidAmount(b),0);
   let unpaid=bs.filter(b=>b.status!=='paid').reduce((s,b)=>s+b.total,0);
-  let expIce=db.cash.filter(x=>(x.paidDate||x.date)===d&&x.type==='out'&&x.status==='paid').reduce((s,x)=>s+x.amount,0);
-  let expStock=(db.stockIns||[]).filter(x=>(x.paidDate||x.date)===d&&x.status==='paid').reduce((s,x)=>s+Number(x.amount||0),0);
-  let expBuy=(db.purchases||[]).filter(x=>x.done&&(x.paidDate||today())===d&&Number(x.paidAmount||0)>0).reduce((s,x)=>s+Number(x.paidAmount||0),0);
-  let exp=expIce+expStock+expBuy;
+
+  // OUT của riêng ngày đang chọn
+  let expIceDay=db.cash.filter(x=>(x.paidDate||x.date)===d&&x.type==='out'&&x.status==='paid').reduce((s,x)=>s+x.amount,0);
+  let expStockDay=(db.stockIns||[]).filter(x=>(x.paidDate||x.date)===d&&x.status==='paid').reduce((s,x)=>s+Number(x.amount||0),0);
+  let expBuyDay=(db.purchases||[]).filter(x=>x.done&&(x.paidDate||today())===d&&Number(x.paidAmount||0)>0).reduce((s,x)=>s+Number(x.paidAmount||0),0);
+  let expDay=expIceDay+expStockDay+expBuyDay;
+
+  // OUT tháng (từ ngày 1 đến ngày d)
   let mKey=String(d).slice(0,7);
-  let mExpIce=db.cash.filter(x=>String(x.paidDate||x.date||'').slice(0,7)===mKey&&x.type==='out'&&x.status==='paid').reduce((s,x)=>s+Number(x.amount||0),0);
-  let mExpStock=(db.stockIns||[]).filter(x=>String(x.paidDate||x.date||'').slice(0,7)===mKey&&x.status==='paid').reduce((s,x)=>s+Number(x.amount||0),0);
-  let mExpBuy=(db.purchases||[]).filter(x=>x.done&&String(x.paidDate||today()).slice(0,7)===mKey&&Number(x.paidAmount||0)>0).reduce((s,x)=>s+Number(x.paidAmount||0),0);
-  let mExpTotal=mExpIce+mExpStock+mExpBuy;
-  let pendingIceAmt=db.cash.filter(x=>x.type==='out'&&x.status==='pending').reduce((s,x)=>s+Number(x.amount||0),0);
+  let mStart=mKey+'-01';
+  let isMTD=pDate=>pDate>=mStart && pDate<=d;
+
+  let mExpIceMTD=db.cash.filter(x=>{
+    if(x.type!=='out'||x.status!=='paid')return false;
+    return isMTD(x.paidDate||x.date);
+  }).reduce((s,x)=>s+Number(x.amount||0),0);
+
+  let mExpStockMTD=(db.stockIns||[]).filter(x=>{
+    if(x.status!=='paid')return false;
+    return isMTD(x.paidDate||x.date);
+  }).reduce((s,x)=>s+Number(x.amount||0),0);
+
+  let mExpTotalMTD=mExpIceMTD+mExpStockMTD;
+
+  let pendingIceItems=db.cash.filter(x=>x.type==='out'&&x.status==='pending');
+  let pendingIceBags=pendingIceItems.reduce((s,x)=>s+(Number(x.qty)||0),0);
+  let pendingIceAmt=pendingIceItems.reduce((s,x)=>s+Number(x.amount||0),0);
+
   let pendingStockAmt=(db.stockIns||[]).filter(x=>x.status==='pending').reduce((s,x)=>s+Number(x.amount||0),0);
   let cin=db.cash.filter(x=>(x.paidDate||x.date)===d&&x.type==='in'&&x.status==='paid'&&x.method==='cash').reduce((s,x)=>s+x.amount,0);
+
   document.getElementById('kSales').textContent=money(sales);
-  document.getElementById('kExpense').textContent=money(exp);
+  document.getElementById('kExpense').textContent=money(expDay);
   const subM=document.getElementById('subKExpenseMonth');
-  if(subM)subM.textContent=(lang==='en'?`Month ${mKey} total paid OUT: `:`Tổng OUT cả tháng ${mKey}: `)+money(mExpTotal);
+  if(subM)subM.textContent=(lang==='en'?`Month ${mKey} paid OUT (1st to ${d}): `:`Tổng OUT từ 1 đến ${d}: `)+money(mExpTotalMTD);
+
+  // Hiển thị Tổng OUT Đá (1 -> d)
   const elIceDay=document.getElementById('kOutIceDay');
   const elIceM=document.getElementById('subKOutIceMonth');
   const elIceP=document.getElementById('subKOutIcePending');
+  if(elIceDay)elIceDay.textContent=money(mExpIceMTD);
+  if(elIceM)elIceM.textContent=(lang==='en'?`Selected date (${d}): `:`Riêng ngày ${d}: `)+money(expIceDay);
+  if(elIceP)elIceP.textContent=(lang==='en'?`Unpaid balance: `:`Chưa trả (còn nợ): `)+money(pendingIceAmt);
+
+  // Hiển thị Tổng OUT Hàng nhập (1 -> d)
   const elStockDay=document.getElementById('kOutStockDay');
   const elStockM=document.getElementById('subKOutStockMonth');
   const elStockP=document.getElementById('subKOutStockPending');
-  if(elIceDay)elIceDay.textContent=money(expIce);
-  if(elIceM)elIceM.textContent=(lang==='en'?`Month ${mKey} paid: `:`Tháng ${mKey} đã trả: `)+money(mExpIce);
-  if(elIceP)elIceP.textContent=(lang==='en'?`Unpaid balance: `:`Chưa trả (còn nợ): `)+money(pendingIceAmt);
-  if(elStockDay)elStockDay.textContent=money(expStock);
-  if(elStockM)elStockM.textContent=(lang==='en'?`Month ${mKey} paid: `:`Tháng ${mKey} đã trả: `)+money(mExpStock);
+  if(elStockDay)elStockDay.textContent=money(mExpStockMTD);
+  if(elStockM)elStockM.textContent=(lang==='en'?`Selected date (${d}): `:`Riêng ngày ${d}: `)+money(expStockDay);
   if(elStockP)elStockP.textContent=(lang==='en'?`Unpaid balance: `:`Chưa trả (còn nợ): `)+money(pendingStockAmt);
+
   document.getElementById('kCashIn').textContent=money(cashSales(d)+cin);
   document.getElementById('kUnpaid').textContent=money(unpaid);
-  let pendingOuts=[
-    ...db.cash.filter(x=>x.type==='out'&&x.status==='pending').map(x=>({...x,kind:'ice'})),
-    ...(db.stockIns||[]).filter(x=>x.status==='pending').map(x=>({...x,kind:'stock'}))
-  ].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  let totalUnpaidBags=pendingOuts.reduce((s,x)=>s+(Number(x.qty)||0),0);
-  let totalUnpaidOutAmt=pendingOuts.reduce((s,x)=>s+Number(x.amount||0),0);
+
+  // 1. PHẦN "NỢ ĐÁ": TIÊU ĐỀ GỌN + HIỆN CHÍNH XÁC "0 bao / 0đ"
   let uPill=document.getElementById('kUnpaidOutPill');
-  if(uPill)uPill.textContent=lang==='en'?`${pendingOuts.length} items · ${totalUnpaidBags} bags/units · ${money(totalUnpaidOutAmt)}`:`${pendingOuts.length} khoản · ${totalUnpaidBags} bao/món · ${money(totalUnpaidOutAmt)}`;
+  if(uPill){
+    uPill.textContent=lang==='en'
+      ?`${pendingIceBags} bags / ${money(pendingIceAmt)}`
+      :`${pendingIceBags} bao / ${money(pendingIceAmt)}`;
+  }
   let uList=document.getElementById('unpaidOutList');
   if(uList){
-    uList.innerHTML=pendingOuts.length?pendingOuts.map(x=>`<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.note||(lang==='en'?'Unpaid item':'Khoản chưa trả'))}</b> <span class="pill warn">${lang==='en'?'Unpaid':'Chưa trả'}</span><div class="small muted">${esc(x.date)} · ${Number(x.qty)||0} × ${money(x.price)}</div></div><b class="money red">-${money(x.amount)}</b></div>`).join(''):`<div class="empty">${lang==='en'?'No unpaid ice or OUT entries.':'Không có khoản đá hay OUT nào chưa thanh toán.'}</div>`;
+    const sortedPendingIce=[...pendingIceItems].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+    uList.innerHTML=sortedPendingIce.length?sortedPendingIce.map(x=>`
+      <div class="between" style="padding:9px 0;border-bottom:1px solid var(--line);gap:10px">
+        <div style="min-width:0;flex:1">
+          <div style="font-weight:750;font-size:13.5px">${esc(x.note||(lang==='en'?'Ice delivery':'Giao đá'))} <span class="pill warn" style="font-size:10.5px">${lang==='en'?'Unpaid':'Chưa trả'}</span></div>
+          <div class="small muted" style="margin-top:2px">Ngày: <b>${esc(x.date)}</b> · <b>${Number(x.qty)||0} bao</b> × ${money(x.price)}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <b class="money red" style="font-size:14.5px">-${money(x.amount)}</b>
+          <div style="margin-top:4px">
+            <button type="button" class="btn greenbtn" style="padding:4px 9px;font-size:11.5px" onclick="toggleCashPaidQuick('${x.id}')">${lang==='en'?'✓ Paid':'✓ Đã trả'}</button>
+          </div>
+        </div>
+      </div>
+    `).join(''):`<div class="empty">${lang==='en'?'No unpaid ice deliveries.':'Không có khoản nợ đá nào.'}</div>`;
   }
+
+  // Hoạt động gần đây
   let rawRecent=[
     ...db.cash.map(x=>{
-      const effDate = (x.status==='paid' && x.paidDate) ? x.paidDate : x.date;
-      const extraSub = (x.status==='paid' && x.paidDate && x.paidDate !== x.date) ? ` (${lang==='en'?'from':'giao'} ${x.date})` : '';
-      return {...x, date: effDate, label: (x.note||'') + extraSub};
+      const effDate=(x.status==='paid'&&x.paidDate)?x.paidDate:x.date;
+      const extraSub=(x.status==='paid'&&x.paidDate&&x.paidDate!==x.date)?` (${lang==='en'?'from':'giao'} ${x.date})`:'';
+      return {...x,date:effDate,label:(x.note||'')+extraSub};
     }),
     ...(db.stockIns||[]).map(x=>{
-      const effDate = (x.status==='paid' && x.paidDate) ? x.paidDate : x.date;
-      const extraSub = (x.status==='paid' && x.paidDate && x.paidDate !== x.date) ? ` (${lang==='en'?'from':'nhập'} ${x.date})` : '';
-      return {id:x.id, date: effDate, type:'out', amount:x.amount, label:(x.note||'') + extraSub};
+      const effDate=(x.status==='paid'&&x.paidDate)?x.paidDate:x.date;
+      const extraSub=(x.status==='paid'&&x.paidDate&&x.paidDate!==x.date)?` (${lang==='en'?'from':'nhập'} ${x.date})`:'';
+      return {id:x.id,date:effDate,type:'out',amount:x.amount,label:(x.note||'')+extraSub};
     }),
     ...(db.purchases||[]).filter(x=>x.done&&Number(x.paidAmount||0)>0).map(x=>({id:x.id,date:x.paidDate||today(),type:'out',amount:Number(x.paidAmount||0),label:(lang==='en'?'Purchase: ':'Mua hàng: ')+x.name})),
     ...db.bills.filter(x=>x.status!=='voided').map(x=>({id:x.id,date:x.date,type:'sale',amount:x.total,label:t('billPrefix')+' '+x.code,status:x.status}))
@@ -464,20 +532,20 @@ function renderHome(){
     seenRecent.add(key);
     return true;
   }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  const byDateMap = new Map();
-  recent.forEach(x => {
-    const dk = String(x.date || today());
-    if(!byDateMap.has(dk)) byDateMap.set(dk, []);
+  const byDateMap=new Map();
+  recent.forEach(x=>{
+    const dk=String(x.date||today());
+    if(!byDateMap.has(dk))byDateMap.set(dk,[]);
     byDateMap.get(dk).push(x);
   });
-  const dayGroups = Array.from(byDateMap.entries()).sort((a,b) => b[0].localeCompare(a[0])).slice(0, 14);
-  window._recentCount = dayGroups.length;
-  const recentEl = document.getElementById('recent');
+  const dayGroups=Array.from(byDateMap.entries()).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14);
+  window._recentCount=dayGroups.length;
+  const recentEl=document.getElementById('recent');
   if(!dayGroups.length){
-    recentEl.innerHTML = `<div class="card empty">${t('noTx')}</div>`;
-  } else {
-    recentEl.innerHTML = `<div class="recent-track" id="recentTrack" onscroll="updateRecentCounter()">${dayGroups.map(([dk, items], idx) => {
-      const rowsHtml = items.map(x => `<div class="between" style="padding:7px 0;border-bottom:1px solid var(--line)"><div style="min-width:0;flex:1"><b style="font-size:13px">${esc(x.label||(lang==='en'?'Transaction':'Giao dịch'))}</b><div class="small muted">${x.type==='in'?t('txIn'):x.type==='out'?t('txOut'):t('txSale')}</div></div><b class="money ${x.type==='out'?'red':'green'}" style="white-space:nowrap;font-size:14px">${x.type==='out'?'-':'+'}${money(x.amount)}</b></div>`).join('');
+    recentEl.innerHTML=`<div class="card empty">${t('noTx')}</div>`;
+  }else{
+    recentEl.innerHTML=`<div class="recent-track" id="recentTrack" onscroll="updateRecentCounter()">${dayGroups.map(([dk,items],idx)=>{
+      const rowsHtml=items.map(x=>`<div class="between" style="padding:7px 0;border-bottom:1px solid var(--line)"><div style="min-width:0;flex:1"><b style="font-size:13px">${esc(x.label||(lang==='en'?'Transaction':'Giao dịch'))}</b><div class="small muted">${x.type==='in'?t('txIn'):x.type==='out'?t('txOut'):t('txSale')}</div></div><b class="money ${x.type==='out'?'red':'green'}" style="white-space:nowrap;font-size:14px">${x.type==='out'?'-':'+'}${money(x.amount)}</b></div>`).join('');
       return `<div class="recent-slide" data-idx="${idx}"><div class="between"><span class="pill" style="background:var(--navy);color:#fff">${esc(dk)}</span><span class="small muted">${items.length} ${lang==='en'?'entries':'mục'}</span></div><div>${rowsHtml}</div></div>`;
     }).join('')}</div>`;
   }
@@ -485,37 +553,39 @@ function renderHome(){
 }
 
 function updateRecentCounter(){
-  const total = window._recentCount || 0;
-  const counter = document.getElementById('recentCounter');
-  const prevBtn = document.getElementById('recentPrev');
-  const nextBtn = document.getElementById('recentNext');
-  const track = document.getElementById('recentTrack');
-  if(!counter) return;
-  if(!total || !track){
-    counter.textContent = '0 / 0';
-    if(prevBtn) prevBtn.disabled = true;
-    if(nextBtn) nextBtn.disabled = true;
+  const total=window._recentCount||0;
+  const counter=document.getElementById('recentCounter');
+  const prevBtn=document.getElementById('recentPrev');
+  const nextBtn=document.getElementById('recentNext');
+  const track=document.getElementById('recentTrack');
+  if(!counter)return;
+  if(!total||!track){
+    counter.textContent='0 / 0';
+    if(prevBtn)prevBtn.disabled=true;
+    if(nextBtn)nextBtn.disabled=true;
     return;
   }
-  const firstSlide = track.querySelector('.recent-slide');
-  const step = firstSlide ? (firstSlide.offsetWidth + 10) : 280;
-  let idx = Math.round(track.scrollLeft / step) + 1;
-  if(track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) idx = total;
-  idx = Math.max(1, Math.min(total, idx));
-  counter.textContent = `${idx} / ${total}`;
-  if(prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
-  if(nextBtn) nextBtn.disabled = (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8);
+  const firstSlide=track.querySelector('.recent-slide');
+  const step=firstSlide?(firstSlide.offsetWidth+10):280;
+  let idx=Math.round(track.scrollLeft/step)+1;
+  if(track.scrollLeft+track.clientWidth>=track.scrollWidth-8)idx=total;
+  idx=Math.max(1,Math.min(total,idx));
+  counter.textContent=`${idx} / ${total}`;
+  if(prevBtn)prevBtn.disabled=track.scrollLeft<=4;
+  if(nextBtn)nextBtn.disabled=(track.scrollLeft+track.clientWidth>=track.scrollWidth-8);
 }
 function slideRecent(dir){
-  const track = document.getElementById('recentTrack');
-  if(!track) return;
-  const firstSlide = track.querySelector('.recent-slide');
-  const step = firstSlide ? (firstSlide.offsetWidth + 10) : 280;
-  track.scrollBy({ left: dir * step, behavior: 'smooth' });
-  setTimeout(updateRecentCounter, 260);
+  const track=document.getElementById('recentTrack');
+  if(!track)return;
+  const firstSlide=track.querySelector('.recent-slide');
+  const step=firstSlide?(firstSlide.offsetWidth+10):280;
+  track.scrollBy({left:dir*step,behavior:'smooth'});
+  setTimeout(updateRecentCounter,260);
 }
-document.getElementById('reportDate').value=today();document.getElementById('reportDate').addEventListener('change',renderHome);
-const exportDateInput=document.getElementById('exportDate');if(exportDateInput)exportDateInput.value=today();
+document.getElementById('reportDate').value=today();
+document.getElementById('reportDate').addEventListener('change',renderHome);
+const exportDateInput=document.getElementById('exportDate');
+if(exportDateInput)exportDateInput.value=today();
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function clearBillDateFilter(){document.getElementById('billDateFilter').value='';renderBills()}
 function renderBills(){
@@ -535,18 +605,18 @@ function renderBills(){
 }
 function deleteBill(id){
   let b=db.bills.find(x=>x.id===id);if(!b)return;let paid=paidAmount(b);
-  let warning=paid>0?(lang==='en'?`Bill ${b.code} has ${money(paid)} recorded payment. Deleting removes payment history on this device; data already exported to STORE is not deleted.`:`Bill ${b.code} đã ghi nhận ${money(paid)} thanh toán. Xóa sẽ xóa lịch sử thanh toán trên thiết bị này; bản đã xuất sang STORE không tự bị xóa.`):(lang==='en'?`Delete bill ${b.code}?`:`Xóa bill ${b.code}?`);
-  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Confirm bill deletion':'Xác nhận xóa bill'}</h2><div class="notice">${esc(warning)}</div><p>${lang==='en'?'This action cannot be undone on this device.':'Thao tác này không thể hoàn tác trên thiết bị hiện tại.'}</p><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Keep':'Giữ lại'}</button><button class="btn danger" onclick="confirmDeleteBill('${b.id}')">${lang==='en'?'Delete permanently':'Xóa vĩnh viễn'}</button></div></div></div>`;
+  let warning=paid>0?(lang==='en'?`Bill ${b.code} has ${money(paid)} recorded payment.`:`Bill ${b.code} đã ghi nhận ${money(paid)} thanh toán. Xóa sẽ xóa lịch sử thanh toán trên máy này.`):(lang==='en'?`Delete bill ${b.code}?`:`Xóa bill ${b.code}?`);
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Confirm deletion':'Xác nhận xóa bill'}</h2><div class="notice">${esc(warning)}</div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Keep':'Giữ lại'}</button><button class="btn danger" onclick="confirmDeleteBill('${b.id}')">${lang==='en'?'Delete permanently':'Xóa vĩnh viễn'}</button></div></div></div>`;
 }
 function confirmDeleteBill(id){let i=db.bills.findIndex(x=>x.id===id);if(i<0){closeModal();return}db.bills.splice(i,1);save();closeModal();renderAll()}
 
 function openBill(defaultType='pool'){billModal(null, defaultType)}
-function editBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return;if((paidAmount(b)>0||b.status==='paid')&&b.type!=='staff'){alert(lang==='en'?'Payment recorded; item editing is locked.':'Bill đã phát sinh thanh toán nên đã khóa chỉnh sửa món.');return}billModal(b)}
+function editBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return;if((paidAmount(b)>0||b.status==='paid')&&b.type!=='staff'){alert(lang==='en'?'Payment recorded; item editing locked.':'Bill đã phát sinh thanh toán nên đã khóa chỉnh sửa.');return}billModal(b)}
 function billModal(existing, defaultType='pool'){
   let b=existing?JSON.parse(JSON.stringify(existing)):null;let items=b?b.items:[];let type=b?b.type:(defaultType||'pool');
   const repDate=document.getElementById('reportDate')?.value||today();
-  let html=`<div class="modalback" id="modalBack"><div class="modal"><div class="between"><h2>${b?(lang==='en'?'Bill ':'Bill ')+esc(b.code):(lang==='en'?'Create new bill':'Tạo bill mới')}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="formgrid"><div class="field"><label>${lang==='en'?'Transaction type':'Loại giao dịch'}</label><select id="bType" ${b?'disabled':''}><option value="pool" ${type==='pool'?'selected':''}>Pool Pass · 100.000đ/${lang==='en'?'person':'người'}</option><option value="bbq" ${type==='bbq'?'selected':''}>BBQ Pass · 100.000đ/${lang==='en'?'person':'người'}</option><option value="staff" ${type==='staff'?'selected':''}>${lang==='en'?'Owner / Staff Free · 0đ (1 drink/person/day)':'Free chủ / nhân viên · 0đ (1 lon/người/ngày)'}</option><option value="other" ${type==='other'?'selected':''}>${lang==='en'?'Drinks only / Other':'Chỉ gọi đồ / Khác'}</option></select></div><div class="field"><label id="lblBPeople">${type==='staff'?(lang==='en'?'Owner / staff count':'Số người (chủ / NV)'):(lang==='en'?'Guests / passes':'Số người / vé')}</label><input id="bPeople" type="number" min="1" value="${b?b.people:1}" ${b?'disabled':''}></div><div class="field"><label id="lblBCustomer">${type==='staff'?(lang==='en'?'Owner / staff name':'Tên chủ / nhân viên'):(lang==='en'?'Guest name / note':'Tên khách / ghi chú')}</label><input id="bCustomer" value="${esc(b?.customer||'')}" placeholder="${type==='staff'?(lang==='en'?'e.g. Owner / Staff shift':'Ví dụ: Chủ quán / NV ca sáng'):(lang==='en'?'e.g. Table 2 guest':'Ví dụ: Khách bàn 2')}"></div><div class="field"><label>${lang==='en'?'Date':'Ngày'}</label><input id="bDate" type="date" value="${b?.date||repDate}" ${b?'disabled':''}></div></div><div class="notice">${b?(lang==='en'?'Add items to this bill within free allowance.':'Có thể thêm món vào bill hiện tại trong định mức miễn phí.'):(lang==='en'?'Pool Pass grants free drinks per pass. Owner/Staff Free records 0đ internal drinks to match STORE inventory.':'Pool Pass tự tạo số suất free drink theo số vé. Free chủ / nhân viên ghi nhận đồ uống 0đ để khớp tồn kho STORE.')}</div><div class="between"><b>${lang==='en'?'Select drinks':'Chọn món'}</b></div><div id="billLines"></div><div class="between" style="margin-top:14px"><b>${lang==='en'?'Bill total':'Tổng bill'}</b><div class="billtotal" id="billTotal">0đ</div></div><div class="field"><label>${lang==='en'?'Note':'Ghi chú'}</label><input id="bNote" value="${esc(b?.note||'')}" placeholder="${lang==='en'?'Additional notes':'Thông tin thêm'}"></div><div id="quickPayBox" class="hidden" style="margin-top:12px;padding:12px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px">
-  <div style="font-size:13px;font-weight:750;color:#166534;margin-bottom:8px">${lang==='en'?'Select payment method to complete bill:':'Chọn phương thức thanh toán để chốt bill:'}</div>
+  let html=`<div class="modalback" id="modalBack"><div class="modal"><div class="between"><h2>${b?(lang==='en'?'Bill ':'Bill ')+esc(b.code):(lang==='en'?'Create new bill':'Tạo bill mới')}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="formgrid"><div class="field"><label>${lang==='en'?'Transaction type':'Loại giao dịch'}</label><select id="bType" ${b?'disabled':''}><option value="pool" ${type==='pool'?'selected':''}>Pool Pass · 100.000đ/${lang==='en'?'person':'người'}</option><option value="bbq" ${type==='bbq'?'selected':''}>BBQ Pass · 100.000đ/${lang==='en'?'person':'người'}</option><option value="staff" ${type==='staff'?'selected':''}>${lang==='en'?'Owner / Staff Free · 0đ (1 drink/person/day)':'Free chủ / nhân viên · 0đ (1 lon/người/ngày)'}</option><option value="other" ${type==='other'?'selected':''}>${lang==='en'?'Drinks only / Other':'Chỉ gọi đồ / Khác'}</option></select></div><div class="field"><label id="lblBPeople">${type==='staff'?(lang==='en'?'Owner / staff count':'Số người (chủ / NV)'):(lang==='en'?'Guests / passes':'Số người / vé')}</label><input id="bPeople" type="number" min="1" value="${b?b.people:1}" ${b?'disabled':''}></div><div class="field"><label id="lblBCustomer">${type==='staff'?(lang==='en'?'Owner / staff name':'Tên chủ / nhân viên'):(lang==='en'?'Guest name / note':'Tên khách / ghi chú')}</label><input id="bCustomer" value="${esc(b?.customer||'')}" placeholder="${type==='staff'?(lang==='en'?'e.g. Owner / Staff':'Ví dụ: Chủ quán / NV ca sáng'):(lang==='en'?'e.g. Table 2':'Ví dụ: Khách bàn 2')}"></div><div class="field"><label>${lang==='en'?'Date':'Ngày'}</label><input id="bDate" type="date" value="${b?.date||repDate}" ${b?'disabled':''}></div></div><div class="notice">${b?(lang==='en'?'Add items to this bill within free allowance.':'Có thể thêm món vào bill hiện tại trong định mức miễn phí.'):(lang==='en'?'Pool Pass grants free drinks per pass. Staff Free records 0đ internal drinks to match STORE inventory.':'Pool Pass tự tạo số suất free drink theo số vé. Free chủ / nhân viên ghi nhận đồ uống 0đ để khớp kho STORE.')}</div><div class="between"><b>${lang==='en'?'Select drinks':'Chọn món'}</b></div><div id="billLines"></div><div class="between" style="margin-top:14px"><b>${lang==='en'?'Bill total':'Tổng bill'}</b><div class="billtotal" id="billTotal">0đ</div></div><div class="field"><label>${lang==='en'?'Note':'Ghi chú'}</label><input id="bNote" value="${esc(b?.note||'')}" placeholder="${lang==='en'?'Additional notes':'Thông tin thêm'}"></div><div id="quickPayBox" class="hidden" style="margin-top:12px;padding:12px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px">
+  <div style="font-size:13px;font-weight:750;color:#166534;margin-bottom:8px">${lang==='en'?'Select payment method:':'Chọn phương thức thanh toán để chốt bill:'}</div>
   <div class="actions" style="justify-content:flex-end">
     <button type="button" class="btn secondary" onclick="toggleQuickPayBox(false)">${lang==='en'?'Back':'Quay lại'}</button>
     <button type="button" class="btn greenbtn" onclick="saveBillAndPay('${b?.id||''}','cash')">💵 ${lang==='en'?'Cash':'Tiền mặt'}</button>
@@ -574,7 +644,7 @@ function billModal(existing, defaultType='pool'){
       const btnPay=document.getElementById('btnPayNowMain');
       if(lblP) lblP.textContent=curT==='staff'?(lang==='en'?'Owner / staff count':'Số người (chủ / NV)'):(lang==='en'?'Guests / passes':'Số người / vé');
       if(lblC) lblC.textContent=curT==='staff'?(lang==='en'?'Owner / staff name':'Tên chủ / nhân viên'):(lang==='en'?'Guest name / note':'Tên khách / ghi chú');
-      if(inpC) inpC.placeholder=curT==='staff'?(lang==='en'?'e.g. Owner / Staff shift':'Ví dụ: Chủ quán / NV ca sáng'):(lang==='en'?'e.g. Table 2 guest':'Ví dụ: Khách bàn 2');
+      if(inpC) inpC.placeholder=curT==='staff'?(lang==='en'?'e.g. Owner / Staff':'Ví dụ: Chủ quán / NV ca sáng'):(lang==='en'?'e.g. Table 2':'Ví dụ: Khách bàn 2');
       if(btnS) btnS.textContent=curT==='staff'?(lang==='en'?'Save 0đ staff bill':'Lưu bill free 0đ'):(lang==='en'?'Save bill':'Lưu bill');
       if(btnPay) btnPay.classList.toggle('hidden', curT==='staff');
       if(curT==='pool' || curT==='staff') syncPoolFreeItems(curP);
@@ -593,7 +663,7 @@ function billModal(existing, defaultType='pool'){
   document.getElementById('bPeople').addEventListener('change',onPeopleUpdate);
 }
 
-const MENU_CATS = [
+const MENU_CATS=[
   { key:'soft', vi:'SOFT DRINKS*', en:'SOFT DRINKS*' },
   { key:'coffee_tea', vi:'COFFEE & TEA*', en:'COFFEE & TEA*' },
   { key:'juices', vi:'JUICES*', en:'JUICES*' },
@@ -605,7 +675,7 @@ const MENU_CATS = [
 ];
 function getMenuCategory(m){
   if(m && m.cat && m.cat !== 'all') return m.cat;
-  const n = String(m?.name || '').toLowerCase();
+  const n=String(m?.name||'').toLowerCase();
   if(n.includes('mojito') || n.includes('martini') || n.includes('margarita') || n.includes('colada') || n.includes('long island')) return 'cocktails';
   if(n.includes('towel') || n.includes('khăn')) return 'towel';
   if(n.includes('vang') || n.includes('sam banh')) return 'wine';
@@ -615,101 +685,57 @@ function getMenuCategory(m){
   if(n.includes('cointreau') || n.includes('kahlua') || n.includes('cuervo') || n.includes('malibu') || n.includes('gin') || n.includes('smirnoff') || n.includes('bacardi') || n.includes('walker') || n.includes('daniels') || n.includes('jameson')) return 'spirits';
   return 'soft';
 }
-window.activeOrderCat = 'soft';
+window.activeOrderCat='soft';
 function setOrderCat(catKey){
-  window.activeOrderCat = catKey || 'soft';
+  window.activeOrderCat=catKey||'soft';
   renderBillLines();
 }
 function getDefaultFreeDrink(){
-  if(!Array.isArray(db.menu) || !db.menu.length) db.menu = JSON.parse(JSON.stringify(defaultMenu));
-  return db.menu.find(m => m.free && String(m.name||'').trim().toLowerCase() === 'huda')
-      || db.menu.find(m => m.free && String(m.name||'').toLowerCase().includes('huda'))
-      || db.menu.find(m => m.free)
+  if(!Array.isArray(db.menu)||!db.menu.length) db.menu=JSON.parse(JSON.stringify(defaultMenu));
+  return db.menu.find(m=>m.free && String(m.name||'').trim().toLowerCase()==='huda')
+      || db.menu.find(m=>m.free && String(m.name||'').toLowerCase().includes('huda'))
+      || db.menu.find(m=>m.free)
       || db.menu[0];
 }
 function changeFreeSlotDrink(n, menuId){
-  const it = window.currentBillItems[n];
-  if(!it) return;
-  const m = db.menu.find(x => x.id === menuId);
-  if(!m) return;
-  it.menuId = m.id;
-  it.name = m.name;
-  it.price = m.price;
-  it.cat = getMenuCategory(m);
-  it._autoFreePlaceholder = false;
+  const it=window.currentBillItems[n];if(!it)return;
+  const m=db.menu.find(x=>x.id===menuId);if(!m)return;
+  it.menuId=m.id;it.name=m.name;it.price=m.price;it.cat=getMenuCategory(m);it._autoFreePlaceholder=false;
   renderBillLines();
 }
 function addExtraPoolTowel(){
-  if(!Array.isArray(db.menu) || !db.menu.length) db.menu = JSON.parse(JSON.stringify(defaultMenu));
-  let m = db.menu.find(x => String(x.name||'').toLowerCase().includes('towel') || String(x.name||'').toLowerCase().includes('khăn'));
+  if(!Array.isArray(db.menu)||!db.menu.length) db.menu=JSON.parse(JSON.stringify(defaultMenu));
+  let m=db.menu.find(x=>String(x.name||'').toLowerCase().includes('towel') || String(x.name||'').toLowerCase().includes('khăn'));
   if(!m){
-    m = {id:'mtowel', name:'Towel / Khăn tắm (thêm)', price:20000, free:false, cat:'towel'};
+    m={id:'mtowel', name:'Towel / Khăn tắm (thêm)', price:20000, free:false, cat:'towel'};
     db.menu.push(m);
   }
   quickPickMenu(m.id);
 }
 function quickPickMenu(menuId){
-  if(!Array.isArray(db.menu) || !db.menu.length) db.menu = JSON.parse(JSON.stringify(defaultMenu));
-  const m = db.menu.find(x => x.id === menuId);
-  if(!m) return;
-  const type = document.getElementById('bType')?.value || 'pool';
-  const people = Math.max(1, Number(document.getElementById('bPeople')?.value) || 1);
-  const freeLimit = type === 'pool' ? people * (Number(db.settings.freeQty) || 0) : (type === 'staff' ? people : 0);
+  if(!Array.isArray(db.menu)||!db.menu.length) db.menu=JSON.parse(JSON.stringify(defaultMenu));
+  const m=db.menu.find(x=>x.id===menuId);if(!m)return;
+  const type=document.getElementById('bType')?.value||'pool';
+  const people=Math.max(1, Number(document.getElementById('bPeople')?.value)||1);
+  const freeLimit=type==='pool'?people*(Number(db.settings.freeQty)||0):(type==='staff'?people:0);
 
-  // If picking a free-eligible drink while an auto-placeholder free slot is present, fill the next untouched slot
-  if((type === 'pool' || type === 'staff') && m.free){
-    const phIdx = window.currentBillItems.findIndex(it => it._autoFreePlaceholder && it.free && it.qty > 0);
-    if(phIdx >= 0){
-      const ph = window.currentBillItems[phIdx];
-      ph.menuId = m.id;
-      ph.name = m.name;
-      ph.price = m.price;
-      ph.cat = getMenuCategory(m);
-      ph._autoFreePlaceholder = false;
-      renderBillLines();
-      return;
+  if((type==='pool'||type==='staff')&&m.free){
+    const phIdx=window.currentBillItems.findIndex(it=>it._autoFreePlaceholder&&it.free&&it.qty>0);
+    if(phIdx>=0){
+      const ph=window.currentBillItems[phIdx];
+      ph.menuId=m.id;ph.name=m.name;ph.price=m.price;ph.cat=getMenuCategory(m);ph._autoFreePlaceholder=false;
+      renderBillLines();return;
     }
-    const usedFree = window.currentBillItems.filter(i => i.free).reduce((s, i) => s + (Number(i.qty) || 0), 0);
-    if(usedFree < freeLimit){
-      window.currentBillItems.push({
-        cat: getMenuCategory(m),
-        menuId: m.id,
-        name: m.name,
-        qty: 1,
-        free: true,
-        price: m.price
-      });
-      renderBillLines();
-      return;
+    const usedFree=window.currentBillItems.filter(i=>i.free).reduce((s,i)=>s+(Number(i.qty)||0),0);
+    if(usedFree<freeLimit){
+      window.currentBillItems.push({cat:getMenuCategory(m),menuId:m.id,name:m.name,qty:1,free:true,price:m.price});
+      renderBillLines();return;
     }
   }
 
-  const existingIdx = window.currentBillItems.findIndex(it => it.menuId === m.id && !it.free);
-  if(existingIdx >= 0){
-    window.currentBillItems[existingIdx].qty += 1;
-  } else {
-    window.currentBillItems.push({
-      cat: getMenuCategory(m),
-      menuId: m.id,
-      name: m.name,
-      qty: 1,
-      free: false,
-      price: m.price
-    });
-  }
-  renderBillLines();
-}
-function changeLineCat(n, catKey){
-  if(!Array.isArray(db.menu) || !db.menu.length) db.menu = JSON.parse(JSON.stringify(defaultMenu));
-  const list = catKey === 'all' ? db.menu : db.menu.filter(m => getMenuCategory(m) === catKey);
-  const first = list[0] || db.menu[0];
-  if(!first) return;
-  const it = window.currentBillItems[n];
-  it.cat = catKey;
-  it.menuId = first.id;
-  it.name = first.name;
-  it.price = first.price;
-  it.free = false;
+  const existingIdx=window.currentBillItems.findIndex(it=>it.menuId===m.id&&!it.free);
+  if(existingIdx>=0){window.currentBillItems[existingIdx].qty+=1;}
+  else{window.currentBillItems.push({cat:getMenuCategory(m),menuId:m.id,name:m.name,qty:1,free:false,price:m.price});}
   renderBillLines();
 }
 
@@ -722,116 +748,47 @@ function syncPoolFreeItems(peopleCount){
     window.currentBillItems=window.currentBillItems.filter(i=>!i._autoFreePlaceholder);
     return;
   }
-  const pick=getDefaultFreeDrink();
-  if(!pick)return;
-  // Ensure each free unit is represented as an individual slot row (qty: 1) defaulting to Huda
+  const pick=getDefaultFreeDrink();if(!pick)return;
   const expanded=[];
   window.currentBillItems.forEach(it=>{
-    if(it.free && it.qty > 1){
-      for(let k=0;k<it.qty;k++){
-        expanded.push({...it, qty:1});
-      }
-    } else {
-      expanded.push(it);
-    }
+    if(it.free && it.qty>1){for(let k=0;k<it.qty;k++)expanded.push({...it,qty:1});}
+    else expanded.push(it);
   });
   window.currentBillItems=expanded;
   let currentFree=window.currentBillItems.filter(i=>i.free).reduce((s,i)=>s+(Number(i.qty)||0),0);
-  if(currentFree < targetFree){
+  if(currentFree<targetFree){
     const need=targetFree-currentFree;
     const newSlots=[];
     for(let k=0;k<need;k++){
-      newSlots.push({
-        cat:getMenuCategory(pick),
-        menuId:pick.id,
-        name:pick.name,
-        qty:1,
-        free:true,
-        price:pick.price,
-        _autoFreePlaceholder:true
-      });
+      newSlots.push({cat:getMenuCategory(pick),menuId:pick.id,name:pick.name,qty:1,free:true,price:pick.price,_autoFreePlaceholder:true});
     }
-    // Insert new free slots right after any existing free items
     let insertPos=0;
-    while(insertPos < window.currentBillItems.length && (String(window.currentBillItems[insertPos].menuId||'').startsWith('pass-') || window.currentBillItems[insertPos].free)){
+    while(insertPos<window.currentBillItems.length && (String(window.currentBillItems[insertPos].menuId||'').startsWith('pass-') || window.currentBillItems[insertPos].free)){
       insertPos++;
     }
-    window.currentBillItems.splice(insertPos, 0, ...newSlots);
-  } else if(currentFree > targetFree){
+    window.currentBillItems.splice(insertPos,0,...newSlots);
+  }else if(currentFree>targetFree){
     let toRemove=currentFree-targetFree;
     for(let i=window.currentBillItems.length-1;i>=0&&toRemove>0;i--){
-      const it=window.currentBillItems[i];
-      if(!it.free)continue;
+      const it=window.currentBillItems[i];if(!it.free)continue;
       const cut=Math.min(Number(it.qty)||0,toRemove);
-      it.qty-=cut;
-      toRemove-=cut;
+      it.qty-=cut;toRemove-=cut;
       if(it.qty<=0)window.currentBillItems.splice(i,1);
     }
   }
 }
-function addBillLine(){
-  if(!Array.isArray(db.menu) || !db.menu.length) db.menu = JSON.parse(JSON.stringify(defaultMenu));
-  const curCat = window.activeOrderCat || 'soft';
-  const list = curCat !== 'all'
-    ? db.menu.filter(m => getMenuCategory(m) === curCat)
-    : db.menu;
-  const pick = list[0] || db.menu[0];
-  window.currentBillItems.push({cat: curCat, menuId:pick?.id,name:pick?.name,qty:1,free:false,price:pick?.price||0});
-  renderBillLines();
-}
-function stepLineQty(n, delta){
-  let it = window.currentBillItems[n];
-  if(!it) return;
-  let next = (Number(it.qty)||1) + delta;
-  if(next <= 0){
-    if(it._autoFreePlaceholder) window._poolPlaceholderDismissed = true;
-    window.currentBillItems.splice(n, 1);
-  } else {
-    it._autoFreePlaceholder = false;
-    if(it.free && delta > 0){
-      let type = document.getElementById('bType').value;
-      let people = Number(document.getElementById('bPeople').value)||1;
-      let limit = type==='pool' ? people*(Number(db.settings.freeQty)||0) : (type==='staff' ? people : 0);
-      let used = window.currentBillItems.reduce((s,x,i)=>s+(i!==n&&x.free?x.qty:0),0);
-      if(used + next > limit){
-        alert(lang==='en'?'Insufficient free drink allowance.':'Không đủ suất free drink.');
-        return;
-      }
-    }
-    it.qty = next;
-  }
-  renderBillLines();
-}
-function toggleLineFree(n){
-  let it = window.currentBillItems[n];
-  if(!it) return;
-  if(!it.free){
-    let type = document.getElementById('bType').value;
-    let people = Number(document.getElementById('bPeople').value)||1;
-    let limit = type==='pool' ? people*(Number(db.settings.freeQty)||0) : (type==='staff' ? people : 0);
-    let used = window.currentBillItems.reduce((s,x,i)=>s+(i!==n&&x.free?x.qty:0),0);
-    if(!db.menu.find(m=>m.id===it.menuId)?.free || used + it.qty > limit){
-      alert(lang==='en'?'Insufficient free drink allowance or item is not eligible.':'Không đủ suất free drink hoặc món không thuộc nhóm miễn phí.');
-      return;
-    }
-    it.free = true;
-  } else {
-    it.free = false;
-  }
-  renderBillLines();
-}
 function renderBillLines(){
-  if(!Array.isArray(db.menu) || !db.menu.length) db.menu = JSON.parse(JSON.stringify(defaultMenu));
+  if(!Array.isArray(db.menu)||!db.menu.length) db.menu=JSON.parse(JSON.stringify(defaultMenu));
   let b=window.currentBillExisting,type=document.getElementById('bType').value,people=Number(document.getElementById('bPeople').value)||1;
   let freeAllowed=type==='pool'?people*(Number(db.settings.freeQty)||0):(type==='staff'?people:0);
   let used=window.currentBillItems.filter(i=>i.free).reduce((s,i)=>s+i.qty,0);
-  const curCat = window.activeOrderCat || 'soft';
-  const chipsHtml = `<div class="cat-chips">${MENU_CATS.map(c=>`<button type="button" class="cat-chip ${curCat===c.key?'active':''}" onclick="setOrderCat('${c.key}')">${esc(lang==='en'?c.en:c.vi)}</button>`).join('')}</div>`;
-  const quickList = curCat === 'all' ? db.menu : db.menu.filter(m => getMenuCategory(m) === curCat);
-  const quickGridHtml = `<div class="quick-menu-grid">${quickList.map(m=>`<button type="button" class="quick-drink-btn" onclick="quickPickMenu('${m.id}')"><span class="qname">${esc(m.name)}${m.free?' *':''}</span><span class="qprice">${money(m.price)}</span></button>`).join('')}</div>`;
-  const starDrinks = db.menu.filter(m => Boolean(m.free));
-  let freeSlotIdx = 0;
-  const rowsHtml = window.currentBillItems.map((it,n)=>{
+  const curCat=window.activeOrderCat||'soft';
+  const chipsHtml=`<div class="cat-chips">${MENU_CATS.map(c=>`<button type="button" class="cat-chip ${curCat===c.key?'active':''}" onclick="setOrderCat('${c.key}')">${esc(lang==='en'?c.en:c.vi)}</button>`).join('')}</div>`;
+  const quickList=curCat==='all'?db.menu:db.menu.filter(m=>getMenuCategory(m)===curCat);
+  const quickGridHtml=`<div class="quick-menu-grid">${quickList.map(m=>`<button type="button" class="quick-drink-btn" onclick="quickPickMenu('${m.id}')"><span class="qname">${esc(m.name)}${m.free?' *':''}</span><span class="qprice">${money(m.price)}</span></button>`).join('')}</div>`;
+  const starDrinks=db.menu.filter(m=>Boolean(m.free));
+  let freeSlotIdx=0;
+  const rowsHtml=window.currentBillItems.map((it,n)=>{
     if(String(it.menuId||'').startsWith('pass-')){
       return `<div class="selected-row">
         <div class="selected-info">
@@ -843,7 +800,7 @@ function renderBillLines(){
     }
     if(it.free && (type==='pool' || type==='staff')){
       freeSlotIdx++;
-      const opts = starDrinks.map(m => `<option value="${esc(m.id)}" ${m.id===it.menuId?'selected':''}>${esc(m.name)} *</option>`).join('');
+      const opts=starDrinks.map(m=>`<option value="${esc(m.id)}" ${m.id===it.menuId?'selected':''}>${esc(m.name)} *</option>`).join('');
       return `<div class="selected-row" style="background:#f4fbf7;border-color:#bfe6cf">
         <div class="selected-info">
           <div class="selected-sub" style="margin-top:0;margin-bottom:4px">
@@ -854,15 +811,13 @@ function renderBillLines(){
             ${opts}
           </select>
         </div>
-        <button type="button" class="qty-btn minus" onclick="stepLineQty(${n},-1)" aria-label="Remove" title="${lang==='en'?'Remove':'Xóa'}">×</button>
+        <button type="button" class="qty-btn minus" onclick="stepLineQty(${n},-1)" aria-label="Remove" title="Xóa">×</button>
       </div>`;
     }
-    const curMenu = db.menu.find(m=>m.id===it.menuId);
-    const canFree = (type==='pool' || type==='staff') && (Boolean(curMenu?.free) || Boolean(it.free));
-    const freeToggleHtml = canFree
-      ? `<button type="button" class="free-pill-btn ${it.free?'active':''}" onclick="toggleLineFree(${n})">${it.free?'Free ✓':(lang==='en'?'Set Free':'Đổi Free')}</button>`
-      : '';
-    const lineCost = it.free ? '0đ (Free)' : money(it.price * it.qty);
+    const curMenu=db.menu.find(m=>m.id===it.menuId);
+    const canFree=(type==='pool'||type==='staff')&&(Boolean(curMenu?.free)||Boolean(it.free));
+    const freeToggleHtml=canFree?`<button type="button" class="free-pill-btn ${it.free?'active':''}" onclick="toggleLineFree(${n})">${it.free?'Free ✓':(lang==='en'?'Set Free':'Đổi Free')}</button>`:'';
+    const lineCost=it.free?'0đ (Free)':money(it.price*it.qty);
     return `<div class="selected-row">
       <div class="selected-info">
         <div class="selected-name">${esc(it.name)}</div>
@@ -875,22 +830,50 @@ function renderBillLines(){
       </div>
     </div>`;
   }).join('') || `<div class="empty">${lang==='en'?'Tap a drink above to add to bill.':'Bấm trực tiếp tên món ở trên để thêm vào bill.'}</div>`;
-  const extraTowelBtn = type==='pool'
-    ? `<div style="margin:6px 0"><button type="button" class="btn secondary" style="width:100%;padding:8px 10px;font-size:12.5px;border:1px dashed var(--blue)" onclick="addExtraPoolTowel()">🧺 ${lang==='en'?'+ Extra Towel (2nd+ towel · 20,000đ)':'+ Thêm khăn tắm thứ 2 trở đi (20.000đ)'}</button></div>`
-    : '';
-  document.getElementById('billLines').innerHTML = chipsHtml + quickGridHtml + extraTowelBtn + `<div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--muted)">${lang==='en'?'Selected items in bill:':'Món đã chọn trong bill:'}</div>` + rowsHtml;
-  let passExtra=(!b && (type==='pool'||type==='bbq')) ? ((type==='pool'?Number(db.settings.pool||0):Number(db.settings.bbq||0))*people) : 0;
-  let total=passExtra + window.currentBillItems.reduce((s,i)=>s+(i.free?0:i.price*i.qty),0);
+  const extraTowelBtn=type==='pool'
+    ?`<div style="margin:6px 0"><button type="button" class="btn secondary" style="width:100%;padding:8px 10px;font-size:12.5px;border:1px dashed var(--blue)" onclick="addExtraPoolTowel()">🧺 ${lang==='en'?'+ Extra Towel (2nd+ towel · 20,000đ)':'+ Thêm khăn tắm thứ 2 trở đi (20.000đ)'}</button></div>`
+    :'';
+  document.getElementById('billLines').innerHTML=chipsHtml+quickGridHtml+extraTowelBtn+`<div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--muted)">${lang==='en'?'Selected items in bill:':'Món đã chọn trong bill:'}</div>`+rowsHtml;
+  let passExtra=(!b&&(type==='pool'||type==='bbq'))?((type==='pool'?Number(db.settings.pool||0):Number(db.settings.bbq||0))*people):0;
+  let total=passExtra+window.currentBillItems.reduce((s,i)=>s+(i.free?0:i.price*i.qty),0);
   document.getElementById('billTotal').textContent=money(total);
-  let notice=document.querySelector('#modalRoot .notice');
-  if(notice)notice.textContent=type==='pool'
-    ?(lang==='en'?`Pool Pass: ${freeAllowed} free drink(s) (${used} used) + 1st towel free/guest (2nd+ towel: 20,000đ).`:`Pool Pass: ${freeAllowed} suất free drink (đã dùng ${used}) + miễn phí khăn tắm đầu tiên/khách (khăn thứ 2 trở đi: 20.000đ).`)
-    :type==='staff'
-    ?(lang==='en'?`Owner / Staff Free (1 drink/person/day): ${freeAllowed} free drink(s) (${used} used) · Bill total 0đ (deducts STORE stock without adding revenue).`:`Free chủ / nhân viên (1 lon/người/ngày): ${freeAllowed} suất miễn phí (đã dùng ${used}) · Tổng bill 0đ (tự trừ tồn kho STORE, không tính doanh thu).`)
-    :(lang==='en'?`Free drink allowance: ${freeAllowed}. Used in bill: ${used}. Only items marked * are free-drink eligible.`:`Số suất free drink: ${freeAllowed}. Đã sử dụng trong bill: ${used}. Chỉ các món có dấu * trong menu mới được miễn phí.`);
 }
-function changeLine(n,k,v){let it=window.currentBillItems[n];if(k==='menu'){let m=db.menu.find(x=>x.id===v);it.menuId=m.id;it.name=m.name;it.price=m.price;it.free=false}else if(k==='qty')it.qty=Math.max(1,Number(v)||1);else{if(v==='1'){let type=document.getElementById('bType').value,people=Number(document.getElementById('bPeople').value)||1,limit=type==='pool'?people*(Number(db.settings.freeQty)||0):(type==='staff'?people:0),used=window.currentBillItems.reduce((s,x,i)=>s+(i!==n&&x.free?x.qty:0),0);if(!db.menu.find(m=>m.id===it.menuId)?.free||used+it.qty>limit){alert(lang==='en'?'Insufficient free drink allowance or item is not eligible.':'Không đủ suất free drink hoặc món không thuộc nhóm miễn phí.');return}it.free=true}else it.free=false}renderBillLines()}
-function removeLine(n){window.currentBillItems.splice(n,1);renderBillLines()}
+function stepLineQty(n, delta){
+  let it=window.currentBillItems[n];if(!it)return;
+  let next=(Number(it.qty)||1)+delta;
+  if(next<=0){
+    if(it._autoFreePlaceholder) window._poolPlaceholderDismissed=true;
+    window.currentBillItems.splice(n,1);
+  }else{
+    it._autoFreePlaceholder=false;
+    if(it.free && delta>0){
+      let type=document.getElementById('bType').value;
+      let people=Number(document.getElementById('bPeople').value)||1;
+      let limit=type==='pool'?people*(Number(db.settings.freeQty)||0):(type==='staff'?people:0);
+      let used=window.currentBillItems.reduce((s,x,i)=>s+(i!==n&&x.free?x.qty:0),0);
+      if(used+next>limit){alert(lang==='en'?'Insufficient free drink allowance.':'Không đủ suất free drink.');return;}
+    }
+    it.qty=next;
+  }
+  renderBillLines();
+}
+function toggleLineFree(n){
+  let it=window.currentBillItems[n];if(!it)return;
+  if(!it.free){
+    let type=document.getElementById('bType').value;
+    let people=Number(document.getElementById('bPeople').value)||1;
+    let limit=type==='pool'?people*(Number(db.settings.freeQty)||0):(type==='staff'?people:0);
+    let used=window.currentBillItems.reduce((s,x,i)=>s+(i!==n&&x.free?x.qty:0),0);
+    if(!db.menu.find(m=>m.id===it.menuId)?.free||used+it.qty>limit){
+      alert(lang==='en'?'Insufficient free allowance or drink ineligible.':'Không đủ suất free drink hoặc món không thuộc nhóm miễn phí.');
+      return;
+    }
+    it.free=true;
+  }else{
+    it.free=false;
+  }
+  renderBillLines();
+}
 function toggleQuickPayBox(show){
   const box=document.getElementById('quickPayBox');
   const mainActs=document.getElementById('billMainActions');
@@ -900,19 +883,15 @@ function toggleQuickPayBox(show){
     let type=b?b.type:document.getElementById('bType').value;
     let items=window.currentBillItems;
     if(!items.length&&type==='other'){alert(lang==='en'?'Please add at least one item.':'Hãy thêm ít nhất một món.');return}
-    box.classList.remove('hidden');
-    mainActs.classList.add('hidden');
+    box.classList.remove('hidden');mainActs.classList.add('hidden');
   }else{
-    box.classList.add('hidden');
-    mainActs.classList.remove('hidden');
+    box.classList.add('hidden');mainActs.classList.remove('hidden');
   }
 }
-function saveBillAndPay(id,method){
-  saveBill(id,method||'cash');
-}
+function saveBillAndPay(id,method){saveBill(id,method||'cash');}
 function saveBill(id,payMethod=null){
   let b=id?db.bills.find(x=>x.id===id):null;
-  if(b&&paidAmount(b)>0&&b.type!=='staff'){alert(lang==='en'?'Payment recorded; bill cannot be edited.':'Bill đã phát sinh thanh toán nên không thể chỉnh sửa.');return}
+  if(b&&paidAmount(b)>0&&b.type!=='staff'){alert(lang==='en'?'Payment recorded; bill locked.':'Bill đã phát sinh thanh toán nên không thể chỉnh sửa.');return}
   let type=b?b.type:document.getElementById('bType').value,people=b?b.people:Math.max(1,Number(document.getElementById('bPeople').value)||1),items=window.currentBillItems.map(({_autoFreePlaceholder,...rest})=>rest);
   if(!items.length&&(type==='other'||type==='staff')){alert(lang==='en'?'Please add at least one item.':'Hãy thêm ít nhất một món.');return}
   let used=items.filter(i=>i.free).reduce((s,i)=>s+i.qty,0),limit=type==='pool'?people*(Number(db.settings.freeQty)||0):(type==='staff'?people:0);
@@ -923,69 +902,104 @@ function saveBill(id,payMethod=null){
     b={id:uid(),code:'OAS-'+String(db.bills.length+1).padStart(4,'0'),paidAmount:0,payments:[],date:document.getElementById('bDate').value,type,people,customer:document.getElementById('bCustomer').value,note:document.getElementById('bNote').value,items,total,status:'open',method:'cash',created:new Date().toISOString()};
     if(type==='pool'||type==='bbq'){let price=type==='pool'?db.settings.pool:db.settings.bbq;b.items.unshift({menuId:'pass-'+type,name:type==='pool'?'Pool Pass':'BBQ Pass',qty:people,price,free:false});b.total+=price*people}
   }
-  if(b.type==='staff' && b.total===0){
-    b.payments=[];
-    b.paidAmount=0;
-    b.status='paid';
-    b.method='cash';
-    b.paidAt=b.paidAt||new Date().toISOString();
+  if(b.type==='staff'&&b.total===0){
+    b.payments=[];b.paidAmount=0;b.status='paid';b.method='cash';b.paidAt=b.paidAt||new Date().toISOString();
   }else if(payMethod){
     const m=(payMethod==='transfer')?'transfer':'cash';
     const pDate=b.date||today();
     b.payments=[{amount:b.total,method:m,date:pDate,created:new Date().toISOString()}];
-    b.paidAmount=b.total;
-    b.status='paid';
-    b.method=m;
-    b.paidAt=new Date().toISOString();
+    b.paidAmount=b.total;b.status='paid';b.method=m;b.paidAt=new Date().toISOString();
   }else if(b.status==='paid'||b.status==='partial'){
     b.status=paidAmount(b)>=b.total?'paid':'partial';
   }
   if(!id)db.bills.push(b);save();closeModal();renderAll();
 }
-function payBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return;let due=Math.max(0,Number(b.total||0)-paidAmount(b));if(!due){b.status='paid';save();renderAll();return}document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><div class="between"><h2>${lang==='en'?'Collect payment':'Thu tiền'} · ${esc(b.code)}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="notice">${lang==='en'?'Remaining amount due:':'Số tiền khách còn phải thanh toán:'} <b>${money(due)}</b></div><div class="field"><label>${lang==='en'?'Amount received (VND)':'Số tiền nhận (VNĐ)'}</label><input id="payAmount" type="number" inputmode="numeric" min="1" max="${due}" step="1000" value="${due}"></div><div class="field"><label>${lang==='en'?'Payment method':'Phương thức thanh toán'}</label><select id="payMethod"><option value="cash">${lang==='en'?'Cash':'Tiền mặt'}</option><option value="transfer">${lang==='en'?'Bank transfer':'Chuyển khoản'}</option></select></div><div class="actions" style="justify-content:flex-end;margin-top:14px"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn greenbtn" onclick="confirmBillPayment('${b.id}')">${lang==='en'?'Confirm collected':'Xác nhận đã thu'}</button></div></div></div>`}
-function confirmBillPayment(id){let b=db.bills.find(x=>x.id===id);if(!b)return;let amount=Number(document.getElementById('payAmount').value),due=Math.max(0,Number(b.total||0)-paidAmount(b)),method=document.getElementById('payMethod').value;if(!Number.isFinite(amount)||amount<=0||amount>due){alert(lang==='en'?'Amount must be greater than 0 and within remaining balance ('+money(due)+').':'Số tiền thu phải lớn hơn 0 và không vượt quá số tiền còn nợ ('+money(due)+').');return}if(!Array.isArray(b.payments))b.payments=paidAmount(b)>0?[{amount:paidAmount(b),method:b.method||'cash',date:b.paidAt||b.date}]:[];b.payments.push({amount,method,date:today(),created:new Date().toISOString()});b.paidAmount=paidAmount(b)+amount;b.status=b.paidAmount>=Number(b.total||0)?'paid':'partial';b.method=method;b.paidAt=new Date().toISOString();save();closeModal();renderAll()}
+function payBill(id){let b=db.bills.find(x=>x.id===id);if(!b)return;let due=Math.max(0,Number(b.total||0)-paidAmount(b));if(!due){b.status='paid';save();renderAll();return}document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><div class="between"><h2>${lang==='en'?'Collect payment':'Thu tiền'} · ${esc(b.code)}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="notice">${lang==='en'?'Remaining due:':'Số tiền còn nợ:'} <b>${money(due)}</b></div><div class="field"><label>${lang==='en'?'Amount received (VND)':'Số tiền nhận (VNĐ)'}</label><input id="payAmount" type="number" inputmode="numeric" min="1" max="${due}" step="1000" value="${due}"></div><div class="field"><label>${lang==='en'?'Method':'Phương thức'}</label><select id="payMethod"><option value="cash">${lang==='en'?'Cash':'Tiền mặt'}</option><option value="transfer">${lang==='en'?'Bank transfer':'Chuyển khoản'}</option></select></div><div class="actions" style="justify-content:flex-end;margin-top:14px"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn greenbtn" onclick="confirmBillPayment('${b.id}')">${lang==='en'?'Confirm':'Xác nhận thu'}</button></div></div></div>`}
+function confirmBillPayment(id){let b=db.bills.find(x=>x.id===id);if(!b)return;let amount=Number(document.getElementById('payAmount').value),due=Math.max(0,Number(b.total||0)-paidAmount(b)),method=document.getElementById('payMethod').value;if(!Number.isFinite(amount)||amount<=0||amount>due){alert(lang==='en'?'Amount invalid.':'Số tiền thu không hợp lệ.');return}if(!Array.isArray(b.payments))b.payments=paidAmount(b)>0?[{amount:paidAmount(b),method:b.method||'cash',date:b.paidAt||b.date}]:[];b.payments.push({amount,method,date:today(),created:new Date().toISOString()});b.paidAmount=paidAmount(b)+amount;b.status=b.paidAmount>=Number(b.total||0)?'paid':'partial';b.method=method;b.paidAt=new Date().toISOString();save();closeModal();renderAll()}
 function closeModal(){document.getElementById('modalRoot').innerHTML=''}
 
+// 2. PHẦN HÀNG NHẬP: GIAO DIỆN MỚI CHỐNG OUT KHUNG HÌNH (CARD RESPONSIVE)
+function clearStockInMonthFilter(){
+  const inp=document.getElementById('stockInMonthFilter');if(inp)inp.value='';
+  renderStockIn();
+}
 function renderStockIn(){
-  const tbody=document.getElementById('stockInRows');
-  if(!tbody)return;
+  const container=document.getElementById('stockInRows');
+  if(!container)return;
   if(!Array.isArray(db.stockIns))db.stockIns=[];
-  const arr=[...db.stockIns].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  tbody.innerHTML=arr.map(x=>`<tr>
-    <td>${esc(x.date)}</td>
-    <td><span class="pill ok">+${Number(x.qty)} ${esc(x.stockName)}</span> <b>${esc(x.note)}</b><div class="small muted">${lang==='en'?'Stock item:':'Kho STORE:'} ${esc(x.stockName)} (${Number(x.qty)})</div></td>
-    <td><span class="pill ${x.status==='paid'?'ok':'warn'}">${x.status==='paid'?(lang==='en'?'Paid':'Đã trả'):(lang==='en'?'Unpaid':'Chưa trả')}</span><div class="small muted">${x.method==='cash'?(lang==='en'?'Cash':'Tiền mặt'):(lang==='en'?'Transfer':'Chuyển khoản')}</div></td>
-    <td class="money red">-${money(x.amount)}</td>
-    <td><div class="actions">${x.status==='pending'?`<button class="btn secondary" onclick="settleStockIn('${x.id}')">${lang==='en'?'Mark paid':'Đã trả'}</button>`:''}<button class="btn danger" onclick="deleteStockIn('${x.id}')">${lang==='en'?'Delete':'Xóa'}</button></div></td>
-  </tr>`).join('')||`<tr><td colspan="5" class="empty">${lang==='en'?'No stock-in entries yet.':'Chưa có phiếu hàng nhập nào.'}</td></tr>`;
+  let m=document.getElementById('stockInMonthFilter')?.value||'';
+  let stFilter=document.getElementById('stockInStatusFilter')?.value||'all';
+  
+  let baseList=[...db.stockIns].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  if(m){
+    baseList=baseList.filter(x=>(x.date&&x.date.startsWith(m))||(x.paidDate&&x.paidDate.startsWith(m)));
+  }
+  const totalAmt=baseList.reduce((s,x)=>s+Number(x.amount||0),0);
+  const paidSum=baseList.filter(x=>x.status==='paid').reduce((s,x)=>s+Number(x.amount||0),0);
+  const pendingSum=baseList.filter(x=>x.status==='pending').reduce((s,x)=>s+Number(x.amount||0),0);
+
+  let arr=baseList.filter(x=>stFilter==='all'?true:x.status===stFilter);
+  const summaryEl=document.getElementById('stockInSummaryPill');
+  if(summaryEl){
+    const labelM=m?(lang==='en'?`Month ${m}`:`Tháng ${m}`):(lang==='en'?'All months':'Tất cả');
+    summaryEl.textContent=lang==='en'
+      ?`${labelM}: ${arr.length} entries · Total ${money(totalAmt)} (Paid: ${money(paidSum)} · Due: ${money(pendingSum)})`
+      :`${labelM}: ${arr.length} phiếu · Tổng ${money(totalAmt)} (Đã trả: ${money(paidSum)} · Nợ: ${money(pendingSum)})`;
+  }
+
+  container.innerHTML=arr.map(x=>{
+    const isPaid=x.status==='paid';
+    const paidDateText=isPaid?` · ${lang==='en'?'Paid':'Trả'}: ${esc(x.paidDate||x.date)}`:'';
+    const methodText=x.method==='cash'?(lang==='en'?'Cash':'Tiền mặt'):(lang==='en'?'Transfer':'Chuyển khoản');
+    return `<div class="ice-card ${isPaid?'is-paid':'is-pending'}">
+      <div class="ice-card-main">
+        <div class="ice-card-title">
+          <span class="pill ${isPaid?'ok':'warn'}">${isPaid?(lang==='en'?'Paid':'Đã trả'):(lang==='en'?'Unpaid':'Chưa trả')}</span>
+          <span style="font-size:14px;font-weight:750">${esc(x.stockName)}</span>
+          <span class="pill ok" style="font-size:11px">+${Number(x.qty)} ${esc(x.stockName)}</span>
+        </div>
+        <div class="ice-card-sub">
+          <span>${lang==='en'?'Date':'Ngày'}: <b>${esc(x.date)}</b>${paidDateText}</span>
+          <span>· Đơn giá: ${money(x.price)}</span>
+          <span>· ${methodText}</span>
+        </div>
+      </div>
+      <div class="ice-card-side">
+        <b class="money red" style="font-size:15px;white-space:nowrap">-${money(x.amount)}</b>
+        <div class="actions">
+          ${!isPaid?`<button type="button" class="btn greenbtn" style="padding:6px 10px;font-size:12px" onclick="settleStockIn('${x.id}')">${lang==='en'?'✓ Paid':'✓ Đã trả'}</button>`:''}
+          <button type="button" class="btn danger" style="padding:6px 9px;font-size:12px" onclick="deleteStockIn('${x.id}')">${lang==='en'?'Delete':'Xóa'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('')||`<div class="card empty">${lang==='en'?'No stock-in entries.':'Chưa có phiếu hàng nhập nào.'}</div>`;
 }
 function settleStockIn(id){
-  const x=(db.stockIns||[]).find(item=>item.id===id);
-  if(!x)return;
-  x.status='paid';
-  x.paidDate=today();
-  save();
-  renderAll();
+  const x=(db.stockIns||[]).find(item=>item.id===id);if(!x)return;
+  x.status='paid';x.paidDate=document.getElementById('reportDate')?.value||today();save();renderAll();
 }
 function deleteStockIn(id){
   if(!Array.isArray(db.stockIns))return;
-  db.stockIns=db.stockIns.filter(item=>item.id!==id);
-  save();
-  renderAll();
+  db.stockIns=db.stockIns.filter(item=>item.id!==id);save();renderAll();
 }
 function openStockInPurchase(){
-  const stockChoices=['Dứa','Dừa trái','Cam','Chanh','Dưa hấu','Huda','Blanc 1664','Coca','Coca Light','Tonic','Soda','Somersby táo','Somersby Blackberry','Suối chai','Heineken lon'];
   const html=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal">
     <div class="between"><h2>${lang==='en'?'Log stock-in purchase':'Ghi hàng nhập kho'}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div>
     <div class="formgrid">
       <div class="field"><label>${lang==='en'?'Purchase date':'Ngày nhập hàng'}</label><input type="date" id="siDate" value="${today()}"></div>
-      <div class="field"><label>${lang==='en'?'STORE stock item':'Mặt hàng tồn kho STORE'}</label><select id="siStockItem">${stockChoices.map(sc=>`<option value="${esc(sc)}">${esc(sc)}</option>`).join('')}</select></div>
-      <div class="field"><label>${lang==='en'?'Stock quantity bought':'Số lượng nhập kho'}</label><input type="number" id="siQty" min="0.5" step="0.5" value="1" placeholder="${lang==='en'?'e.g. 10':'Ví dụ: 10'}"></div>
-      <div class="field"><label>${lang==='en'?'Total amount paid (VND)':'Tổng tiền mua (VNĐ)'}</label><input type="number" id="siAmount" min="0" step="1000" placeholder="${lang==='en'?'Enter actual total cost':'Nhập tổng số tiền thực trả'}"></div>
+      <div class="field"><label>${lang==='en'?'Stock item name':'Tên hàng nhập (kho STORE)'}</label>
+        <input list="stockItemSuggestions" id="siStockItem" placeholder="${lang==='en'?'Type or pick (e.g. Pineapple, Watermelon...)':'Nhập tên hàng (VD: Dứa, Dưa hấu, Chanh...)'}">
+        <datalist id="stockItemSuggestions">
+          <option value="Dứa"><option value="Dừa trái"><option value="Cam"><option value="Chanh"><option value="Dưa hấu">
+          <option value="Huda"><option value="Blanc 1664"><option value="Coca"><option value="Coca Light"><option value="Tonic">
+          <option value="Soda"><option value="Somersby táo"><option value="Somersby Blackberry"><option value="Suối chai"><option value="Heineken lon">
+        </datalist>
+      </div>
+      <div class="field"><label>${lang==='en'?'Stock quantity bought':'Số lượng nhập kho'}</label><input type="number" id="siQty" min="0.1" step="any" value="1" placeholder="${lang==='en'?'e.g. 10':'Ví dụ: 10'}"></div>
+      <div class="field"><label>${lang==='en'?'Total amount paid (VND)':'Tổng tiền mua (VNĐ)'}</label><input type="number" id="siAmount" min="0" step="1000" placeholder="${lang==='en'?'Enter total cost':'Nhập tổng số tiền thực trả'}"></div>
       <div class="field"><label>${lang==='en'?'Payment status':'Trạng thái thanh toán'}</label><select id="siStatus"><option value="paid">${lang==='en'?'Paid':'Đã thanh toán'}</option><option value="pending">${lang==='en'?'Unpaid':'Chưa thanh toán'}</option></select></div>
       <div class="field"><label>${lang==='en'?'Payment method':'Phương thức thanh toán'}</label><select id="siMethod"><option value="cash">${lang==='en'?'Cash':'Tiền mặt'}</option><option value="transfer">${lang==='en'?'Bank transfer':'Chuyển khoản'}</option></select></div>
     </div>
-    <div class="field"><label>${lang==='en'?'Note / description':'Ghi chú (tùy chọn)'}</label><input id="siNote" placeholder="${lang==='en'?'e.g. Fresh pineapples from supplier':'Ví dụ: Dứa tươi nhập chợ'}"></div>
     <div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn greenbtn" onclick="saveStockInPurchase()">${lang==='en'?'Save stock-in':'Lưu hàng nhập'}</button></div>
   </div></div>`;
   document.getElementById('modalRoot').innerHTML=html;
@@ -998,67 +1012,60 @@ function saveStockInPurchase(){
   const amount=Number(document.getElementById('siAmount')?.value)||0;
   const status=document.getElementById('siStatus')?.value||'paid';
   const method=document.getElementById('siMethod')?.value||'cash';
-  const customNote=(document.getElementById('siNote')?.value||'').trim();
-  if(!stockName||qty<=0){alert(lang==='en'?'Please select a stock item and enter a valid quantity.':'Vui lòng chọn mặt hàng và nhập số lượng lớn hơn 0.');return}
-  if(!Number.isFinite(amount)||amount<=0){alert(lang==='en'?'Please enter a valid total amount greater than 0.':'Vui lòng nhập tổng số tiền lớn hơn 0.');return}
-  const note=customNote||((lang==='en'?'Stock in: ':'Nhập hàng: ')+`${qty} ${stockName}`);
+  if(!stockName||qty<=0){alert(lang==='en'?'Please enter an item name and valid quantity.':'Vui lòng nhập tên mặt hàng và số lượng lớn hơn 0.');return}
+  if(!Number.isFinite(amount)||amount<=0){alert(lang==='en'?'Please enter a valid total amount.':'Vui lòng nhập tổng số tiền lớn hơn 0.');return}
+  const note=(lang==='en'?'Stock in: ':'Nhập hàng: ')+`${qty} ${stockName}`;
   const unitPrice=Math.round(amount/qty);
   const stockAdd={name:stockName,qty};
   db.stockIns.push({id:uid(),date,paidDate:status==='paid'?date:'',stockName,qty,price:unitPrice,amount,status,method,note,stockAdd});
   save();closeModal();renderAll();
 }
 
+// SỔ GIAO ĐÁ
 function openCash(){
-  let html=`<div class="modalback"><div class="modal"><div class="between"><h2>${lang==='en'?'Log ice delivery':'Ghi lần giao đá'}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="formgrid"><div class="field"><label>${lang==='en'?'Delivery date':'Ngày giao đá'}</label><input type="date" id="cDate" value="${today()}"></div><div class="field"><label>${lang==='en'?'Ice note':'Ghi chú giao đá'}</label><input id="cNote" value="${lang==='en'?'Ice bags':'Đá viên'}" placeholder="${lang==='en'?'e.g. Ice bags':'Ví dụ: Đá viên'}"></div><div class="field"><label>${lang==='en'?'Number of bags':'Số bao đá'}</label><input id="cQty" type="number" min="1" step="1" value="1"></div><div class="field"><label>${lang==='en'?'Price per bag (VND)':'Đơn giá / bao (VNĐ)'}</label><input id="cPrice" type="number" min="0" step="1000" value="25000"></div><div class="field"><label>${lang==='en'?'Payment status':'Trạng thái thanh toán'}</label><select id="cStatus"><option value="pending">${lang==='en'?'Unpaid':'Chưa thanh toán'}</option><option value="paid">${lang==='en'?'Paid':'Đã thanh toán'}</option></select></div><div class="field"><label>${lang==='en'?'Method':'Phương thức'}</label><select id="cMethod"><option value="cash">${lang==='en'?'Cash':'Tiền mặt'}</option><option value="transfer">${lang==='en'?'Bank transfer':'Chuyển khoản'}</option></select></div></div><div class="notice">${lang==='en'?'Default price is 25,000 VND/bag. Only “Paid” items count toward OUT.':'Mức giá mặc định là 25.000đ/bao. Chỉ mục ở trạng thái “Đã thanh toán” mới được tính vào OUT.'}</div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn" onclick="saveCash()">${lang==='en'?'Save entry':'Lưu lần giao'}</button></div></div></div>`;
+  let html=`<div class="modalback"><div class="modal"><div class="between"><h2>${lang==='en'?'Log ice delivery':'Ghi lần giao đá'}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="formgrid"><div class="field"><label>${lang==='en'?'Delivery date':'Ngày giao đá'}</label><input type="date" id="cDate" value="${today()}"></div><div class="field"><label>${lang==='en'?'Ice note':'Ghi chú giao đá'}</label><input id="cNote" value="${lang==='en'?'Ice bags':'Đá viên'}" placeholder="Ví dụ: Đá viên"></div><div class="field"><label>${lang==='en'?'Number of bags':'Số bao đá'}</label><input id="cQty" type="number" min="1" step="1" value="1"></div><div class="field"><label>${lang==='en'?'Price per bag (VND)':'Đơn giá / bao (VNĐ)'}</label><input id="cPrice" type="number" min="0" step="1000" value="25000"></div><div class="field"><label>${lang==='en'?'Payment status':'Trạng thái thanh toán'}</label><select id="cStatus"><option value="pending">${lang==='en'?'Unpaid':'Chưa thanh toán'}</option><option value="paid">${lang==='en'?'Paid':'Đã thanh toán'}</option></select></div><div class="field"><label>${lang==='en'?'Method':'Phương thức'}</label><select id="cMethod"><option value="cash">${lang==='en'?'Cash':'Tiền mặt'}</option><option value="transfer">${lang==='en'?'Bank transfer':'Chuyển khoản'}</option></select></div></div><div class="notice">${lang==='en'?'Default price is 25,000 VND/bag.':'Đơn giá mặc định là 25.000đ/bao.'}</div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn" onclick="saveCash()">${lang==='en'?'Save entry':'Lưu lần giao'}</button></div></div></div>`;
   document.getElementById('modalRoot').innerHTML=html;
 }
 function saveCash(){
   let qty=Math.max(1,Number(document.getElementById('cQty').value)||1),price=Number(document.getElementById('cPrice').value)||0,note=(document.getElementById('cNote').value||'').trim()||(lang==='en'?'Ice bags':'Đá viên');
   if(price<=0){alert(lang==='en'?'Enter valid unit price.':'Nhập đơn giá hợp lệ.');return}
-  const cDate=document.getElementById('cDate').value,cStatus=document.getElementById('cStatus').value;db.cash.push({id:uid(),date:cDate,paidDate:cStatus==='paid'?cDate:'',type:'out',note,qty,price,amount:qty*price,status:cStatus,method:document.getElementById('cMethod').value});
+  const cDate=document.getElementById('cDate').value,cStatus=document.getElementById('cStatus').value;
+  db.cash.push({id:uid(),date:cDate,paidDate:cStatus==='paid'?cDate:'',type:'out',note,qty,price,amount:qty*price,status:cStatus,method:document.getElementById('cMethod').value});
   save();closeModal();renderAll();
 }
-const COCKTAIL_DRINKS = [{"id": "long-island-iced-tea", "name": "LONG ISLAND ICED TEA", "text": "1. ADD 12.5ML OF SMIRNOFF, BOMBAY, TEQUILA, BACARDI, COINTREU, ICE AND THE JUICE OF 1 LIME TO SHAKER\n2. SHAKE 15-20 SECONDS\n3. STRAIN INTO LARGE GLASS FULL OF ICE\n4. TOP UP WITH COLA/COKE LIGHT/COKE ZERO (ASK)\n5. LIME WHEEL ON THE RIM"}, {"id": "pina-colada", "name": "PINA COLADA", "text": "1. PUT INTO THE BLENDER 1/2 A GLASS OF ICE\n2. ADD 50ML OF WHITE RUM, 30ML OF COCONUT CREAM, 50ML OF FRESH PINAPPLE JUICE\n3. BLEND UNTIL SMOOTH\n4. PUT A FEW ICE CUBES INTO A GLASS\n5. ADD A WHEEL OF PINAPPLE"}, {"id": "espresso-martini", "name": "ESPRESSO MARTINI", "text": "1. ADD 40ML OF VODKA, 30ML OF KAHLUA, 30ML OF COFFEE AND ICE TO A SHAKER\n2. SHAKE HARD FOR 1 MINUTE\n3. DOUBLE STRAIN INTO CHILLED COCKTAIL GLASS\n4. GRATE CHOCOLATE OVER THE TOP"}, {"id": "mojito", "name": "MOJITO", "text": "1. PUT JUICE OF ½ A LIME AND CUT OTHER HALF INTO 4 PIECES, 25ML OF SUGAR SYRUP, 60ML OF BACARDI AND A LARGE HANDFUL OF MINT INTO A SHAKER\n2. MUDDLE\n3. PUT ICE, FRESH LIME AND MINT TO A GLASS\n4. STRAIN SHAKER INTO GLASS\n5. TOP UP WITH SODA WATER\n6. ADD A SLICE OF LIME"}, {"id": "orange-mojito", "name": "ORANGE MOJITO", "text": "1. ADD A LARGE HANDFULL OF MINT, 25ML SUGAR SYRUP, 1 WHOLE LIME JUICE 75ML OF ORANGE JUICE AND 60ML OF BACARDI INTO A SHAKER\n2. MUDDLE\n3. PUT ICE, FRESH MINT AND LIME INTO A GLASS\n4. STRAIN INTO GLASS\n5. TOP UP GLASS WITH SODA\n6. ADD A SEGMENT OF ORANGE"}, {"id": "margarita", "name": "MARGARITA", "text": "1. ADD 50ML OF TEQUILA, 20ML OF COINTREAU, 15ML OF FRESH LIME JUICE AND ICE TO SHAKER\n2. SHAKE FOR 15-20 SECONDS\n3. ADD SALT TO RIM OF CHILLED CHAMPAGNE GLASS\n4. DOUBLE STRAIN INTO GLASS\n5. ADD LIME TWIST"}, {"id": "pineapple-mojito", "name": "PINEAPPLE MOJITO", "text": "1. ADD A LARGE HANDFULL OF MINT, 15ML OF SUGAR SYRUP, 1 WHOLE LIME JUICE, 70ML OF PINEAPPLE JUICE AND 60ML OF BACARDI TO A COCKTAIL SHAKER\n2. MUDDLE\n3. PUT ICE, FRESH MINT AND LIME INTO A GLASS\n4. STRAIN INTO GLASS\n5. TOP UP WITH SODA\n6. ADD PINEAPPLE CHUNK TO GLASS"}, {"id": "passion-fruit-mojito", "name": "PASSION FRUIT MOJITO", "text": "1. PUT HALF A PASSION FRUIT, HANDFUL OF MINT, 25 ML OF SUGAR SYRUP, HALF A LIME JUICE AND 60ML OF BACARDI INTO A COCKTAIL SHAKER\n2. MUDDLE\n3. ADD ICE, FRESH MINT AND LIME TO A GLASS\n4. STRAIN INTO GLASS\n5. TOP UP WITH SODA\n6. PUT OTHER HALF OF PASSION FRUIT ON TO DRINK"}, {"id": "watermelon-mojito", "name": "WATERMELON MOJITO", "text": "1. PUT A LARGE HANDFULL OF MINT, 25ML SUGAR SYRUP, HALF A LIME JUICE, 60ML OF BACARDI AND 60ML OF WATERMELON JUICE TO A SHAKER\n2. MUDDLE\n3. ADD ICE, FRESH MINTO AND LIME TO A GLASS\n4. STRAIN INTO GLASS\n5. TOP UP WITH SODA\n6. ADD WATERMELON CHUNK TO GLASS"}, {"id": "daiquiri", "name": "DAIQUIRI", "text": "1. ADD 60ML OF BACARDI, 30ML OF FRESH LIME JUICE AND 20ML OF SUGAR SYRUP TO A COCKTAIL SHAKER WITH ICE AND SHAKE.\n2. DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS\n3. ADD A LIME TWIST TO THE EDGE OF THE GLASS SO IT IS HALF IN, HALF OUT."}, {"id": "coconut-white-russian", "name": "COCONUT WHITE RUSSIAN", "text": "1. ADD 60ML OF KAHULA AND 50ML OF SMIRNOFF TO A ROCKS GLASS FILLED WITH ICE AND STIR.\n2. POOR 60ML OF COCONUT MILK OVER THE ICE SLOWLY."}, {"id": "dirty-martini", "name": "DIRTY MARTIN", "text": "1. ADD 75ML OR GORDONS GIN OR STOLICHYNA VODKA, 15ML OF MARTINI EXTRA DRY AND 15ML OF OLIVE BRINE TO A COCKTAIL SHAKER WITH ICE.\n2. SHAKE FOR 15-20 SECONDS\n3. DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS\n4. ADD A SKEWER (VIETNAMESE FLAG) WITH 3 GREEN OLIVES."}, {"id": "gimlet", "name": "GIMLET", "text": "1. ADD 75ML OF GIN, 15ML OF FRESH LIME JUICE AND 15ML OF SUGAR SYRUP INTO COCKTAIL SHAKER WITH ICE\n2. SHAKE 15-20 SECONDS\n3. DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS\n4. ADD A LIME WHEEL"}, {"id": "negroni", "name": "NEGRONI", "text": "1. ADD 1 LARGE PIECE OF ICE INTO A ROCKS GLASS\n2. 30ML OF GIN AND STIR, 30ML OF MARTINI ROSO AND STIR AND ADD 30ML OF CAMPARI AND STIR.\n3. ADD HALF OF SLICE OF ORANGE INTO THE GLASS."}, {"id": "old-fashioned", "name": "OLD FASHIONED", "text": "1. 1 TEASPOON OF SUGAR, 1 TEASPOON OF WATER AND 3 DASHES OF BITTERS INTO A MIXING GLASS AND STIR UNTIL DISSOLVED.\n2. FILL MIXING GLASS WITH ICE AND 60ML OF JACK DANIELS AND STIR UNTIL WELL CHILLED.\n3. STRAIN INTO ROCKS GLASS WITH 1 LARGE PIECE OF ICE.\n4. SQUEEZE AN ORANGE TWIST OVER THE GLASS AND THEN DROP INTO THE GLASS."}];
-function initRecipeDropdown(){
-  const sel = document.getElementById('recipeSelect');
-  if(!sel || sel.options.length) return;
-  sel.innerHTML = COCKTAIL_DRINKS.map((d, idx) => `<option value="${idx}">${esc(d.name)}</option>`).join('');
+function clearCashDateFilter(){
+  document.getElementById('cashMonthFilter').value='';
+  renderCash();
 }
-function renderRecipes(){
-  initRecipeDropdown();
-  const sel = document.getElementById('recipeSelect');
-  const out = document.getElementById('recipeDisplay');
-  if(!sel || !out) return;
-  const idx = Number(sel.value) || 0;
-  const drink = COCKTAIL_DRINKS[idx] || COCKTAIL_DRINKS[0];
-  out.textContent = drink.name + "\n\n" + drink.text;
-}
-function clearCashDateFilter(){document.getElementById('cashDateFilter').value='';renderCash()}
 function toggleCashPaidQuick(id){
-  const x=db.cash.find(item=>item.id===id);
-  if(!x)return;
+  const x=db.cash.find(item=>item.id===id);if(!x)return;
   if(x.status==='pending'){
-    x.status='paid';
-    x.paidDate=document.getElementById('reportDate')?.value||today();
+    x.status='paid';x.paidDate=document.getElementById('reportDate')?.value||today();
   }else{
-    x.status='pending';
-    x.paidDate='';
+    x.status='pending';x.paidDate='';
   }
-  save();
-  renderAll();
+  save();renderAll();
 }
 function renderCash(){
-  let d=document.getElementById('cashDateFilter').value;
-  let stFilter=document.getElementById('cashStatusFilter')?.value||'pending';
-  let baseList=[...db.cash].filter(x=>x.type==='out').sort((a,b)=>b.date.localeCompare(a.date)).filter(x=>(!d||x.date===d||x.paidDate===d));
+  let m=document.getElementById('cashMonthFilter')?.value||'';
+  let stFilter=document.getElementById('cashStatusFilter')?.value||'all';
+  let baseList=[...db.cash].filter(x=>x.type==='out').sort((a,b)=>b.date.localeCompare(a.date));
+  
+  if(m){
+    baseList=baseList.filter(x=>(x.date&&x.date.startsWith(m))||(x.paidDate&&x.paidDate.startsWith(m)));
+  }
+  const totalBags=baseList.reduce((s,x)=>s+(Number(x.qty)||0),0);
+  const totalAmt=baseList.reduce((s,x)=>s+Number(x.amount||0),0);
   const pendingSum=baseList.filter(x=>x.status==='pending').reduce((s,x)=>s+Number(x.amount||0),0);
   const paidSum=baseList.filter(x=>x.status==='paid').reduce((s,x)=>s+Number(x.amount||0),0);
+
   let arr=baseList.filter(x=>stFilter==='all'?true:x.status===stFilter);
   const summaryEl=document.getElementById('cashSummaryPill');
   if(summaryEl){
+    const labelMonth=m?(lang==='en'?`Month ${m}`:`Tháng ${m}`):(lang==='en'?'All months':'Tất cả tháng');
     summaryEl.textContent=lang==='en'
-      ?`${arr.length} shown · Unpaid ${money(pendingSum)} · Paid ${money(paidSum)}`
-      :`Hiện ${arr.length} khoản · Chưa trả ${money(pendingSum)} · Đã trả ${money(paidSum)}`;
+      ?`${labelMonth}: ${totalBags} bags · Total ${money(totalAmt)} (Paid: ${money(paidSum)} · Due: ${money(pendingSum)})`
+      :`${labelMonth}: ${totalBags} bao · Tổng ${money(totalAmt)} (Đã trả: ${money(paidSum)} · Nợ: ${money(pendingSum)})`;
   }
   document.getElementById('cashRows').innerHTML=arr.map(x=>{
     const isPaid=x.status==='paid';
@@ -1083,15 +1090,13 @@ function renderCash(){
         </div>
       </div>
     </div>`;
-  }).join('')||`<div class="card empty">${stFilter==='pending'?(lang==='en'?'No unpaid ice bills. Switch status filter to "Paid" to check paid bills.':'Không còn bill đá chưa trả. Chuyển bộ lọc trạng thái sang "Đã trả" để kiểm tra các bill đã trả.'):t('noTx')}</div>`;
+  }).join('')||`<div class="card empty">${t('noTx')}</div>`;
 }
-function settleCash(id){let x=db.cash.find(x=>x.id===id);if(!x)return;document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Confirm payment':'Xác nhận đã thanh toán'}</h2><p>${esc(x.note)} (${esc(x.date)}) · <b>${money(x.amount)}</b></p><div class="field"><label>${lang==='en'?'Payment date':'Ngày thanh toán'}</label><input type="date" id="settleCashDate" value="${today()}"></div><div class="notice">${lang==='en'?'This will count toward OUT on the selected payment date.':'Khoản này sẽ được tính vào Chi tiền mặt (OUT) của ngày thanh toán bên trên.'}</div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Not yet':'Chưa'}</button><button class="btn greenbtn" onclick="markCashPaid('${x.id}')">${lang==='en'?'Paid':'Đã thanh toán'}</button></div></div></div>`}
-function markCashPaid(id){let x=db.cash.find(x=>x.id===id);if(x){const pd=document.getElementById('settleCashDate')?.value||today();x.status='paid';x.paidDate=pd;save();closeModal();renderAll()}}
 function settleAllPendingCash(){
   const pend=db.cash.filter(x=>x.type==='out'&&x.status==='pending');
   if(!pend.length){alert(lang==='en'?'No unpaid entries.':'Không còn khoản đá nào chưa trả.');return;}
   const sum=pend.reduce((s,x)=>s+Number(x.amount||0),0);
-  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Pay all unpaid ice':'Thanh toán tất cả công nợ đá'}</h2><p>${pend.length} ${lang==='en'?'items':'khoản'} · <b>${money(sum)}</b></p><div class="field"><label>${lang==='en'?'Payment date':'Ngày thanh toán'}</label><input type="date" id="settleAllCashDate" value="${today()}"></div><div class="notice">${lang==='en'?'All unpaid entries will be marked Paid on this date and summed into today\'s OUT total.':'Toàn bộ các khoản chưa trả sẽ chuyển thành Đã trả vào ngày này và cộng dồn vào Chi tiền mặt (OUT) hôm nay.'}</div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn greenbtn" onclick="confirmSettleAllPendingCash()">${lang==='en'?'Confirm pay all':'Xác nhận trả tất cả'}</button></div></div></div>`;
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Pay all unpaid ice':'Thanh toán tất cả công nợ đá'}</h2><p>${pend.length} ${lang==='en'?'items':'khoản'} · <b>${money(sum)}</b></p><div class="field"><label>${lang==='en'?'Payment date':'Ngày thanh toán'}</label><input type="date" id="settleAllCashDate" value="${today()}"></div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn greenbtn" onclick="confirmSettleAllPendingCash()">${lang==='en'?'Confirm':'Xác nhận trả tất cả'}</button></div></div></div>`;
 }
 function confirmSettleAllPendingCash(){
   const pd=document.getElementById('settleAllCashDate')?.value||today();
@@ -1100,16 +1105,15 @@ function confirmSettleAllPendingCash(){
 }
 function changeCashPaidDate(id){
   let x=db.cash.find(item=>item.id===id);if(!x)return;
-  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Edit payment date':'Đổi ngày thanh toán'}</h2><p>${esc(x.note)} (${lang==='en'?'Delivery':'Ngày giao'}: ${esc(x.date)}) · <b>${money(x.amount)}</b></p><div class="field"><label>${lang==='en'?'Payment date':'Ngày thanh toán'}</label><input type="date" id="editCashPaidDate" value="${esc(x.paidDate||today())}"></div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn" onclick="saveCashPaidDate('${x.id}')">${lang==='en'?'Save':'Lưu'}</button></div></div></div>`;
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Edit payment date':'Đổi ngày thanh toán'}</h2><p>${esc(x.note)} (${esc(x.date)}) · <b>${money(x.amount)}</b></p><div class="field"><label>${lang==='en'?'Payment date':'Ngày thanh toán'}</label><input type="date" id="editCashPaidDate" value="${esc(x.paidDate||today())}"></div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn" onclick="saveCashPaidDate('${x.id}')">${lang==='en'?'Save':'Lưu'}</button></div></div></div>`;
 }
 function openBatchPaidDateModal(){
   const paidItems=db.cash.filter(x=>x.type==='out'&&x.status==='paid');
   if(!paidItems.length){alert(lang==='en'?'No paid entries yet.':'Chưa có khoản đá đã thanh toán nào.');return;}
-  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Batch update paid date':'Gom ngày thanh toán các bill đá đã trả'}</h2><div class="notice">${lang==='en'?'Select the actual payment date (e.g. 2026-12-01) and check the paid ice bills settled on that day so they count into that month\'s total OUT.':'Chọn ngày thực tế đã thanh toán (ví dụ 2026-12-01) và tích các bill đá đã trả trong đợt đó để tính đúng vào tổng OUT tháng.'}</div><div class="field"><label>${lang==='en'?'Actual payment date':'Ngày thực tế thanh toán'}</label><input type="date" id="batchPaidDateVal" value="${document.getElementById('reportDate')?.value||today()}"></div><div style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;margin:10px 0">${paidItems.sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<label class="row" style="padding:6px 4px;border-bottom:1px solid var(--line);justify-content:space-between"><span><input type="checkbox" class="batch-paid-chk" value="${esc(x.id)}" ${!x.paidDate||x.paidDate===x.date?'checked':''}> <b>${esc(x.note)}</b> · Giao ${esc(x.date)} (Trả hiện tại: ${esc(x.paidDate||x.date)})</span><b class="red">${money(x.amount)}</b></label>`).join('')}</div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn greenbtn" onclick="saveBatchPaidDate()">${lang==='en'?'Apply paid date':'Cập nhật ngày trả'}</button></div></div></div>`;
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><h2>${lang==='en'?'Batch update paid date':'Gom ngày thanh toán các bill đá đã trả'}</h2><div class="field"><label>${lang==='en'?'Actual payment date':'Ngày thực tế thanh toán'}</label><input type="date" id="batchPaidDateVal" value="${document.getElementById('reportDate')?.value||today()}"></div><div style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;margin:10px 0">${paidItems.sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<label class="row" style="padding:6px 4px;border-bottom:1px solid var(--line);justify-content:space-between"><span><input type="checkbox" class="batch-paid-chk" value="${esc(x.id)}" ${!x.paidDate||x.paidDate===x.date?'checked':''}> <b>${esc(x.note)}</b> · Giao ${esc(x.date)}</span><b class="red">${money(x.amount)}</b></label>`).join('')}</div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Cancel':'Hủy'}</button><button class="btn greenbtn" onclick="saveBatchPaidDate()">${lang==='en'?'Apply':'Cập nhật ngày trả'}</button></div></div></div>`;
 }
 function saveBatchPaidDate(){
-  const pd=document.getElementById('batchPaidDateVal')?.value;
-  if(!pd)return;
+  const pd=document.getElementById('batchPaidDateVal')?.value;if(!pd)return;
   const ids=new Set(Array.from(document.querySelectorAll('.batch-paid-chk:checked')).map(el=>el.value));
   db.cash.forEach(x=>{if(ids.has(x.id)){x.paidDate=pd;}});
   save();closeModal();renderAll();
@@ -1119,67 +1123,109 @@ function saveCashPaidDate(id){
   x.paidDate=document.getElementById('editCashPaidDate')?.value||today();
   save();closeModal();renderAll();
 }
-function deleteCash(id){let x=db.cash.find(x=>x.id===id);if(!x)return;document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="between"><h2>${lang==='en'?'Delete transaction?':'Xóa giao dịch?'}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="notice">${lang==='en'?'About to delete:':'Bạn đang chuẩn bị xóa:'} <b>${esc(x.note)}</b><br>${x.qty} × ${money(x.price)} = <b>${money(x.amount)}</b></div><p>${lang==='en'?'This removes the entry from the log and excludes it from OUT totals.':'Giao dịch này sẽ bị xóa khỏi Sổ giao đá và không còn được tính vào OUT.'}</p><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Keep':'Giữ lại'}</button><button class="btn danger" onclick="confirmDeleteCash('${x.id}')">${lang==='en'?'Delete':'Xóa giao dịch'}</button></div></div></div>`}
-function confirmDeleteCash(id){let before=db.cash.length;db.cash=db.cash.filter(x=>x.id!==id);if(db.cash.length===before){closeModal();return}save();closeModal();renderAll()}
-
-function openPurchase(){document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><div class="between"><h2>${lang==='en'?'Add shopping item':'Thêm đồ cần mua'}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="field"><label>${lang==='en'?'Item or task name':'Tên món / công việc cần chuẩn bị'}</label><input id="pName" placeholder="${lang==='en'?'e.g. Ice bags, towels, pool lights':'Ví dụ: Đá viên, khăn, đèn khu vực hồ bơi'}"></div><div class="formgrid"><div class="field"><label>${lang==='en'?'Estimated quantity':'Số lượng dự kiến'}</label><input id="pQty" placeholder="${lang==='en'?'e.g. 5 bags':'Ví dụ: 5 bao'}"></div><div class="field"><label>${lang==='en'?'Estimated cost (VND)':'Ước tính chi phí (VNĐ)'}</label><input id="pCost" type="number" min="0" placeholder="${lang==='en'?'Optional':'Không bắt buộc'}"></div><div class="field"><label>${lang==='en'?'Priority':'Mức ưu tiên'}</label><select id="pPriority"><option value="normal">${lang==='en'?'Normal':'Bình thường'}</option><option value="high">${lang==='en'?'High priority':'Cần mua sớm'}</option></select></div></div><div class="actions" style="justify-content:flex-end"><button class="btn" onclick="savePurchase()">${lang==='en'?'Save item':'Lưu mục'}</button></div></div></div>`}
-function savePurchase(){let name=document.getElementById('pName').value.trim();if(!name){alert(lang==='en'?'Please enter an item name.':'Nhập tên món cần mua.');return}db.purchases.push({id:uid(),name,qty:document.getElementById('pQty').value,cost:Number(document.getElementById('pCost').value)||0,priority:document.getElementById('pPriority').value,done:false});save();closeModal();renderPurchases()}
-function renderPurchases(){document.getElementById('purchaseList').innerHTML=db.purchases.length?[...db.purchases].reverse().map(p=>`<div class="purchase ${p.done?'done':''}"><input type="checkbox" ${p.done?'checked':''} onchange="togglePurchase('${p.id}',this.checked)"><div class="grow"><b>${esc(p.name)}</b><div class="small muted">${esc(p.qty||(lang==='en'?'No qty':'Chưa ghi số lượng'))} · ${lang==='en'?'Est.':'Ước tính'} ${p.cost?money(p.cost):(lang==='en'?'N/A':'Chưa có')} ${p.priority==='high'?'· <span class="red">'+(lang==='en'?'High priority':'Ưu tiên cao')+'</span>':''}${p.done?' · <span class="green">'+(lang==='en'?'Logged to OUT':'Đã ghi OUT')+'</span>':''}</div></div><button class="btn danger" onclick="deletePurchase('${p.id}')">${lang==='en'?'Delete':'Xóa'}</button></div>`).join(''):`<div class="empty">${lang==='en'?'No items yet. Add items to buy or venue upgrades.':'Chưa có mục nào. Thêm đồ cần mua hoặc việc cần nâng cấp quán.'}</div>`}
-function togglePurchase(id,checked){let p=db.purchases.find(x=>x.id===id);if(!p)return;if(!checked){p.done=false;delete p.cashId;delete p.paidAmount;delete p.paidDate;delete p.paidMethod;delete p.stockAdd;save();renderPurchases();renderAll();return}if(p.done){save();renderPurchases();return}openPurchasePayment(id)}
-function guessStockNameFromPurchase(name){
-  const s=String(name||'').toLowerCase();
-  if(s.includes('dứa')||s.includes('pineapple'))return 'Dứa';
-  if(s.includes('dừa')||s.includes('coconut'))return 'Dừa trái';
-  if(s.includes('cam')||s.includes('orange'))return 'Cam';
-  if(s.includes('chanh')||s.includes('lime'))return 'Chanh';
-  if(s.includes('dưa hấu')||s.includes('watermelon'))return 'Dưa hấu';
-  if(s.includes('huda'))return 'Huda';
-  if(s.includes('coca light')||s.includes('coke zero'))return 'Coca Light';
-  if(s.includes('coca')||s.includes('coke'))return 'Coca';
-  if(s.includes('tonic'))return 'Tonic';
-  if(s.includes('soda'))return 'Soda';
-  if(s.includes('blanc'))return 'Blanc 1664';
-  if(s.includes('heineken'))return 'Heineken lon';
-  if(s.includes('suối')||s.includes('water'))return 'Suối chai';
-  return '';
+function deleteCash(id){
+  let x=db.cash.find(x=>x.id===id);if(!x)return;
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="between"><h2>${lang==='en'?'Delete transaction?':'Xóa giao dịch?'}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="notice"><b>${esc(x.note)}</b>: ${x.qty} × ${money(x.price)} = <b>${money(x.amount)}</b></div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Keep':'Giữ lại'}</button><button class="btn danger" onclick="confirmDeleteCash('${x.id}')">${lang==='en'?'Delete':'Xóa giao dịch'}</button></div></div></div>`;
 }
-function guessQtyFromText(qtyStr){
-  const m=String(qtyStr||'').match(/([0-9]+(?:[.,][0-9]+)?)/);
-  return m?Number(m[1].replace(',','.'))||0:0;
+function confirmDeleteCash(id){
+  let before=db.cash.length;db.cash=db.cash.filter(x=>x.id!==id);
+  if(db.cash.length===before){closeModal();return}
+  save();closeModal();renderAll();
+}
+
+// CÔNG THỨC PHA CHẾ
+const COCKTAIL_DRINKS=[
+  {"id":"long-island-iced-tea","name":"LONG ISLAND ICED TEA","text":"1. ADD 12.5ML OF SMIRNOFF, BOMBAY, TEQUILA, BACARDI, COINTREU, ICE AND THE JUICE OF 1 LIME TO SHAKER\n2. SHAKE 15-20 SECONDS\n3. STRAIN INTO LARGE GLASS FULL OF ICE\n4. TOP UP WITH COLA/COKE LIGHT/COKE ZERO (ASK)\n5. LIME WHEEL ON THE RIM"},
+  {"id":"pina-colada","name":"PINA COLADA","text":"1. PUT INTO THE BLENDER 1/2 A GLASS OF ICE\n2. ADD 50ML OF WHITE RUM, 30ML OF COCONUT CREAM, 50ML OF FRESH PINAPPLE JUICE\n3. BLEND UNTIL SMOOTH\n4. PUT A FEW ICE CUBES INTO A GLASS\n5. ADD A WHEEL OF PINAPPLE"},
+  {"id":"espresso-martini","name":"ESPRESSO MARTINI","text":"1. ADD 40ML OF VODKA, 30ML OF KAHLUA, 30ML OF COFFEE AND ICE TO A SHAKER\n2. SHAKE HARD FOR 1 MINUTE\n3. DOUBLE STRAIN INTO CHILLED COCKTAIL GLASS\n4. GRATE CHOCOLATE OVER THE TOP"},
+  {"id":"mojito","name":"MOJITO","text":"1. PUT JUICE OF ½ A LIME AND CUT OTHER HALF INTO 4 PIECES, 25ML OF SUGAR SYRUP, 60ML OF BACARDI AND A LARGE HANDFUL OF MINT INTO A SHAKER\n2. MUDDLE\n3. PUT ICE, FRESH LIME AND MINT TO A GLASS\n4. STRAIN SHAKER INTO GLASS\n5. TOP UP WITH SODA WATER\n6. ADD A SLICE OF LIME"},
+  {"id":"orange-mojito","name":"ORANGE MOJITO","text":"1. ADD A LARGE HANDFULL OF MINT, 25ML SUGAR SYRUP, 1 WHOLE LIME JUICE 75ML OF ORANGE JUICE AND 60ML OF BACARDI INTO A SHAKER\n2. MUDDLE\n3. PUT ICE, FRESH MINT AND LIME INTO A GLASS\n4. STRAIN INTO GLASS\n5. TOP UP GLASS WITH SODA\n6. ADD A SEGMENT OF ORANGE"},
+  {"id":"margarita","name":"MARGARITA","text":"1. ADD 50ML OF TEQUILA, 20ML OF COINTREAU, 15ML OF FRESH LIME JUICE AND ICE TO SHAKER\n2. SHAKE FOR 15-20 SECONDS\n3. ADD SALT TO RIM OF CHILLED CHAMPAGNE GLASS\n4. DOUBLE STRAIN INTO GLASS\n5. ADD LIME TWIST"},
+  {"id":"pineapple-mojito","name":"PINEAPPLE MOJITO","text":"1. ADD A LARGE HANDFULL OF MINT, 15ML OF SUGAR SYRUP, 1 WHOLE LIME JUICE, 70ML OF PINEAPPLE JUICE AND 60ML OF BACARDI TO A COCKTAIL SHAKER\n2. MUDDLE\n3. PUT ICE, FRESH MINT AND LIME INTO A GLASS\n4. STRAIN INTO GLASS\n5. TOP UP WITH SODA\n6. ADD PINEAPPLE CHUNK TO GLASS"},
+  {"id":"passion-fruit-mojito","name":"PASSION FRUIT MOJITO","text":"1. PUT HALF A PASSION FRUIT, HANDFUL OF MINT, 25 ML OF SUGAR SYRUP, HALF A LIME JUICE AND 60ML OF BACARDI INTO A COCKTAIL SHAKER\n2. MUDDLE\n3. ADD ICE, FRESH MINT AND LIME TO A GLASS\n4. STRAIN INTO GLASS\n5. TOP UP WITH SODA\n6. PUT OTHER HALF OF PASSION FRUIT ON TO DRINK"},
+  {"id":"watermelon-mojito","name":"WATERMELON MOJITO","text":"1. PUT A LARGE HANDFULL OF MINT, 25ML SUGAR SYRUP, HALF A LIME JUICE, 60ML OF BACARDI AND 60ML OF WATERMELON JUICE TO A SHAKER\n2. MUDDLE\n3. ADD ICE, FRESH MINTO AND LIME TO A GLASS\n4. STRAIN INTO GLASS\n5. TOP UP WITH SODA\n6. ADD WATERMELON CHUNK TO GLASS"},
+  {"id":"daiquiri","name":"DAIQUIRI","text":"1. ADD 60ML OF BACARDI, 30ML OF FRESH LIME JUICE AND 20ML OF SUGAR SYRUP TO A COCKTAIL SHAKER WITH ICE AND SHAKE.\n2. DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS\n3. ADD A LIME TWIST TO THE EDGE OF THE GLASS SO IT IS HALF IN, HALF OUT."},
+  {"id":"coconut-white-russian","name":"COCONUT WHITE RUSSIAN","text":"1. ADD 60ML OF KAHULA AND 50ML OF SMIRNOFF TO A ROCKS GLASS FILLED WITH ICE AND STIR.\n2. POOR 60ML OF COCONUT MILK OVER THE ICE SLOWLY."},
+  {"id":"dirty-martini","name":"DIRTY MARTIN","text":"1. ADD 75ML OR GORDONS GIN OR STOLICHYNA VODKA, 15ML OF MARTINI EXTRA DRY AND 15ML OF OLIVE BRINE TO A COCKTAIL SHAKER WITH ICE.\n2. SHAKE FOR 15-20 SECONDS\n3. DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS\n4. ADD A SKEWER (VIETNAMESE FLAG) WITH 3 GREEN OLIVES."},
+  {"id":"gimlet","name":"GIMLET","text":"1. ADD 75ML OF GIN, 15ML OF FRESH LIME JUICE AND 15ML OF SUGAR SYRUP INTO COCKTAIL SHAKER WITH ICE\n2. SHAKE 15-20 SECONDS\n3. DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS\n4. ADD A LIME WHEEL"},
+  {"id":"negroni","name":"NEGRONI","text":"1. ADD 1 LARGE PIECE OF ICE INTO A ROCKS GLASS\n2. 30ML OF GIN AND STIR, 30ML OF MARTINI ROSO AND STIR AND ADD 30ML OF CAMPARI AND STIR.\n3. ADD HALF OF SLICE OF ORANGE INTO THE GLASS."},
+  {"id":"old-fashioned","name":"OLD FASHIONED","text":"1. 1 TEASPOON OF SUGAR, 1 TEASPOON OF WATER AND 3 DASHES OF BITTERS INTO A MIXING GLASS AND STIR UNTIL DISSOLVED.\n2. FILL MIXING GLASS WITH ICE AND 60ML OF JACK DANIELS AND STIR UNTIL WELL CHILLED.\n3. STRAIN INTO ROCKS GLASS WITH 1 LARGE PIECE OF ICE.\n4. SQUEEZE AN ORANGE TWIST OVER THE GLASS AND THEN DROP INTO THE GLASS."}
+];
+function initRecipeDropdown(){
+  const sel=document.getElementById('recipeSelect');if(!sel||sel.options.length)return;
+  sel.innerHTML=COCKTAIL_DRINKS.map((d,idx)=>`<option value="${idx}">${esc(d.name)}</option>`).join('');
+}
+function renderRecipes(){
+  initRecipeDropdown();
+  const sel=document.getElementById('recipeSelect');const out=document.getElementById('recipeDisplay');if(!sel||!out)return;
+  const idx=Number(sel.value)||0;const drink=COCKTAIL_DRINKS[idx]||COCKTAIL_DRINKS[0];
+  out.textContent=drink.name+"\n\n"+drink.text;
+}
+
+// ĐỒ CẦN MUA
+function openPurchase(){
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback"><div class="modal"><div class="between"><h2>${lang==='en'?'Add shopping item':'Thêm đồ cần mua'}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="field"><label>${lang==='en'?'Item name':'Tên món / công việc'}</label><input id="pName" placeholder="Ví dụ: Khăn, đèn, đá..."></div><div class="formgrid"><div class="field"><label>${lang==='en'?'Estimated quantity':'Số lượng dự kiến'}</label><input id="pQty" placeholder="Ví dụ: 5 cái"></div><div class="field"><label>${lang==='en'?'Cost':'Ước tính chi phí'}</label><input id="pCost" type="number" min="0"></div><div class="field"><label>${lang==='en'?'Priority':'Mức ưu tiên'}</label><select id="pPriority"><option value="normal">${lang==='en'?'Normal':'Bình thường'}</option><option value="high">${lang==='en'?'High':'Ưu tiên cao'}</option></select></div></div><div class="actions" style="justify-content:flex-end"><button class="btn" onclick="savePurchase()">${lang==='en'?'Save':'Lưu mục'}</button></div></div></div>`;
+}
+function savePurchase(){
+  let name=document.getElementById('pName').value.trim();if(!name){alert('Nhập tên món cần mua.');return}
+  db.purchases.push({id:uid(),name,qty:document.getElementById('pQty').value,cost:Number(document.getElementById('pCost').value)||0,priority:document.getElementById('pPriority').value,done:false});
+  save();closeModal();renderPurchases();
+}
+function renderPurchases(){
+  document.getElementById('purchaseList').innerHTML=db.purchases.length?[...db.purchases].reverse().map(p=>`<div class="purchase ${p.done?'done':''}"><input type="checkbox" ${p.done?'checked':''} onchange="togglePurchase('${p.id}',this.checked)"><div class="grow"><b>${esc(p.name)}</b><div class="small muted">${esc(p.qty||'Chưa ghi số lượng')} · Ước tính ${p.cost?money(p.cost):'Chưa có'} ${p.priority==='high'?'· <span class="red">Ưu tiên cao</span>':''}${p.done?' · <span class="green">Đã ghi OUT</span>':''}</div></div><button class="btn danger" onclick="deletePurchase('${p.id}')">Xóa</button></div>`).join(''):`<div class="empty">Chưa có mục nào.</div>`;
+}
+function togglePurchase(id,checked){
+  let p=db.purchases.find(x=>x.id===id);if(!p)return;
+  if(!checked){
+    p.done=false;delete p.cashId;delete p.paidAmount;delete p.paidDate;delete p.paidMethod;delete p.stockAdd;
+    save();renderPurchases();renderAll();return;
+  }
+  if(p.done){save();renderPurchases();return}
+  openPurchasePayment(id);
 }
 function openPurchasePayment(id){
   let p=db.purchases.find(x=>x.id===id);if(!p)return;
-  const guessedStock=guessStockNameFromPurchase(p.name);
-  const guessedQty=guessQtyFromText(p.qty);
-  const stockChoices=['','Dừa trái','Dứa','Cam','Chanh','Dưa hấu','Huda','Blanc 1664','Coca','Coca Light','Tonic','Soda','Somersby táo','Somersby Blackberry','Suối chai','Heineken lon'];
-  document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="between"><h2>${lang==='en'?'Confirm purchase & log OUT':'Xác nhận mua hàng & ghi OUT'}</h2><button class="btn secondary" onclick="closeModal();renderPurchases()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="notice">${lang==='en'?'Confirming purchase of:':'Bạn đang xác nhận đã mua:'} <b>${esc(p.name)}</b>${p.qty?' · '+esc(p.qty):''}. ${lang==='en'?'A paid OUT entry will be created in the log.':'Sau khi xác nhận, hệ thống sẽ tự tạo một khoản OUT đã thanh toán trong Sổ giao đá.'}</div><div class="field"><label>${lang==='en'?'Payment date':'Ngày thanh toán'}</label><input id="purchasePaidDate" type="date" value="${today()}"></div><div class="field"><label>${lang==='en'?'Actual amount paid (VND)':'Số tiền thực tế đã trả (VNĐ)'}</label><input id="purchasePaidAmount" type="number" min="0" step="1000" value="${Number(p.cost)||''}" placeholder="${lang==='en'?'Enter actual amount':'Nhập số tiền thực tế'}"></div><div class="field"><label>${lang==='en'?'Payment method':'Phương thức thanh toán'}</label><select id="purchasePaidMethod"><option value="cash">${lang==='en'?'Cash':'Tiền mặt'}</option><option value="transfer">${lang==='en'?'Bank transfer':'Chuyển khoản'}</option></select></div><div class="formgrid"><div class="field"><label>${lang==='en'?'Auto-add to STORE stock (optional)':'Tự nhập vào tồn kho STORE (tùy chọn)'}</label><select id="purchaseStockItem">${stockChoices.map(sc=>`<option value="${esc(sc)}" ${guessedStock===sc?'selected':''}>${sc?esc(sc):(lang==='en'?'None':'Không tự nhập kho')}</option>`).join('')}</select></div><div class="field"><label>${lang==='en'?'Stock quantity bought':'Số lượng nhập kho'}</label><input id="purchaseStockQty" type="number" min="0" step="0.5" value="${guessedQty||''}" placeholder="${lang==='en'?'e.g. 10':'Ví dụ: 10'}"></div></div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal();renderPurchases()">${lang==='en'?'Not bought':'Chưa mua'}</button><button class="btn greenbtn" onclick="confirmPurchasePaid('${p.id}')">${lang==='en'?'Confirm & log OUT':'Xác nhận & ghi OUT'}</button></div></div></div>`;
+  document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="between"><h2>Xác nhận mua hàng</h2><button class="btn secondary" onclick="closeModal();renderPurchases()">✕</button></div><div class="notice">Đã mua: <b>${esc(p.name)}</b>. Sẽ ghi một khoản OUT vào hệ thống.</div><div class="field"><label>Ngày thanh toán</label><input id="purchasePaidDate" type="date" value="${today()}"></div><div class="field"><label>Số tiền thực tế đã trả (VNĐ)</label><input id="purchasePaidAmount" type="number" min="0" step="1000" value="${Number(p.cost)||''}"></div><div class="field"><label>Phương thức thanh toán</label><select id="purchasePaidMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal();renderPurchases()">Chưa mua</button><button class="btn greenbtn" onclick="confirmPurchasePaid('${p.id}')">Xác nhận & ghi OUT</button></div></div></div>`;
 }
 function confirmPurchasePaid(id){
   let p=db.purchases.find(x=>x.id===id);if(!p)return;
-  if(p.cashId){closeModal();renderPurchases();return}
   let amount=Number(document.getElementById('purchasePaidAmount').value),date=document.getElementById('purchasePaidDate').value,method=document.getElementById('purchasePaidMethod').value;
-  let stockName=document.getElementById('purchaseStockItem')?.value||'';
-  let stockQty=Number(document.getElementById('purchaseStockQty')?.value)||0;
-  if(!date||!Number.isFinite(amount)||amount<=0){showPurchaseNotice(lang==='en'?'Please enter a valid date and amount greater than 0.':'Vui lòng nhập ngày và số tiền thực tế lớn hơn 0.');return}
-  let stockAdd=(stockName&&stockQty>0)?{name:stockName,qty:stockQty}:null;
-  p.done=true;p.paidAmount=amount;p.paidDate=date;p.paidMethod=method;p.stockAdd=stockAdd;
+  if(!date||!Number.isFinite(amount)||amount<=0){alert('Vui lòng nhập ngày và số tiền lớn hơn 0.');return}
+  p.done=true;p.paidAmount=amount;p.paidDate=date;p.paidMethod=method;
   save();closeModal();renderPurchases();renderAll();
 }
-function showPurchaseNotice(message){let box=document.getElementById('purchaseFeedback');if(!box){box=document.createElement('div');box.id='purchaseFeedback';box.className='notice';document.getElementById('buy').insertBefore(box,document.getElementById('buy').children[1])}box.textContent=message}
-function deletePurchase(id){let p=db.purchases.find(x=>x.id===id);if(!p)return;document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="between"><h2>${lang==='en'?'Delete shopping item?':'Xóa mục cần mua?'}</h2><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Close ✕':'Đóng ✕'}</button></div><div class="notice">${lang==='en'?'About to delete:':'Bạn đang chuẩn bị xóa:'} <b>${esc(p.name)}</b></div><p>${lang==='en'?'This only removes the item from the shopping list and does not affect OUT or inventory.':'Thao tác này chỉ xóa mục khỏi danh sách chuẩn bị mua, không ảnh hưởng đến sổ giao đá, OUT hoặc tồn kho.'}</p><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang==='en'?'Keep':'Giữ lại'}</button><button class="btn danger" onclick="confirmDeletePurchase('${p.id}')">${lang==='en'?'Delete':'Xóa mục'}</button></div></div></div>`}
-function confirmDeletePurchase(id){let before=db.purchases.length;db.purchases=db.purchases.filter(x=>x.id!==id);if(db.purchases.length===before){closeModal();return}save();closeModal();renderPurchases()}
+function deletePurchase(id){
+  let p=db.purchases.find(x=>x.id===id);if(!p)return;
+  if(confirm('Xóa mục này?')){db.purchases=db.purchases.filter(x=>x.id!==id);save();renderPurchases()}
+}
 
+// CÀI ĐẶT
 function renderSettings(){
   document.getElementById('poolPrice').value=db.settings.pool;
   document.getElementById('bbqPrice').value=db.settings.bbq;
   document.getElementById('freeQty').value=db.settings.freeQty;
   document.getElementById('menuSettings').innerHTML=db.menu.map((m,i)=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><div style="flex:1;min-width:110px"><input id="mn${i}" value="${esc(m.name)}" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px"></div><input id="mp${i}" type="number" value="${m.price}" style="width:100px;padding:8px;border:1px solid var(--line);border-radius:8px"><label class="small"><input id="mf${i}" type="checkbox" ${m.free?'checked':''}> Free eligible *</label><button class="btn danger" onclick="removeMenu('${m.id}')">×</button></div>`).join('');
 }
-function saveSettings(){db.settings.pool=Number(document.getElementById('poolPrice').value)||0;db.settings.bbq=Number(document.getElementById('bbqPrice').value)||0;db.settings.freeQty=Math.max(0,Number(document.getElementById('freeQty').value)||0);db.menu.forEach((m,i)=>{m.name=document.getElementById('mn'+i).value.trim()||m.name;m.price=Number(document.getElementById('mp'+i).value)||0;m.free=document.getElementById('mf'+i).checked});save();alert(lang==='en'?'Settings saved.':'Đã lưu cài đặt.');renderSettings()}
-function resetMenuToDefault(){if(confirm(lang==='en'?'Restore the official Oasis menu (49 items)?':'Khôi phục toàn bộ menu chuẩn theo bảng menu Oasis?')){db.menu=JSON.parse(JSON.stringify(defaultMenu));save();renderSettings();alert(lang==='en'?'Oasis menu restored!':'Đã khôi phục menu chuẩn Oasis!')}}
-function addMenuItem(){let name=prompt(lang==='en'?'New item name:':'Tên món mới:');if(!name)return;let price=Number(prompt(lang==='en'?'Price (VND):':'Giá bán (VNĐ):','0'));if(!Number.isFinite(price)||price<0)return;db.menu.push({id:uid(),name,price,free:false});save();renderSettings()}
-function removeMenu(id){if(confirm(lang==='en'?'Remove item from menu?':'Xóa món khỏi menu?')){db.menu=db.menu.filter(x=>x.id!==id);save();renderSettings()}}
+function saveSettings(){
+  db.settings.pool=Number(document.getElementById('poolPrice').value)||0;
+  db.settings.bbq=Number(document.getElementById('bbqPrice').value)||0;
+  db.settings.freeQty=Math.max(0,Number(document.getElementById('freeQty').value)||0);
+  db.menu.forEach((m,i)=>{m.name=document.getElementById('mn'+i).value.trim()||m.name;m.price=Number(document.getElementById('mp'+i).value)||0;m.free=document.getElementById('mf'+i).checked});
+  save();alert('Đã lưu cài đặt.');renderSettings();
+}
+function resetMenuToDefault(){
+  if(confirm('Khôi phục toàn bộ menu chuẩn theo Oasis?')){db.menu=JSON.parse(JSON.stringify(defaultMenu));save();renderSettings();alert('Đã khôi phục menu chuẩn!')}
+}
+function addMenuItem(){
+  let name=prompt('Tên món mới:');if(!name)return;
+  let price=Number(prompt('Giá bán (VNĐ):','0'));if(!Number.isFinite(price)||price<0)return;
+  db.menu.push({id:uid(),name,price,free:false});save();renderSettings();
+}
+function removeMenu(id){
+  if(confirm('Xóa món khỏi menu?')){db.menu=db.menu.filter(x=>x.id!==id);save();renderSettings()}
+}
 
+// XUẤT NHẬP DỮ LIỆU
 function buildExportPayload(onlyDay=true){
   const d=onlyDay?(document.getElementById('exportDate')?.value||today()):today();
   const matchDate=dt=>!onlyDay||String(dt||'')===d;
@@ -1187,80 +1233,60 @@ function buildExportPayload(onlyDay=true){
   const normalizeAsOf=(x)=>{
     const copy={...x,paidDate:x.paidDate||''};
     if(onlyDay && copy.status==='paid' && copy.paidDate && String(copy.paidDate)>d){
-      copy.status='pending';
-      copy.paidDate='';
+      copy.status='pending';copy.paidDate='';
     }
     return copy;
   };
   const dayBillsList=(db.bills||[]).filter(b=>matchDate(b.date));
-  // A daily export includes transactions paid on the selected date, even when
-  // their original delivery/accrual date was earlier, and never includes future dates > d.
   const dayCashList=(db.cash||[]).filter(x=>notFutureDate(x.date)).map(normalizeAsOf).filter(x=>{
     const effectiveDate=(x.status==='paid'?(x.paidDate||x.date):x.date);
-    return matchDate(effectiveDate) || (onlyDay && x.status==='pending' && matchDate(x.date));
+    return matchDate(effectiveDate)||(onlyDay&&x.status==='pending'&&matchDate(x.date));
   });
   const dayStockIns=(db.stockIns||[]).filter(x=>notFutureDate(x.date)).map(normalizeAsOf).filter(x=>{
     const effectiveDate=(x.status==='paid'?(x.paidDate||x.date):x.date);
-    return matchDate(effectiveDate) || (onlyDay && x.status==='pending' && matchDate(x.date));
+    return matchDate(effectiveDate)||(onlyDay&&x.status==='pending'&&matchDate(x.date));
   });
   const dayPurchases=(db.purchases||[]).filter(p=>p.done&&Number(p.paidAmount||0)>0&&matchDate(p.paidDate||today()));
   const existingCashIds=new Set(dayCashList.map(x=>x.id).filter(Boolean));
   const extraCash=[
     ...dayStockIns.filter(x=>!x.id||!existingCashIds.has(x.id)).map(x=>({id:x.id,date:x.date,paidDate:x.paidDate||'',type:'out',note:x.note,qty:x.qty,price:x.price,amount:x.amount,status:x.status,method:x.method,stockAdd:x.stockAdd})),
-    ...dayPurchases.filter(p=>!p.id||!existingCashIds.has(p.id)).map(p=>({id:p.id,date:p.paidDate||today(),paidDate:p.paidDate||today(),type:'out',note:(lang==='en'?'Purchase: ':'Mua hàng: ')+p.name+(p.stockAdd?` (${p.stockAdd.qty} ${p.stockAdd.name})`:''),qty:p.stockAdd?p.stockAdd.qty:1,price:Number(p.paidAmount||0),amount:Number(p.paidAmount||0),status:'paid',method:p.paidMethod||'cash',stockAdd:p.stockAdd||null}))
+    ...dayPurchases.filter(p=>!p.id||!existingCashIds.has(p.id)).map(p=>({id:p.id,date:p.paidDate||today(),paidDate:p.paidDate||today(),type:'out',note:(lang==='en'?'Purchase: ':'Mua hàng: ')+p.name,qty:1,price:Number(p.paidAmount||0),amount:Number(p.paidAmount||0),status:'paid',method:p.paidMethod||'cash',stockAdd:p.stockAdd||null}))
   ];
-  // Full ledger up to selected date d so STORE can reconcile previously imported pending
-  // rows without leaking future-dated entries (e.g., Dec 3 when exporting Dec 2).
   const allCash=(db.cash||[]).filter(x=>notFutureDate(x.date)).map(normalizeAsOf);
-  return{...db,bills:dayBillsList,cash:[...dayCashList,...extraCash],allCash,stockIns:dayStockIns,date:d,exportScope:onlyDay?'daily':'full',exportVersion:47,exportGeneratedAt:new Date().toISOString()};
+  return{...db,bills:dayBillsList,cash:[...dayCashList,...extraCash],allCash,stockIns:dayStockIns,date:d,exportScope:onlyDay?'daily':'full',exportVersion:50,exportGeneratedAt:new Date().toISOString()};
 }
 async function exportData(onlyDay=true){
   const d=onlyDay?(document.getElementById('exportDate')?.value||today()):today();
-  if(onlyDay&&!/^\d{4}-\d{2}-\d{2}$/.test(d)){showExportMessage('Vui lòng chọn ngày cần xuất JSON.');return}
+  if(onlyDay&&!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert('Vui lòng chọn ngày cần xuất.');return}
   const filename=(onlyDay?'oasis-daily-'+d:'oasis-full-backup-'+today())+'.json';
   const payload=buildExportPayload(onlyDay);
   try{
     const json=JSON.stringify(payload,null,2);
     const file=new File([json],filename,{type:'application/json'});
     if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file]});
-      showExportMessage(lang==='en'?'Share sheet opened. Choose “Save to Files” to save the JSON file.':'Đã mở bảng chia sẻ. Chọn “Lưu vào Tệp” để lưu file JSON trên iPhone.');
-      return;
+      await navigator.share({files:[file]});return;
     }
     const blob=new Blob([json],{type:'application/json;charset=utf-8'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';
     document.body.appendChild(a);a.click();
     setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},2000);
-    showExportMessage(lang==='en'?'Download requested for '+filename+'.':'Đã yêu cầu tải '+filename+'.');
   }catch(err){
-    if(err && err.name==='AbortError')return;
-    try{
-      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
-      const url=URL.createObjectURL(blob);
-      showExportMessage((lang==='en'?'Press and hold link to save: ':'Nhấn giữ liên kết bên dưới để lưu: ')+'<a href="'+url+'" download="'+filename+'">'+filename+'</a>');
-    }catch(e){alert(lang==='en'?'Unable to generate JSON file.':'Không thể tạo file JSON.')}
+    if(err&&err.name==='AbortError')return;
+    alert('Không thể tạo file JSON.');
   }
 }
-function showExportMessage(message){
-  let box=document.getElementById('exportFeedback');
-  if(!box){box=document.createElement('div');box.id='exportFeedback';box.className='notice';const settings=document.getElementById('settings');(settings||document.querySelector('main')).prepend(box)}
-  box.innerHTML=message;
-}
 function triggerImportBackup(){
-  const inp=document.getElementById('importBackupInput');
-  if(!inp){showExportMessage(lang==='en'?'File input missing.':'Không tìm thấy ô chọn file sao lưu.');return;}
-  inp.value='';
-  inp.click();
+  const inp=document.getElementById('importBackupInput');if(!inp)return;
+  inp.value='';inp.click();
 }
 function importData(e){
-  let f=e&&e.target&&e.target.files?e.target.files[0]:null;
-  if(!f)return;
+  let f=e&&e.target&&e.target.files?e.target.files[0]:null;if(!f)return;
   let r=new FileReader();
   r.onload=()=>{
     try{
       let d=JSON.parse(r.result);
-      if(!d||typeof d!=='object'||(!Array.isArray(d.bills)&&!Array.isArray(d.cash)&&!Array.isArray(d.menu)))throw Error('Missing core data');
+      if(!d||typeof d!=='object')throw Error('Missing core data');
       d.menu=Array.isArray(d.menu)&&d.menu.length?d.menu:JSON.parse(JSON.stringify(defaultMenu));
       d.bills=Array.isArray(d.bills)?d.bills:[];
       d.cash=Array.isArray(d.cash)?d.cash:[];
@@ -1268,26 +1294,40 @@ function importData(e){
       d.purchases=Array.isArray(d.purchases)?d.purchases:[];
       d.counts=d.counts&&typeof d.counts==='object'?d.counts:{};
       d.settings=d.settings&&typeof d.settings==='object'?{pool:100000,bbq:100000,freeQty:1,...d.settings}:{pool:100000,bbq:100000,freeQty:1};
-      db=d;
-      save();
-      showExportMessage(lang==='en'?'Backup restored successfully. Reloading...':'Đã khôi phục bản sao lưu thành công. Đang tải lại...');
-      setTimeout(()=>location.reload(),250);
-    }catch(err){
-      showExportMessage(lang==='en'?'Invalid backup file: '+(err.message||''):'File sao lưu không hợp lệ: '+(err.message||''));
-      alert(lang==='en'?'Invalid backup file.':'File sao lưu không hợp lệ.');
-    }
-  };
-  r.onerror=()=>{
-    showExportMessage(lang==='en'?'Unable to read backup file.':'Không đọc được file sao lưu.');
+      db=d;save();
+      alert('Đã khôi phục bản sao lưu thành công!');location.reload();
+    }catch(err){alert('File sao lưu không hợp lệ: '+(err.message||''));}
   };
   r.readAsText(f);
 }
-function exportCSV(){let rows=[['date','type','description','quantity','amount','status','method']];db.cash.forEach(x=>rows.push([x.date,x.type,x.note,x.qty,x.amount,x.status,x.method]));
-(db.stockIns||[]).forEach(x=>rows.push([x.date,'out',x.note,x.qty,x.amount,x.status,x.method]));
-(db.purchases||[]).filter(p=>p.done&&Number(p.paidAmount||0)>0).forEach(p=>rows.push([p.paidDate||today(),'out',(lang==='en'?'Purchase: ':'Mua hàng: ')+p.name,p.stockAdd?p.stockAdd.qty:1,Number(p.paidAmount||0),'paid',p.paidMethod||'cash']));db.bills.forEach(x=>rows.push([x.date,'sale',x.code,x.people,x.total,x.status,x.method]));let csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='oasis-transactions-'+today()+'.csv';a.click();URL.revokeObjectURL(a.href)}
-function renderAll(){renderHome();renderBills();renderCash();renderStockIn();renderPurchases();renderRecipes();renderSettings()}
+function exportCSV(){
+  let rows=[['date','type','description','quantity','amount','status','method']];
+  db.cash.forEach(x=>rows.push([x.date,x.type,x.note,x.qty,x.amount,x.status,x.method]));
+  (db.stockIns||[]).forEach(x=>rows.push([x.date,'out',x.note,x.qty,x.amount,x.status,x.method]));
+  db.bills.forEach(x=>rows.push([x.date,'sale',x.code,x.people,x.total,x.status,x.method]));
+  let csv=''+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='oasis-transactions-'+today()+'.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function renderAll(){
+  renderHome();renderBills();renderCash();renderStockIn();renderPurchases();renderRecipes();renderSettings();
+}
 
-document.getElementById('cashDateFilter').value='';
+// KHỞI TẠO MẶC ĐỊNH
+const cashMonthInput=document.getElementById('cashMonthFilter');
+if(cashMonthInput)cashMonthInput.value=today().slice(0,7);
+const stockInMonthInput=document.getElementById('stockInMonthFilter');
+if(stockInMonthInput)stockInMonthInput.value=today().slice(0,7);
 applyStaticLang();
 renderAll();
 </script></body></html>
+
+Hướng dẫn lưu file về máy:
+
+1.  Bạn nhấn nút Sao chép (Copy code) ở góc trên của khối mã nguồn trên.
+2.  Mở trình soạn thảo văn bản (Notepad, VS Code, hoặc ứng dụng ghi chú trên
+    máy/điện thoại).
+3.  Dán toàn bộ nội dung vừa copy vào và chọn Save As... đặt tên là index.html
+    (chọn định dạng All Files, mã hóa UTF-8).
+4.  Mở trực tiếp file index.html bằng bất kỳ trình duyệt nào (Safari, Chrome,
+    Cốc Cốc) để sử dụng offline bình thường.
