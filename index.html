@@ -288,8 +288,9 @@ button { cursor: pointer; touch-action: manipulation; }
   border-radius: 9px;
   background: #fff;
   color: var(--text);
-  width: 160px;
+  width: 165px;
   min-width: 0;
+  font-variant-numeric: tabular-nums;
 }
 .out-day-row {
   display: flex;
@@ -558,7 +559,7 @@ button { cursor: pointer; touch-action: manipulation; }
     <div style="font-size:17px;font-weight:800;color:var(--navy);margin-top:2px" id="openingCashDisplay">0đ</div>
    </div>
    <div class="opening-form">
-    <input type="number" id="openingCashInput" min="0" step="1000" placeholder="Nhập tiền đầu ca">
+    <input type="text" inputmode="numeric" id="openingCashInput" placeholder="VD: 1.000.000" oninput="onMoneyInput(this)">
     <button type="button" class="btn" id="btnSaveOpeningCash" style="padding:9px 14px;flex-shrink:0" onclick="saveOpeningCash()">Lưu</button>
    </div>
   </div>
@@ -571,7 +572,7 @@ button { cursor: pointer; touch-action: manipulation; }
     <div style="font-size:17px;font-weight:800;color:var(--green);margin-top:2px" id="endingCashDisplay">0đ</div>
    </div>
    <div class="opening-form">
-    <input type="number" id="closingCashInput" min="0" step="1000" placeholder="Nhập tiền cuối ca">
+    <input type="text" inputmode="numeric" id="closingCashInput" placeholder="VD: 1.000.000" oninput="onMoneyInput(this)">
     <button type="button" class="btn" id="btnSaveClosingCash" style="padding:9px 14px;flex-shrink:0" onclick="saveClosingCash()">Lưu</button>
    </div>
   </div>
@@ -701,7 +702,7 @@ button { cursor: pointer; touch-action: manipulation; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
    <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v54: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v55: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -722,7 +723,7 @@ button { cursor: pointer; touch-action: manipulation; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v54 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v55 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
@@ -789,7 +790,7 @@ const I18N = {
     subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
     btnAddMenu: '＋ Thêm món menu',
     menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-    footerText: 'OASIS MANAGEMENT v54 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+    footerText: 'OASIS MANAGEMENT v55 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
     locale: 'vi-VN',
     noTx: 'Chưa có giao dịch.',
     noBill: 'Chưa có bill phù hợp.',
@@ -871,7 +872,7 @@ const I18N = {
     subMenu: 'Initial items and prices from Oasis menu.',
     btnAddMenu: '＋ Add menu item',
     menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-    footerText: 'OASIS MANAGEMENT v54 · Offline edition · Back up your data regularly',
+    footerText: 'OASIS MANAGEMENT v55 · Offline edition · Back up your data regularly',
     locale: 'en-US',
     noTx: 'No transactions yet.',
     noBill: 'No matching bills.',
@@ -935,9 +936,9 @@ function applyStaticLang() {
   const clearBillDateBtn = document.getElementById('btnClearBillDate');
   if (clearBillDateBtn) clearBillDateBtn.textContent = t('btnClearBillDate');
   const openInp = document.getElementById('openingCashInput');
-  if (openInp) openInp.placeholder = lang === 'en' ? 'Enter opening cash' : 'Nhập tiền đầu ca';
+  if (openInp) openInp.placeholder = lang === 'en' ? 'e.g. 1.000.000' : 'VD: 1.000.000';
   const closeInp = document.getElementById('closingCashInput');
-  if (closeInp) closeInp.placeholder = lang === 'en' ? 'Enter closing cash' : 'Nhập tiền cuối ca';
+  if (closeInp) closeInp.placeholder = lang === 'en' ? 'e.g. 1.000.000' : 'VD: 1.000.000';
   document.getElementById('todayText').textContent = new Date().toLocaleDateString(t('locale'), {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
   });
@@ -951,6 +952,33 @@ function formatDMY(isoDate) {
   if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
   const [y, m, d] = isoDate.split('-');
   return `${d}/${m}/${y}`;
+}
+
+function formatDotDigits(val) {
+  const digits = String(val ?? '').replace(/\D/g, '');
+  if (!digits) return '';
+  return String(Number(digits)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+function parseDotMoney(val) {
+  const digits = String(val ?? '').replace(/\D/g, '');
+  return digits ? Number(digits) : NaN;
+}
+
+function onMoneyInput(el) {
+  const start = el.selectionStart || 0;
+  const digitsBefore = el.value.slice(0, start).replace(/\D/g, '').length;
+  const formatted = formatDotDigits(el.value);
+  el.value = formatted;
+  if (document.activeElement === el && el.setSelectionRange) {
+    let pos = 0;
+    let seen = 0;
+    while (pos < formatted.length && seen < digitsBefore) {
+      if (/\d/.test(formatted[pos])) seen++;
+      pos++;
+    }
+    el.setSelectionRange(pos, pos);
+  }
 }
 
 const defaultMenu = [
@@ -1091,7 +1119,7 @@ function renderOpeningCashDisplay(dateKey) {
   const amt = Number(db.openingCash[d] || 0);
   const disp = document.getElementById('openingCashDisplay');
   const vInp = document.getElementById('openingCashInput');
-  if (vInp) vInp.value = db.openingCash[d] !== undefined ? db.openingCash[d] : '';
+  if (vInp) vInp.value = db.openingCash[d] !== undefined ? formatDotDigits(db.openingCash[d]) : '';
   if (disp) disp.textContent = `${formatDMY(d)} - ${money(amt)}`;
 }
 
@@ -1099,7 +1127,7 @@ function saveOpeningCash() {
   if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
   const d = document.getElementById('reportDate')?.value || today();
   const rawVal = document.getElementById('openingCashInput')?.value;
-  const amt = Number(rawVal);
+  const amt = parseDotMoney(rawVal);
   if (!Number.isFinite(amt) || amt < 0) {
     alert(lang === 'en' ? 'Please enter a valid opening cash amount.' : 'Vui lòng nhập số tiền đầu ca hợp lệ (>= 0).');
     return;
@@ -1121,7 +1149,7 @@ function renderClosingCashDisplay(dateKey) {
   const amt = Number(db.closingCash[d] || 0);
   const disp = document.getElementById('endingCashDisplay');
   const vInp = document.getElementById('closingCashInput');
-  if (vInp) vInp.value = db.closingCash[d] !== undefined ? db.closingCash[d] : '';
+  if (vInp) vInp.value = db.closingCash[d] !== undefined ? formatDotDigits(db.closingCash[d]) : '';
   if (disp) disp.textContent = `${formatDMY(d)} - ${money(amt)}`;
 }
 
@@ -1129,7 +1157,7 @@ function saveClosingCash() {
   if (!db.closingCash || typeof db.closingCash !== 'object') db.closingCash = {};
   const d = document.getElementById('reportDate')?.value || today();
   const rawVal = document.getElementById('closingCashInput')?.value;
-  const amt = Number(rawVal);
+  const amt = parseDotMoney(rawVal);
   if (!Number.isFinite(amt) || amt < 0) {
     alert(lang === 'en' ? 'Please enter a valid closing cash amount.' : 'Vui lòng nhập số tiền cuối ca hợp lệ (>= 0).');
     return;
@@ -2599,7 +2627,7 @@ function buildExportPayload(onlyDay = true) {
     dayClosingCash: Number(db.closingCash?.[d] || 0),
     date: d,
     exportScope: onlyDay ? 'daily' : 'full',
-    exportVersion: 54,
+    exportVersion: 55,
     exportGeneratedAt: new Date().toISOString()
   };
 }
