@@ -80,7 +80,7 @@ button { cursor: pointer; touch-action: manipulation; }
 }
 .nav {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 6px;
   padding: 4px 0 12px;
   background: var(--bg);
@@ -540,6 +540,7 @@ button { cursor: pointer; touch-action: manipulation; }
   <button data-tab="cash" id="navCash">Sổ đá</button>
   <button data-tab="stockin" id="navStockIn">Hàng nhập</button>
   <button data-tab="recipes" id="navRecipes">Công thức</button>
+  <button data-tab="drain" id="navDrain">Thoát hồ</button>
   <button data-tab="settings" id="navSettings">Cài đặt</button>
 </nav>
 
@@ -628,7 +629,6 @@ button { cursor: pointer; touch-action: manipulation; }
   <div class="section">
    <div><h2 id="secCash">Sổ đá</h2><div class="small muted" id="subCash">Theo dõi nợ đá và bill đá trong tháng</div></div>
    <div class="actions">
-     <button class="btn secondary" id="btnBatchPaidDate" onclick="openBatchPaidDateModal()">📅 Gom ngày trả đá</button>
      <button class="btn greenbtn" id="btnSettleAllCash" onclick="settleAllPendingCash()">✓ Trả hết nợ đá</button>
      <button class="btn" id="btnNewCash" onclick="openCash()">＋ Ghi lần giao / mua</button>
    </div>
@@ -643,7 +643,6 @@ button { cursor: pointer; touch-action: manipulation; }
   <div style="margin-bottom:10px">
     <span class="pill wrap-pill" id="cashSummaryPill">Tháng 2026-12: 0 bao - Tổng 0đ (Đã trả: 0đ - Nợ: 0đ)</span>
   </div>
-  <div id="cashRows" class="ice-card-list"></div>
 </section>
 
 <section id="stockin" class="page hidden">
@@ -654,11 +653,6 @@ button { cursor: pointer; touch-action: manipulation; }
  <div class="row" style="margin-bottom:8px">
    <input type="month" id="stockInMonthFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px" onchange="renderStockIn()">
    <button type="button" class="btn secondary" id="btnAllStockInMonths" onclick="clearStockInMonthFilter()">Tất cả tháng</button>
-   <select id="stockInStatusFilter" onchange="renderStockIn()" style="padding:9px;border:1px solid var(--line);border-radius:9px">
-     <option value="all" selected>Tất cả trạng thái</option>
-     <option value="pending">Chưa trả</option>
-     <option value="paid">Đã trả</option>
-   </select>
  </div>
  <div style="margin-bottom:10px">
    <span class="pill wrap-pill" id="stockInSummaryPill">0 phiếu</span>
@@ -676,6 +670,16 @@ button { cursor: pointer; touch-action: manipulation; }
  </div>
 </section>
 
+<section id="drain" class="page hidden">
+ <div class="section">
+  <div><h2 id="secDrain">Thoát hồ</h2><div class="small muted" id="subDrain">Quy trình vận hành thoát nước hồ</div></div>
+ </div>
+ <div class="recipe-box">
+  <select id="drainSelect" class="recipe-select" onchange="renderDrain()"></select>
+  <pre id="drainDisplay" class="recipe-text"></pre>
+ </div>
+</section>
+
 <section id="settings" class="page hidden">
  <div class="section"><div><h2 id="secSettings">Cài đặt & dữ liệu</h2><div class="small muted" id="subSettings">Dữ liệu lưu trên trình duyệt / thiết bị này</div></div></div>
  <div class="card">
@@ -690,7 +694,7 @@ button { cursor: pointer; touch-action: manipulation; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
    <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v58: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v59: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -711,7 +715,7 @@ button { cursor: pointer; touch-action: manipulation; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v58 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v59 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
@@ -725,6 +729,7 @@ const I18N = {
     navCash: 'Sổ đá',
     navStockIn: 'Hàng nhập',
     navRecipes: 'Công thức',
+    navDrain: 'Thoát hồ',
     navSettings: 'Cài đặt',
     lblReportDate: 'Ngày xem báo cáo',
     btnNewBillHome: '＋ Tạo bill mới',
@@ -759,6 +764,8 @@ const I18N = {
     btnNewStockIn: '＋ Ghi hàng nhập',
     secRecipes: 'Công thức pha chế',
     subRecipes: 'Chọn món từ danh sách để xem công thức',
+    secDrain: 'Thoát hồ',
+    subDrain: 'Quy trình vận hành thoát nước hồ',
     secSettings: 'Cài đặt & dữ liệu',
     subSettings: 'Dữ liệu lưu trên trình duyệt / thiết bị này',
     hDataMgmt: 'Quản lý dữ liệu',
@@ -776,7 +783,7 @@ const I18N = {
     subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
     btnAddMenu: '＋ Thêm món menu',
     menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-    footerText: 'OASIS MANAGEMENT v58 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+    footerText: 'OASIS MANAGEMENT v59 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
     locale: 'vi-VN',
     noTx: 'Chưa có giao dịch.',
     noBill: 'Chưa có bill phù hợp.',
@@ -805,6 +812,7 @@ const I18N = {
     navCash: 'Ice Log',
     navStockIn: 'Stock In',
     navRecipes: 'Recipes',
+    navDrain: 'Pool Drain',
     navSettings: 'Settings',
     lblReportDate: 'Report date',
     btnNewBillHome: '＋ New bill',
@@ -839,6 +847,8 @@ const I18N = {
     btnNewStockIn: '＋ Log stock in',
     secRecipes: 'Cocktail recipes',
     subRecipes: 'Select a drink to view recipe',
+    secDrain: 'Pool Drain',
+    subDrain: 'Select procedure to view steps',
     secSettings: 'Settings & data',
     subSettings: 'Data is stored locally in this browser / device',
     hDataMgmt: 'Data management',
@@ -856,7 +866,7 @@ const I18N = {
     subMenu: 'Initial items and prices from Oasis menu.',
     btnAddMenu: '＋ Add menu item',
     menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-    footerText: 'OASIS MANAGEMENT v58 · Offline edition · Back up your data regularly',
+    footerText: 'OASIS MANAGEMENT v59 · Offline edition · Back up your data regularly',
     locale: 'en-US',
     noTx: 'No transactions yet.',
     noBill: 'No matching bills.',
@@ -895,14 +905,14 @@ function applyStaticLang() {
   document.getElementById('langVi').classList.toggle('active', lang === 'vi');
   document.getElementById('langEn').classList.toggle('active', lang === 'en');
   const ids = [
-    'navHome', 'navBills', 'navCash', 'navStockIn', 'navRecipes', 'navSettings',
+    'navHome', 'navBills', 'navCash', 'navStockIn', 'navRecipes', 'navDrain', 'navSettings',
     'secStockIn', 'subStockIn', 'btnNewStockIn', 'lblReportDate', 'btnNewBillHome',
     'lblOpeningCash', 'btnSaveOpeningCash', 'lblEndingCash', 'btnSaveClosingCash', 'lblDayOutList',
     'lblKSales', 'subKSales', 'lblKExpense', 'subKExpense', 'lblKCashIn', 'subKCashIn',
     'lblKUnpaid', 'subKUnpaid', 'secUnpaidOut', 'secRecent', 'secBills', 'subBills',
     'btnStaffFreeTab', 'btnNewBillTab', 'optBillAll', 'optBillOpen', 'optBillPaid',
     'secCash', 'subCash', 'btnNewCash', 'btnAllStockInMonths',
-    'secRecipes', 'subRecipes', 'secSettings', 'subSettings',
+    'secRecipes', 'subRecipes', 'secDrain', 'subDrain', 'secSettings', 'subSettings',
     'hDataMgmt', 'btnExportJson', 'btnExportFullJson', 'lblImportBackup', 'btnExportCsv',
     'exportNotice', 'hTicketInfo', 'lblPoolPrice', 'lblBbqPrice', 'lblFreeQty', 'btnSaveSettings',
     'hMenu', 'subMenu', 'btnAddMenu', 'menuFootnote', 'footerText'
@@ -1068,6 +1078,7 @@ function tab(name) {
   if (name === 'cash') renderCash();
   if (name === 'stockin') renderStockIn();
   if (name === 'recipes') renderRecipes();
+  if (name === 'drain') renderDrain();
   if (name === 'settings') renderSettings();
 }
 document.getElementById('nav').addEventListener('click', e => {
@@ -1952,18 +1963,16 @@ function renderStockIn() {
   if (!container) return;
   if (!Array.isArray(db.stockIns)) db.stockIns = [];
   let m = document.getElementById('stockInMonthFilter')?.value || '';
-  let stFilter = document.getElementById('stockInStatusFilter')?.value || 'all';
 
-  let baseList = [...db.stockIns].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  let arr = [...db.stockIns].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   if (m) {
-    baseList = baseList.filter(x => (x.date && x.date.startsWith(m)) || (x.paidDate && x.paidDate.startsWith(m)));
+    arr = arr.filter(x => (x.date && x.date.startsWith(m)) || (x.paidDate && x.paidDate.startsWith(m)));
   }
 
-  const totalAmt = baseList.reduce((s, x) => s + Number(x.amount || 0), 0);
-  const paidSum = baseList.filter(x => x.status === 'paid').reduce((s, x) => s + Number(x.amount || 0), 0);
-  const pendingSum = baseList.filter(x => x.status === 'pending').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const totalAmt = arr.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const paidSum = arr.filter(x => x.status === 'paid').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const pendingSum = arr.filter(x => x.status === 'pending').reduce((s, x) => s + Number(x.amount || 0), 0);
 
-  let arr = baseList.filter(x => stFilter === 'all' ? true : x.status === stFilter);
   const summaryEl = document.getElementById('stockInSummaryPill');
   if (summaryEl) {
     const labelM = m ? (lang === 'en' ? `Month ${m}` : `Tháng ${m}`) : (lang === 'en' ? 'All months' : 'Tất cả');
@@ -2219,8 +2228,9 @@ function renderCash() {
         </div>
         <div style="text-align:right;flex-shrink:0">
           <b class="money red" style="font-size:14.5px">-${money(x.amount)}</b>
-          <div style="margin-top:4px">
+          <div class="actions" style="margin-top:4px;justify-content:flex-end;gap:4px">
             <button type="button" class="btn greenbtn" style="padding:4px 9px;font-size:11.5px" onclick="toggleCashPaidQuick('${x.id}')">${lang === 'en' ? '✓ Paid' : '✓ Đã trả'}</button>
+            <button type="button" class="btn danger" style="padding:4px 8px;font-size:11.5px" onclick="deleteCash('${x.id}')">×</button>
           </div>
         </div>
       </div>
@@ -2228,9 +2238,7 @@ function renderCash() {
   }
 
   const curMonth = String(document.getElementById('reportDate')?.value || today()).slice(0, 7);
-  let baseList = [...db.cash]
-    .filter(x => x.type === 'out' && ((x.date && x.date.startsWith(curMonth)) || (x.paidDate && x.paidDate.startsWith(curMonth))))
-    .sort((a, b) => b.date.localeCompare(a.date));
+  let baseList = [...db.cash].filter(x => x.type === 'out' && ((x.date && x.date.startsWith(curMonth)) || (x.paidDate && x.paidDate.startsWith(curMonth))));
 
   const totalBags = baseList.reduce((s, x) => s + (Number(x.qty) || 0), 0);
   const totalAmt = baseList.reduce((s, x) => s + Number(x.amount || 0), 0);
@@ -2243,33 +2251,6 @@ function renderCash() {
       ? `Month ${curMonth}: ${totalBags} bags - Total ${money(totalAmt)} (Paid: ${money(paidSum)} - Due: ${money(pendingSum)})`
       : `Tháng ${curMonth}: ${totalBags} bao - Tổng ${money(totalAmt)} (Đã trả: ${money(paidSum)} - Nợ: ${money(pendingSum)})`;
   }
-
-  document.getElementById('cashRows').innerHTML = baseList.map(x => {
-    const isPaid = x.status === 'paid';
-    const paidDateText = isPaid ? ` · ${lang === 'en' ? 'Paid' : 'Trả'}: ${esc(x.paidDate || x.date)}` : '';
-    const methodText = x.method === 'cash' ? (lang === 'en' ? 'Cash' : 'Tiền mặt') : (lang === 'en' ? 'Transfer' : 'Chuyển khoản');
-    const payBtn = !isPaid ? `<button type="button" class="btn greenbtn" style="padding:7px 11px;font-size:12px" onclick="toggleCashPaidQuick('${x.id}')">${lang === 'en' ? '✓ Paid' : '✓ Đã trả'}</button>` : '';
-    const dateBtn = isPaid ? `<button type="button" class="btn secondary" style="padding:7px 10px;font-size:12px" onclick="changeCashPaidDate('${x.id}')">${lang === 'en' ? 'Paid date' : 'Ngày trả'}</button>` : '';
-    return `
-      <div class="ice-card ${isPaid ? 'is-paid' : 'is-pending'}">
-        <div class="ice-card-main">
-          <div class="ice-card-title">
-            <span class="pill ${isPaid ? 'ok' : 'warn'}">${isPaid ? (lang === 'en' ? 'Paid' : 'Đã trả') : (lang === 'en' ? 'Unpaid' : 'Chưa trả')}</span>
-            <span>${esc(x.note)}</span>
-          </div>
-          <div class="ice-card-sub">${lang === 'en' ? 'Delivery' : 'Giao'}: <b>${esc(x.date)}</b>${paidDateText} · ${x.qty} × ${money(x.price)} · ${methodText}</div>
-        </div>
-        <div class="ice-card-side">
-          <b class="money red" style="font-size:15px">-${money(x.amount)}</b>
-          <div class="actions">
-            ${payBtn}
-            ${dateBtn}
-            <button type="button" class="btn danger" style="padding:7px 10px;font-size:12px" onclick="deleteCash('${x.id}')">${lang === 'en' ? 'Delete' : 'Xóa'}</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join('') || `<div class="card empty">${t('noTx')}</div>`;
 }
 
 function settleAllPendingCash() {
@@ -2307,73 +2288,8 @@ function confirmSettleAllPendingCash() {
   renderAll();
 }
 
-function changeCashPaidDate(id) {
-  let x = db.cash.find(item => item.id === id);
-  if (!x) return;
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modalback">
-      <div class="modal">
-        <h2>${lang === 'en' ? 'Edit payment date' : 'Đổi ngày thanh toán'}</h2>
-        <p>${esc(x.note)} (${esc(x.date)}) · <b>${money(x.amount)}</b></p>
-        <div class="field"><label>${lang === 'en' ? 'Payment date' : 'Ngày thanh toán'}</label><input type="date" id="editCashPaidDate" value="${esc(x.paidDate || today())}"></div>
-        <div class="actions" style="justify-content:flex-end">
-          <button class="btn secondary" onclick="closeModal()">${lang === 'en' ? 'Cancel' : 'Hủy'}</button>
-          <button class="btn" onclick="saveCashPaidDate('${x.id}')">${lang === 'en' ? 'Save' : 'Lưu'}</button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function openBatchPaidDateModal() {
-  const paidItems = db.cash.filter(x => x.type === 'out' && x.status === 'paid');
-  if (!paidItems.length) {
-    alert(lang === 'en' ? 'No paid entries yet.' : 'Chưa có khoản đá đã thanh toán nào.');
-    return;
-  }
-  document.getElementById('modalRoot').innerHTML = `
-    <div class="modalback">
-      <div class="modal">
-        <h2>${lang === 'en' ? 'Batch update paid date' : 'Gom ngày thanh toán các bill đá đã trả'}</h2>
-        <div class="field"><label>${lang === 'en' ? 'Actual payment date' : 'Ngày thực tế thanh toán'}</label><input type="date" id="batchPaidDateVal" value="${document.getElementById('reportDate')?.value || today()}"></div>
-        <div style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;margin:10px 0">
-          ${paidItems.sort((a, b) => String(b.date).localeCompare(String(a.date))).map(x => `
-            <label class="row" style="padding:6px 4px;border-bottom:1px solid var(--line);justify-content:space-between">
-              <span><input type="checkbox" class="batch-paid-chk" value="${esc(x.id)}" ${!x.paidDate || x.paidDate === x.date ? 'checked' : ''}> <b>${esc(x.note)}</b> · Giao ${esc(x.date)}</span>
-              <b class="red">${money(x.amount)}</b>
-            </label>
-          `).join('')}
-        </div>
-        <div class="actions" style="justify-content:flex-end">
-          <button class="btn secondary" onclick="closeModal()">${lang === 'en' ? 'Cancel' : 'Hủy'}</button>
-          <button class="btn greenbtn" onclick="saveBatchPaidDate()">${lang === 'en' ? 'Apply' : 'Cập nhật ngày trả'}</button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function saveBatchPaidDate() {
-  const pd = document.getElementById('batchPaidDateVal')?.value;
-  if (!pd) return;
-  const ids = new Set(Array.from(document.querySelectorAll('.batch-paid-chk:checked')).map(el => el.value));
-  db.cash.forEach(x => { if (ids.has(x.id)) x.paidDate = pd; });
-  save();
-  closeModal();
-  renderAll();
-}
-
-function saveCashPaidDate(id) {
-  let x = db.cash.find(item => item.id === id);
-  if (!x) return;
-  x.paidDate = document.getElementById('editCashPaidDate')?.value || today();
-  save();
-  closeModal();
-  renderAll();
-}
-
 function deleteCash(id) {
-  let x = db.cash.find(x => x.id === id);
+  let x = db.cash.find(item => item.id === id);
   if (!x) return;
   document.getElementById('modalRoot').innerHTML = `
     <div class="modalback">
@@ -2479,6 +2395,14 @@ const COCKTAIL_DRINKS = [
   }
 ];
 
+const POOL_GUIDES = [
+  {
+    id: 'draining-the-sump',
+    name: 'Draining the sump',
+    text: 'Switch off pump\nClose left hand side valve\nOpen valve inside pump house\nMove valve to drain to sewage\nSwitch on pump\nSwitch off pump\nClose valve inside pump house\nOpen left hand valve/turn on pump/15 secs\nMove valve to rinse (1pm)\nTurn on pump (30 secs)\nTurn off pump\nSet valve back to normal\nSwitch on pump'
+  }
+];
+
 function initRecipeDropdown() {
   const sel = document.getElementById('recipeSelect');
   if (!sel || sel.options.length) return;
@@ -2493,6 +2417,22 @@ function renderRecipes() {
   const idx = Number(sel.value) || 0;
   const drink = COCKTAIL_DRINKS[idx] || COCKTAIL_DRINKS[0];
   out.textContent = drink.name + '\n\n' + drink.text;
+}
+
+function initDrainDropdown() {
+  const sel = document.getElementById('drainSelect');
+  if (!sel || sel.options.length) return;
+  sel.innerHTML = POOL_GUIDES.map((d, idx) => `<option value="${idx}">${esc(d.name)}</option>`).join('');
+}
+
+function renderDrain() {
+  initDrainDropdown();
+  const sel = document.getElementById('drainSelect');
+  const out = document.getElementById('drainDisplay');
+  if (!sel || !out) return;
+  const idx = Number(sel.value) || 0;
+  const item = POOL_GUIDES[idx] || POOL_GUIDES[0];
+  out.textContent = item.name + '\n\n' + item.text;
 }
 
 function renderSettings() {
@@ -2598,7 +2538,7 @@ function buildExportPayload(onlyDay = true) {
     dayClosingCash: Number(db.closingCash?.[d] || 0),
     date: d,
     exportScope: onlyDay ? 'daily' : 'full',
-    exportVersion: 58,
+    exportVersion: 59,
     exportGeneratedAt: new Date().toISOString()
   };
 }
@@ -2686,6 +2626,7 @@ function renderAll() {
   renderCash();
   renderStockIn();
   renderRecipes();
+  renderDrain();
   renderSettings();
 }
 
