@@ -43,7 +43,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .top {
   background: linear-gradient(120deg, #172554, #294a9d);
   color: #fff;
-  padding: 18px max(14px, calc((100% - 1100px)/2)) 14px;
+  padding: 12px max(14px, calc((100% - 1100px)/2));
   width: 100%;
 }
 .brand {
@@ -52,9 +52,8 @@ button { cursor: pointer; touch-action: manipulation; }
   justify-content: space-between;
   gap: 10px;
 }
-.brand h1 { margin: 0; font-size: 20px; letter-spacing: 1.5px; }
-.brand small { color: #d7def7; font-size: 12px; }
-.top p { margin: 6px 0 0; color: #dbe4ff; font-size: 12.5px; }
+.brand h1 { margin: 0; font-size: 18px; letter-spacing: 1.5px; line-height: 1.2; }
+.top p { margin: 3px 0 0; color: #dbe4ff; font-size: 12px; }
 .lang-switch {
   display: inline-flex;
   border-radius: 9px;
@@ -67,7 +66,7 @@ button { cursor: pointer; touch-action: manipulation; }
   border: 0;
   background: transparent;
   color: #dbe4ff;
-  padding: 6px 10px;
+  padding: 5px 10px;
   font-size: 12px;
   font-weight: 700;
 }
@@ -80,8 +79,8 @@ button { cursor: pointer; touch-action: manipulation; }
   overflow-x: hidden;
 }
 .nav {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px;
   padding: 4px 0 12px;
   background: var(--bg);
@@ -90,12 +89,13 @@ button { cursor: pointer; touch-action: manipulation; }
   border: 1px solid var(--line);
   background: #fff;
   border-radius: 10px;
-  padding: 8px 10px;
+  padding: 9px 6px;
   font-size: 13px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: #4c5870;
   font-weight: 650;
-  flex: 1 1 auto;
   text-align: center;
 }
 .nav button.active {
@@ -208,7 +208,8 @@ button { cursor: pointer; touch-action: manipulation; }
   max-width: 100%;
   line-height: 1.4;
   border-radius: 10px;
-  padding: 6px 10px;
+  padding: 7px 11px;
+  font-size: 12px;
 }
 .pill.ok { background: #e8f7ef; color: #167347; }
 .pill.warn { background: #fff4df; color: #97620b; }
@@ -329,11 +330,11 @@ button { cursor: pointer; touch-action: manipulation; }
   .wrap { padding: 10px; }
   .card { padding: 12px; }
   .stat .value { font-size: 18px; }
-  .top { padding: 14px 12px; }
+  .top { padding: 11px 12px; }
   .formgrid { grid-template-columns: 1fr; }
   .section { align-items: flex-start; margin: 14px 0 8px; }
-  .nav { gap: 5px; }
-  .nav button { padding: 8px 6px; font-size: 12px; flex: 1 0 30%; }
+  .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .nav button { padding: 9px 8px; font-size: 13px; }
   .ice-card { flex-wrap: wrap; padding: 9px 10px; gap: 6px; }
   .ice-card-main { flex: 1 1 100%; }
   .ice-card-side {
@@ -522,28 +523,24 @@ button { cursor: pointer; touch-action: manipulation; }
 <header class="top">
   <div class="brand">
     <div>
-      <h1>OASIS <span style="font-weight:400">MANAGEMENT</span></h1>
-      <small id="subTitle">Quản lý bán hàng · Thu chi · Vận hành</small>
+      <h1>OASIS <span style="font-weight:300;opacity:.85">MANAGEMENT</span></h1>
+      <p id="todayText"></p>
     </div>
-    <div class="row">
-      <div class="lang-switch" aria-label="Language switch">
-        <button type="button" id="langVi" onclick="setLang('vi')">VN</button>
-        <button type="button" id="langEn" onclick="setLang('en')">EN</button>
-      </div>
-      <span style="font-size:24px">◈</span>
+    <div class="lang-switch" aria-label="Language switch">
+      <button type="button" id="langVi" onclick="setLang('vi')">VN</button>
+      <button type="button" id="langEn" onclick="setLang('en')">EN</button>
     </div>
   </div>
-  <p id="todayText"></p>
 </header>
 
 <main class="wrap">
 <nav class="nav" id="nav">
   <button class="active" data-tab="home" id="navHome">Tổng quan</button>
-  <button data-tab="bills" id="navBills">Bill bán hàng</button>
-  <button data-tab="cash" id="navCash">Sổ giao đá</button>
+  <button data-tab="bills" id="navBills">Sale</button>
+  <button data-tab="cash" id="navCash">Sổ đá</button>
   <button data-tab="stockin" id="navStockIn">Hàng nhập</button>
-  <button data-tab="recipes" id="navRecipes">Công thức pha chế</button>
-  <button data-tab="settings" id="navSettings">Cài đặt & dữ liệu</button>
+  <button data-tab="recipes" id="navRecipes">Công thức</button>
+  <button data-tab="settings" id="navSettings">Cài đặt</button>
 </nav>
 
 <section id="home" class="page">
@@ -629,7 +626,7 @@ button { cursor: pointer; touch-action: manipulation; }
 
 <section id="cash" class="page hidden">
   <div class="section">
-   <div><h2 id="secCash">Sổ giao đá & mua hàng</h2><div class="small muted" id="subCash">Theo dõi nợ đá và tính toán bill đá theo từng tháng</div></div>
+   <div><h2 id="secCash">Sổ đá</h2><div class="small muted" id="subCash">Theo dõi nợ đá và bill đá trong tháng</div></div>
    <div class="actions">
      <button class="btn secondary" id="btnBatchPaidDate" onclick="openBatchPaidDateModal()">📅 Gom ngày trả đá</button>
      <button class="btn greenbtn" id="btnSettleAllCash" onclick="settleAllPendingCash()">✓ Trả hết nợ đá</button>
@@ -641,19 +638,10 @@ button { cursor: pointer; touch-action: manipulation; }
     <h2 id="secUnpaidOut" style="font-size:16px">Nợ đá</h2>
     <span class="pill warn" id="kUnpaidOutPill" style="font-size:12.5px;padding:4px 10px">0 bao / 0đ</span>
   </div>
-  <div class="card" id="unpaidOutList" style="margin-bottom:14px"></div>
+  <div class="card" id="unpaidOutList" style="margin-bottom:12px"></div>
 
-  <div class="row" style="margin-bottom:8px">
-    <input type="month" id="cashMonthFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px" onchange="renderCash()">
-    <button type="button" class="btn secondary" id="btnAllDates" onclick="clearCashDateFilter()">Tất cả tháng</button>
-    <select id="cashStatusFilter" onchange="renderCash()" style="padding:9px;border:1px solid var(--line);border-radius:9px">
-      <option value="all" id="optCashStatusAll" selected>Tất cả trạng thái</option>
-      <option value="pending" id="optCashStatusPending">Chưa trả</option>
-      <option value="paid" id="optCashStatusPaid">Đã trả</option>
-    </select>
-  </div>
   <div style="margin-bottom:10px">
-    <span class="pill wrap-pill" id="cashSummaryPill">0 khoản</span>
+    <span class="pill wrap-pill" id="cashSummaryPill">Tháng 2026-12: 0 bao - Tổng 0đ (Đã trả: 0đ - Nợ: 0đ)</span>
   </div>
   <div id="cashRows" class="ice-card-list"></div>
 </section>
@@ -702,7 +690,7 @@ button { cursor: pointer; touch-action: manipulation; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
    <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v56: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v58: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -723,7 +711,7 @@ button { cursor: pointer; touch-action: manipulation; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v56 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v58 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
@@ -732,13 +720,12 @@ const LANG_KEY = 'oasisMgmtLangV1';
 let lang = localStorage.getItem(LANG_KEY) || 'vi';
 const I18N = {
   vi: {
-    subTitle: 'Quản lý bán hàng · Thu chi · Vận hành',
     navHome: 'Tổng quan',
-    navBills: 'Bill bán hàng',
-    navCash: 'Sổ giao đá',
+    navBills: 'Sale',
+    navCash: 'Sổ đá',
     navStockIn: 'Hàng nhập',
-    navRecipes: 'Công thức pha chế',
-    navSettings: 'Cài đặt & dữ liệu',
+    navRecipes: 'Công thức',
+    navSettings: 'Cài đặt',
     lblReportDate: 'Ngày xem báo cáo',
     btnNewBillHome: '＋ Tạo bill mới',
     lblOpeningCash: 'Tiền đầu ca',
@@ -762,10 +749,9 @@ const I18N = {
     optBillAll: 'Tất cả bill',
     optBillOpen: 'Chưa thanh toán',
     optBillPaid: 'Đã thanh toán',
-    secCash: 'Sổ giao đá & mua hàng',
-    subCash: 'Theo dõi nợ đá và tính toán bill đá theo từng tháng',
+    secCash: 'Sổ đá',
+    subCash: 'Theo dõi nợ đá và bill đá trong tháng',
     btnNewCash: '＋ Ghi lần giao / mua',
-    btnAllDates: 'Tất cả tháng',
     btnAllStockInMonths: 'Tất cả tháng',
     btnClearBillDate: 'Xóa ngày',
     secStockIn: 'Hàng nhập',
@@ -790,7 +776,7 @@ const I18N = {
     subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
     btnAddMenu: '＋ Thêm món menu',
     menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-    footerText: 'OASIS MANAGEMENT v56 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+    footerText: 'OASIS MANAGEMENT v58 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
     locale: 'vi-VN',
     noTx: 'Chưa có giao dịch.',
     noBill: 'Chưa có bill phù hợp.',
@@ -814,13 +800,12 @@ const I18N = {
     collectBtn: 'Thu'
   },
   en: {
-    subTitle: 'Sales management · Cashflow · Operations',
     navHome: 'Overview',
     navBills: 'Sales Bills',
-    navCash: 'Ice & Purchases',
+    navCash: 'Ice Log',
     navStockIn: 'Stock In',
     navRecipes: 'Recipes',
-    navSettings: 'Settings & Data',
+    navSettings: 'Settings',
     lblReportDate: 'Report date',
     btnNewBillHome: '＋ New bill',
     lblOpeningCash: 'Opening cash',
@@ -844,10 +829,9 @@ const I18N = {
     optBillAll: 'All bills',
     optBillOpen: 'Unpaid',
     optBillPaid: 'Paid',
-    secCash: 'Ice & purchase log',
-    subCash: 'Track unpaid ice and calculate ice bills grouped by month',
+    secCash: 'Ice Log',
+    subCash: 'Track unpaid ice and monthly ice bills',
     btnNewCash: '＋ Log delivery / purchase',
-    btnAllDates: 'All months',
     btnAllStockInMonths: 'All months',
     btnClearBillDate: 'Clear date',
     secStockIn: 'Stock In',
@@ -872,7 +856,7 @@ const I18N = {
     subMenu: 'Initial items and prices from Oasis menu.',
     btnAddMenu: '＋ Add menu item',
     menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-    footerText: 'OASIS MANAGEMENT v56 · Offline edition · Back up your data regularly',
+    footerText: 'OASIS MANAGEMENT v58 · Offline edition · Back up your data regularly',
     locale: 'en-US',
     noTx: 'No transactions yet.',
     noBill: 'No matching bills.',
@@ -911,13 +895,13 @@ function applyStaticLang() {
   document.getElementById('langVi').classList.toggle('active', lang === 'vi');
   document.getElementById('langEn').classList.toggle('active', lang === 'en');
   const ids = [
-    'subTitle', 'navHome', 'navBills', 'navCash', 'navStockIn', 'navRecipes', 'navSettings',
+    'navHome', 'navBills', 'navCash', 'navStockIn', 'navRecipes', 'navSettings',
     'secStockIn', 'subStockIn', 'btnNewStockIn', 'lblReportDate', 'btnNewBillHome',
     'lblOpeningCash', 'btnSaveOpeningCash', 'lblEndingCash', 'btnSaveClosingCash', 'lblDayOutList',
     'lblKSales', 'subKSales', 'lblKExpense', 'subKExpense', 'lblKCashIn', 'subKCashIn',
     'lblKUnpaid', 'subKUnpaid', 'secUnpaidOut', 'secRecent', 'secBills', 'subBills',
     'btnStaffFreeTab', 'btnNewBillTab', 'optBillAll', 'optBillOpen', 'optBillPaid',
-    'secCash', 'subCash', 'btnNewCash', 'btnAllDates', 'btnAllStockInMonths',
+    'secCash', 'subCash', 'btnNewCash', 'btnAllStockInMonths',
     'secRecipes', 'subRecipes', 'secSettings', 'subSettings',
     'hDataMgmt', 'btnExportJson', 'btnExportFullJson', 'lblImportBackup', 'btnExportCsv',
     'exportNotice', 'hTicketInfo', 'lblPoolPrice', 'lblBbqPrice', 'lblFreeQty', 'btnSaveSettings',
@@ -927,12 +911,6 @@ function applyStaticLang() {
     const el = document.getElementById(id);
     if (el) el.textContent = t(id);
   });
-  const pOpt = document.getElementById('optCashStatusPending');
-  const dOpt = document.getElementById('optCashStatusPaid');
-  const aOpt = document.getElementById('optCashStatusAll');
-  if (pOpt) pOpt.textContent = lang === 'en' ? 'Unpaid' : 'Chưa trả';
-  if (dOpt) dOpt.textContent = lang === 'en' ? 'Paid' : 'Đã trả';
-  if (aOpt) aOpt.textContent = lang === 'en' ? 'All statuses' : 'Tất cả trạng thái';
   const clearBillDateBtn = document.getElementById('btnClearBillDate');
   if (clearBillDateBtn) clearBillDateBtn.textContent = t('btnClearBillDate');
   const openInp = document.getElementById('openingCashInput');
@@ -1202,7 +1180,7 @@ function renderHome() {
       <div class="out-day-row">
         <div style="min-width:0;flex:1">
           <b>${lang === 'en' ? 'Ice (daily total)' : 'Đá (tổng trong ngày)'}</b>
-          <div class="small muted">${dayIceList.length ? (lang === 'en' ? `${iceBagsDay} bags (${dayIceList.length} entries)` : `${iceBagsDay} bao (${dayIceList.length} lần)`) : (lang === 'en' ? 'No paid ice today' : 'Chưa có chi đá hôm nay')}</div>
+          <div class="small muted">${dayIceList.length ? (lang === 'en' ? `${iceBagsDay} ${iceBagsDay === 1 ? 'bag' : 'bags'}` : `${iceBagsDay} bao`) : (lang === 'en' ? 'No paid ice today' : 'Chưa có chi đá hôm nay')}</div>
         </div>
         <b class="money red" style="white-space:nowrap">${expIceDay > 0 ? '-' : ''}${money(expIceDay)}</b>
       </div>
@@ -1334,7 +1312,10 @@ function slideRecent(dir) {
 }
 
 document.getElementById('reportDate').value = today();
-document.getElementById('reportDate').addEventListener('change', renderHome);
+document.getElementById('reportDate').addEventListener('change', () => {
+  renderHome();
+  renderCash();
+});
 const exportDateInput = document.getElementById('exportDate');
 if (exportDateInput) exportDateInput.value = today();
 
@@ -2201,11 +2182,6 @@ function saveCash() {
   renderAll();
 }
 
-function clearCashDateFilter() {
-  document.getElementById('cashMonthFilter').value = '';
-  renderCash();
-}
-
 function toggleCashPaidQuick(id) {
   const x = db.cash.find(item => item.id === id);
   if (!x) return;
@@ -2251,29 +2227,24 @@ function renderCash() {
     `).join('') : `<div class="empty" style="padding:14px">${lang === 'en' ? 'No unpaid ice deliveries.' : 'Không có khoản nợ đá nào.'}</div>`;
   }
 
-  let m = document.getElementById('cashMonthFilter')?.value || '';
-  let stFilter = document.getElementById('cashStatusFilter')?.value || 'all';
-  let baseList = [...db.cash].filter(x => x.type === 'out').sort((a, b) => b.date.localeCompare(a.date));
-
-  if (m) {
-    baseList = baseList.filter(x => (x.date && x.date.startsWith(m)) || (x.paidDate && x.paidDate.startsWith(m)));
-  }
+  const curMonth = String(document.getElementById('reportDate')?.value || today()).slice(0, 7);
+  let baseList = [...db.cash]
+    .filter(x => x.type === 'out' && ((x.date && x.date.startsWith(curMonth)) || (x.paidDate && x.paidDate.startsWith(curMonth))))
+    .sort((a, b) => b.date.localeCompare(a.date));
 
   const totalBags = baseList.reduce((s, x) => s + (Number(x.qty) || 0), 0);
   const totalAmt = baseList.reduce((s, x) => s + Number(x.amount || 0), 0);
   const pendingSum = baseList.filter(x => x.status === 'pending').reduce((s, x) => s + Number(x.amount || 0), 0);
   const paidSum = baseList.filter(x => x.status === 'paid').reduce((s, x) => s + Number(x.amount || 0), 0);
 
-  let arr = baseList.filter(x => stFilter === 'all' ? true : x.status === stFilter);
   const summaryEl = document.getElementById('cashSummaryPill');
   if (summaryEl) {
-    const labelMonth = m ? (lang === 'en' ? `Month ${m}` : `Tháng ${m}`) : (lang === 'en' ? 'All months' : 'Tất cả tháng');
     summaryEl.textContent = lang === 'en'
-      ? `${labelMonth}: ${totalBags} bags · Total ${money(totalAmt)} (Paid: ${money(paidSum)} · Due: ${money(pendingSum)})`
-      : `${labelMonth}: ${totalBags} bao · Tổng ${money(totalAmt)} (Đã trả: ${money(paidSum)} · Nợ: ${money(pendingSum)})`;
+      ? `Month ${curMonth}: ${totalBags} bags - Total ${money(totalAmt)} (Paid: ${money(paidSum)} - Due: ${money(pendingSum)})`
+      : `Tháng ${curMonth}: ${totalBags} bao - Tổng ${money(totalAmt)} (Đã trả: ${money(paidSum)} - Nợ: ${money(pendingSum)})`;
   }
 
-  document.getElementById('cashRows').innerHTML = arr.map(x => {
+  document.getElementById('cashRows').innerHTML = baseList.map(x => {
     const isPaid = x.status === 'paid';
     const paidDateText = isPaid ? ` · ${lang === 'en' ? 'Paid' : 'Trả'}: ${esc(x.paidDate || x.date)}` : '';
     const methodText = x.method === 'cash' ? (lang === 'en' ? 'Cash' : 'Tiền mặt') : (lang === 'en' ? 'Transfer' : 'Chuyển khoản');
@@ -2627,7 +2598,7 @@ function buildExportPayload(onlyDay = true) {
     dayClosingCash: Number(db.closingCash?.[d] || 0),
     date: d,
     exportScope: onlyDay ? 'daily' : 'full',
-    exportVersion: 56,
+    exportVersion: 58,
     exportGeneratedAt: new Date().toISOString()
   };
 }
@@ -2718,8 +2689,6 @@ function renderAll() {
   renderSettings();
 }
 
-const cashMonthInput = document.getElementById('cashMonthFilter');
-if (cashMonthInput) cashMonthInput.value = today().slice(0, 7);
 const stockInMonthInput = document.getElementById('stockInMonthFilter');
 if (stockInMonthInput) stockInMonthInput.value = today().slice(0, 7);
 applyStaticLang();
