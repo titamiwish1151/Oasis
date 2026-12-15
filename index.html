@@ -581,7 +581,7 @@ button { cursor: pointer; touch-action: manipulation; }
 
   <div>
    <div class="between" style="margin-bottom:6px">
-    <b style="font-size:13.5px" id="lblDayOutList">OUT trong ngày (Đá & Hàng nhập)</b>
+    <b style="font-size:13.5px" id="lblDayOutList">Tổng OUT</b>
     <b class="money red" style="font-size:15px" id="dayOutTotalDisplay">0đ</b>
    </div>
    <div id="dayOutBreakdown"></div>
@@ -702,7 +702,7 @@ button { cursor: pointer; touch-action: manipulation; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
    <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v55: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v56: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -723,7 +723,7 @@ button { cursor: pointer; touch-action: manipulation; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v55 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v56 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
@@ -745,7 +745,7 @@ const I18N = {
     btnSaveOpeningCash: 'Lưu',
     lblEndingCash: 'Tiền cuối ca',
     btnSaveClosingCash: 'Lưu',
-    lblDayOutList: 'OUT trong ngày (Đá & Hàng nhập)',
+    lblDayOutList: 'Tổng OUT',
     lblKSales: 'Tổng bán hàng đã thu',
     subKSales: 'Bill đã thanh toán',
     lblKExpense: 'Chi tiền mặt (ngày chọn)',
@@ -790,7 +790,7 @@ const I18N = {
     subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
     btnAddMenu: '＋ Thêm món menu',
     menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-    footerText: 'OASIS MANAGEMENT v55 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+    footerText: 'OASIS MANAGEMENT v56 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
     locale: 'vi-VN',
     noTx: 'Chưa có giao dịch.',
     noBill: 'Chưa có bill phù hợp.',
@@ -827,7 +827,7 @@ const I18N = {
     btnSaveOpeningCash: 'Save',
     lblEndingCash: 'Closing cash',
     btnSaveClosingCash: 'Save',
-    lblDayOutList: 'Daily OUT (Ice & Stock In)',
+    lblDayOutList: 'Total OUT',
     lblKSales: 'Collected sales',
     subKSales: 'Paid bills',
     lblKExpense: 'Cash expenses (selected date)',
@@ -872,7 +872,7 @@ const I18N = {
     subMenu: 'Initial items and prices from Oasis menu.',
     btnAddMenu: '＋ Add menu item',
     menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-    footerText: 'OASIS MANAGEMENT v55 · Offline edition · Back up your data regularly',
+    footerText: 'OASIS MANAGEMENT v56 · Offline edition · Back up your data regularly',
     locale: 'en-US',
     noTx: 'No transactions yet.',
     noBill: 'No matching bills.',
@@ -2627,7 +2627,7 @@ function buildExportPayload(onlyDay = true) {
     dayClosingCash: Number(db.closingCash?.[d] || 0),
     date: d,
     exportScope: onlyDay ? 'daily' : 'full',
-    exportVersion: 55,
+    exportVersion: 56,
     exportGeneratedAt: new Date().toISOString()
   };
 }
