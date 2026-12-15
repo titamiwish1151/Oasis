@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#172554">
 <title>OASIS MANAGEMENT</title>
 <style>
@@ -19,35 +19,49 @@
   --amber: #a66a08;
   --shadow: 0 5px 20px #15254b0c;
 }
-* { box-sizing: border-box; }
-body {
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
   margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
   background: var(--bg);
   color: var(--text);
   font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 button, input, select, textarea { font: inherit; }
-button { cursor: pointer; }
+input, select, textarea {
+  font-size: 16px !important;
+  max-width: 100%;
+  min-width: 0;
+}
+button { cursor: pointer; touch-action: manipulation; }
 .top {
   background: linear-gradient(120deg, #172554, #294a9d);
   color: #fff;
-  padding: 20px max(16px, calc((100% - 1100px)/2)) 16px;
+  padding: 18px max(14px, calc((100% - 1100px)/2)) 14px;
+  width: 100%;
 }
 .brand {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
-.brand h1 { margin: 0; font-size: 21px; letter-spacing: 2px; }
-.brand small { color: #d7def7; }
-.top p { margin: 7px 0 0; color: #dbe4ff; font-size: 13px; }
+.brand h1 { margin: 0; font-size: 20px; letter-spacing: 1.5px; }
+.brand small { color: #d7def7; font-size: 12px; }
+.top p { margin: 6px 0 0; color: #dbe4ff; font-size: 12.5px; }
 .lang-switch {
   display: inline-flex;
   border-radius: 9px;
   overflow: hidden;
   border: 1px solid #ffffff3b;
   background: #ffffff18;
+  flex-shrink: 0;
 }
 .lang-switch button {
   border: 0;
@@ -58,22 +72,25 @@ button { cursor: pointer; }
   font-weight: 700;
 }
 .lang-switch button.active { background: #fff; color: var(--navy); }
-.wrap { max-width: 1100px; margin: auto; padding: 16px; }
+.wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 14px;
+  overflow-x: hidden;
+}
 .nav {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   padding: 4px 0 12px;
-  position: sticky;
-  top: 0;
   background: var(--bg);
-  z-index: 5;
 }
 .nav button {
   border: 1px solid var(--line);
   background: #fff;
   border-radius: 10px;
-  padding: 8px 11px;
+  padding: 8px 10px;
   font-size: 13px;
   white-space: nowrap;
   color: #4c5870;
@@ -86,17 +103,18 @@ button { cursor: pointer; }
   color: #fff;
   border-color: var(--navy);
 }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 15px;
+  border-radius: 14px;
+  padding: 14px;
   box-shadow: var(--shadow);
   min-width: 0;
+  max-width: 100%;
 }
 .stat .label { font-size: 12px; color: var(--muted); }
-.stat .value { font-size: 23px; font-weight: 800; margin-top: 5px; letter-spacing: -.5px; }
+.stat .value { font-size: 21px; font-weight: 800; margin-top: 4px; letter-spacing: -.5px; word-break: break-word; }
 .green { color: var(--green); }
 .red { color: var(--red); }
 .amber { color: var(--amber); }
@@ -105,9 +123,9 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 18px 0 10px;
+  margin: 16px 0 9px;
 }
-.section h2 { font-size: 18px; margin: 0; }
+.section h2 { font-size: 17px; margin: 0; }
 .muted { color: var(--muted); }
 .small { font-size: 12px; }
 .btn {
@@ -117,14 +135,15 @@ button { cursor: pointer; }
   background: var(--blue);
   color: white;
   font-weight: 700;
+  font-size: 13.5px;
 }
 .btn.secondary { background: #edf1fb; color: var(--navy); }
 .btn.danger { background: #fff0f0; color: var(--red); }
 .btn.greenbtn { background: var(--green); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
 .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.field { display: flex; flex-direction: column; gap: 5px; margin: 9px 0; }
+.field { display: flex; flex-direction: column; gap: 5px; margin: 9px 0; min-width: 0; }
 .field label { font-size: 12px; color: var(--muted); font-weight: 700; }
 .field input, .field select, .field textarea {
   width: 100%;
@@ -148,6 +167,7 @@ button { cursor: pointer; }
   justify-content: space-between;
   gap: 10px;
   box-shadow: 0 2px 6px #00000006;
+  max-width: 100%;
 }
 .ice-card.is-paid { border-left: 4px solid var(--green); }
 .ice-card.is-pending { border-left: 4px solid var(--amber); }
@@ -193,12 +213,12 @@ button { cursor: pointer; }
 .pill.ok { background: #e8f7ef; color: #167347; }
 .pill.warn { background: #fff4df; color: #97620b; }
 .pill.bad { background: #fff0f0; color: #b52e38; }
-.empty { padding: 28px; text-align: center; color: var(--muted); }
-.hidden { display: none!important; }
-.billlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.bill { border: 1px solid var(--line); border-radius: 13px; padding: 13px; background: #fff; }
+.empty { padding: 22px; text-align: center; color: var(--muted); }
+.hidden { display: none !important; }
+.billlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bill { border: 1px solid var(--line); border-radius: 13px; padding: 13px; background: #fff; min-width: 0; }
 .bill h3 { margin: 0; font-size: 15px; }
-.bill .items { font-size: 12px; color: var(--muted); margin: 8px 0; }
+.bill .items { font-size: 12px; color: var(--muted); margin: 8px 0; word-break: break-word; }
 .billtotal { font-size: 18px; font-weight: 800; }
 .modalback {
   position: fixed;
@@ -208,20 +228,25 @@ button { cursor: pointer; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 12px;
+  padding: 10px;
+  overflow: hidden;
 }
 .modal {
   background: #fff;
   width: min(650px, 100%);
-  max-height: 92vh;
-  overflow: auto;
+  max-height: 88vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   border-radius: 18px;
-  padding: 18px;
+  padding: 16px;
   box-shadow: 0 20px 80px #0004;
 }
-.modal h2 { margin: 0 0 12px; }
+.modal h2 { margin: 0 0 12px; font-size: 18px; }
 .notice {
-  padding: 11px 12px;
+  padding: 10px 12px;
   border-radius: 10px;
   background: #f0f4ff;
   color: #34466f;
@@ -229,27 +254,33 @@ button { cursor: pointer; }
   margin: 10px 0;
 }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.footer { padding: 22px 4px; color: var(--muted); font-size: 11px; text-align: center; }
+.footer { padding: 20px 4px; color: var(--muted); font-size: 11px; text-align: center; }
 .right { text-align: right; }
 .money { font-variant-numeric: tabular-nums; }
 .dateinput { max-width: 180px; }
-.opening-card {
+.shift-card {
   margin-top: 12px;
-  padding: 13px 15px;
+  padding: 13px 14px;
   border-left: 4px solid var(--blue);
 }
-.opening-row {
+.shift-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
 }
+.shift-divider {
+  border: 0;
+  border-top: 1px dashed var(--line);
+  margin: 11px 0;
+}
 .opening-form {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  max-width: 100%;
 }
 .opening-form input {
   padding: 8px 10px;
@@ -257,18 +288,47 @@ button { cursor: pointer; }
   border-radius: 9px;
   background: #fff;
   color: var(--text);
+  width: 150px;
   min-width: 0;
 }
+.out-day-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.out-day-row:last-child { border-bottom: 0; }
+.stock-suggest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.stock-suggest-btn {
+  border: 1px solid var(--line);
+  background: #f7f8fc;
+  color: var(--navy);
+  border-radius: 16px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.stock-suggest-btn:active { background: #dce6fc; }
+
 @media(max-width:760px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .billlist { grid-template-columns: 1fr; }
-  .wrap { padding: 12px; }
-  .stat .value { font-size: 20px; }
-  .top { padding: 17px 15px; }
+  .wrap { padding: 10px; }
+  .card { padding: 12px; }
+  .stat .value { font-size: 18px; }
+  .top { padding: 14px 12px; }
   .formgrid { grid-template-columns: 1fr; }
-  .section { align-items: flex-start; }
+  .section { align-items: flex-start; margin: 14px 0 8px; }
   .nav { gap: 5px; }
-  .nav button { padding: 7px 8px; font-size: 12px; flex: 1 0 28%; }
+  .nav button { padding: 8px 6px; font-size: 12px; flex: 1 0 30%; }
   .ice-card { flex-wrap: wrap; padding: 9px 10px; gap: 6px; }
   .ice-card-main { flex: 1 1 100%; }
   .ice-card-side {
@@ -279,11 +339,11 @@ button { cursor: pointer; }
     gap: 6px;
   }
   .ice-card-side .actions { gap: 5px; }
-  .ice-card-side .btn { padding: 5px 8px!important; font-size: 11.5px!important; }
+  .ice-card-side .btn { padding: 6px 9px !important; font-size: 12px !important; }
   .opening-form { width: 100%; }
-  .opening-form input[type="date"] { flex: 1 1 130px; }
-  .opening-form input[type="number"] { flex: 1 1 130px; }
+  .opening-form input { flex: 1 1 auto; width: auto; }
 }
+
 .recipe-box {
   background: #fff;
   border: 1px solid var(--line);
@@ -386,6 +446,7 @@ button { cursor: pointer; }
   margin: 6px 0 10px;
   max-height: 190px;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 2px;
 }
 .quick-drink-btn {
@@ -427,15 +488,16 @@ button { cursor: pointer; }
   display: flex;
   gap: 10px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 2px 0;
+  max-width: 100%;
 }
 .recent-track::-webkit-scrollbar { display: none; }
 .recent-slide {
-  flex: 0 0 86%;
+  flex: 0 0 88%;
   scroll-snap-align: start;
   background: #fff;
   border: 1px solid var(--line);
@@ -463,7 +525,7 @@ button { cursor: pointer; }
         <button type="button" id="langVi" onclick="setLang('vi')">VN</button>
         <button type="button" id="langEn" onclick="setLang('en')">EN</button>
       </div>
-      <span style="font-size:25px">◈</span>
+      <span style="font-size:24px">◈</span>
     </div>
   </div>
   <p id="todayText"></p>
@@ -485,17 +547,36 @@ button { cursor: pointer; }
   <button class="btn" id="btnNewBillHome" onclick="openBill()">＋ Tạo bill mới</button>
  </div>
 
- <div class="card opening-card">
-  <div class="opening-row">
+ <div class="card shift-card">
+  <div class="shift-row">
    <div>
     <div class="small muted" id="lblOpeningCash">Tiền đầu ca</div>
     <div style="font-size:17px;font-weight:800;color:var(--navy);margin-top:2px" id="openingCashDisplay">0đ</div>
    </div>
    <div class="opening-form">
-    <input type="date" id="openingCashDate" onchange="syncOpeningDateChange()">
     <input type="number" id="openingCashInput" min="0" step="1000" placeholder="Nhập tiền đầu ca">
-    <button type="button" class="btn" id="btnSaveOpeningCash" style="padding:8px 13px" onclick="saveOpeningCash()">Lưu</button>
+    <button type="button" class="btn" id="btnSaveOpeningCash" style="padding:9px 14px;flex-shrink:0" onclick="saveOpeningCash()">Lưu</button>
    </div>
+  </div>
+
+  <hr class="shift-divider">
+
+  <div class="between">
+   <div>
+    <div class="small muted" id="lblEndingCash">Tiền cuối ca</div>
+    <div class="small muted" id="subEndingCash">Đầu ca + Thu tiền mặt − Chi tiền mặt OUT</div>
+   </div>
+   <div style="font-size:19px;font-weight:850;color:var(--green)" class="money" id="endingCashDisplay">0đ</div>
+  </div>
+
+  <hr class="shift-divider">
+
+  <div>
+   <div class="between" style="margin-bottom:6px">
+    <b style="font-size:13.5px" id="lblDayOutList">OUT trong ngày (Đá & Hàng nhập)</b>
+    <b class="money red" style="font-size:15px" id="dayOutTotalDisplay">0đ</b>
+   </div>
+   <div id="dayOutBreakdown"></div>
   </div>
  </div>
 
@@ -528,7 +609,7 @@ button { cursor: pointer; }
  <div class="row" style="margin-bottom:10px">
   <input type="date" id="billDateFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px" onchange="renderBills()">
   <button type="button" class="btn secondary" id="btnClearBillDate" onclick="clearBillDateFilter()">Xóa ngày</button>
-  <select id="billFilter" onchange="renderBills()" style="padding:10px;border:1px solid var(--line);border-radius:9px">
+  <select id="billFilter" onchange="renderBills()" style="padding:9px;border:1px solid var(--line);border-radius:9px">
    <option value="open" id="optBillOpen" selected>Chưa thanh toán</option>
    <option value="all" id="optBillAll">Tất cả bill</option>
    <option value="paid" id="optBillPaid">Đã thanh toán</option>
@@ -613,7 +694,7 @@ button { cursor: pointer; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
    <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v51: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v52: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -634,7 +715,7 @@ button { cursor: pointer; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v51 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v52 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
@@ -654,6 +735,9 @@ const I18N = {
     btnNewBillHome: '＋ Tạo bill mới',
     lblOpeningCash: 'Tiền đầu ca',
     btnSaveOpeningCash: 'Lưu',
+    lblEndingCash: 'Tiền cuối ca',
+    subEndingCash: 'Đầu ca + Thu tiền mặt − Chi tiền mặt OUT',
+    lblDayOutList: 'OUT trong ngày (Đá & Hàng nhập)',
     lblKSales: 'Tổng bán hàng đã thu',
     subKSales: 'Bill đã thanh toán',
     lblKExpense: 'Chi tiền mặt (ngày chọn)',
@@ -698,7 +782,7 @@ const I18N = {
     subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
     btnAddMenu: '＋ Thêm món menu',
     menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-    footerText: 'OASIS MANAGEMENT v51 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+    footerText: 'OASIS MANAGEMENT v52 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
     locale: 'vi-VN',
     noTx: 'Chưa có giao dịch.',
     noBill: 'Chưa có bill phù hợp.',
@@ -733,6 +817,9 @@ const I18N = {
     btnNewBillHome: '＋ New bill',
     lblOpeningCash: 'Opening cash',
     btnSaveOpeningCash: 'Save',
+    lblEndingCash: 'Closing cash',
+    subEndingCash: 'Opening + Cash collected − Cash OUT',
+    lblDayOutList: 'Daily OUT (Ice & Stock In)',
     lblKSales: 'Collected sales',
     subKSales: 'Paid bills',
     lblKExpense: 'Cash expenses (selected date)',
@@ -777,7 +864,7 @@ const I18N = {
     subMenu: 'Initial items and prices from Oasis menu.',
     btnAddMenu: '＋ Add menu item',
     menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-    footerText: 'OASIS MANAGEMENT v51 · Offline edition · Back up your data regularly',
+    footerText: 'OASIS MANAGEMENT v52 · Offline edition · Back up your data regularly',
     locale: 'en-US',
     noTx: 'No transactions yet.',
     noBill: 'No matching bills.',
@@ -818,7 +905,7 @@ function applyStaticLang() {
   const ids = [
     'subTitle', 'navHome', 'navBills', 'navCash', 'navStockIn', 'navRecipes', 'navSettings',
     'secStockIn', 'subStockIn', 'btnNewStockIn', 'lblReportDate', 'btnNewBillHome',
-    'lblOpeningCash', 'btnSaveOpeningCash',
+    'lblOpeningCash', 'btnSaveOpeningCash', 'lblEndingCash', 'subEndingCash', 'lblDayOutList',
     'lblKSales', 'subKSales', 'lblKExpense', 'subKExpense', 'lblKCashIn', 'subKCashIn',
     'lblKUnpaid', 'subKUnpaid', 'secUnpaidOut', 'secRecent', 'secBills', 'subBills',
     'btnStaffFreeTab', 'btnNewBillTab', 'optBillAll', 'optBillOpen', 'optBillPaid',
@@ -989,24 +1076,17 @@ function cashSales(d) {
 
 function renderOpeningCashDisplay(dateKey) {
   if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
-  const d = dateKey || document.getElementById('openingCashDate')?.value || document.getElementById('reportDate')?.value || today();
+  const d = dateKey || document.getElementById('reportDate')?.value || today();
   const amt = Number(db.openingCash[d] || 0);
   const disp = document.getElementById('openingCashDisplay');
-  const dInp = document.getElementById('openingCashDate');
   const vInp = document.getElementById('openingCashInput');
-  if (dInp && dInp.value !== d) dInp.value = d;
   if (vInp) vInp.value = db.openingCash[d] !== undefined ? db.openingCash[d] : '';
   if (disp) disp.textContent = `${formatDMY(d)} - ${money(amt)}`;
 }
 
-function syncOpeningDateChange() {
-  const d = document.getElementById('openingCashDate')?.value || today();
-  renderOpeningCashDisplay(d);
-}
-
 function saveOpeningCash() {
   if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
-  const d = document.getElementById('openingCashDate')?.value || document.getElementById('reportDate')?.value || today();
+  const d = document.getElementById('reportDate')?.value || today();
   const rawVal = document.getElementById('openingCashInput')?.value;
   const amt = Number(rawVal);
   if (!Number.isFinite(amt) || amt < 0) {
@@ -1015,7 +1095,7 @@ function saveOpeningCash() {
   }
   db.openingCash[d] = amt;
   save();
-  renderOpeningCashDisplay(d);
+  renderHome();
   const btn = document.getElementById('btnSaveOpeningCash');
   if (btn) {
     const oldText = t('btnSaveOpeningCash');
@@ -1032,15 +1112,57 @@ function renderHome() {
   let sales = bs.reduce((s, b) => s + paidAmount(b), 0);
   let unpaid = bs.filter(b => b.status !== 'paid').reduce((s, b) => s + b.total, 0);
 
-  let expIceDay = db.cash.filter(x => (x.paidDate || x.date) === d && x.type === 'out' && x.status === 'paid').reduce((s, x) => s + x.amount, 0);
-  let expStockDay = (db.stockIns || []).filter(x => (x.paidDate || x.date) === d && x.status === 'paid').reduce((s, x) => s + Number(x.amount || 0), 0);
+  let dayIceList = db.cash.filter(x => (x.paidDate || x.date) === d && x.type === 'out' && x.status === 'paid');
+  let dayStockList = (db.stockIns || []).filter(x => (x.paidDate || x.date) === d && x.status === 'paid');
+
+  let expIceDay = dayIceList.reduce((s, x) => s + Number(x.amount || 0), 0);
+  let expStockDay = dayStockList.reduce((s, x) => s + Number(x.amount || 0), 0);
   let expDay = expIceDay + expStockDay;
 
+  let expIceCashDay = dayIceList.filter(x => x.method !== 'transfer').reduce((s, x) => s + Number(x.amount || 0), 0);
+  let expStockCashDay = dayStockList.filter(x => x.method !== 'transfer').reduce((s, x) => s + Number(x.amount || 0), 0);
+  let expCashOutDay = expIceCashDay + expStockCashDay;
+
   let cin = db.cash.filter(x => (x.paidDate || x.date) === d && x.type === 'in' && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + x.amount, 0);
+  let totalCashInDay = cashSales(d) + cin;
+
+  let openingAmt = Number(db.openingCash?.[d] || 0);
+  let endingCashAmt = openingAmt + totalCashInDay - expCashOutDay;
+
+  const endDisp = document.getElementById('endingCashDisplay');
+  if (endDisp) {
+    endDisp.textContent = money(endingCashAmt);
+    endDisp.style.color = endingCashAmt < 0 ? 'var(--red)' : 'var(--green)';
+  }
+
+  const dayOutTotEl = document.getElementById('dayOutTotalDisplay');
+  if (dayOutTotEl) dayOutTotEl.textContent = (expDay > 0 ? '-' : '') + money(expDay);
+
+  const dayOutBox = document.getElementById('dayOutBreakdown');
+  if (dayOutBox) {
+    const iceDetail = dayIceList.map(x => `${esc(x.note || 'Đá')} (${x.qty} bao): -${money(x.amount)}`).join(' · ');
+    const stockDetail = dayStockList.map(x => `${esc(x.stockName)} (+${Number(x.qty)}): -${money(x.amount)}`).join(' · ');
+    dayOutBox.innerHTML = `
+      <div class="out-day-row">
+        <div style="min-width:0;flex:1">
+          <b>${lang === 'en' ? 'Ice' : 'Đá'}</b>
+          <div class="small muted">${iceDetail || (lang === 'en' ? 'No paid ice today' : 'Chưa có chi đá hôm nay')}</div>
+        </div>
+        <b class="money red" style="white-space:nowrap">${expIceDay > 0 ? '-' : ''}${money(expIceDay)}</b>
+      </div>
+      <div class="out-day-row">
+        <div style="min-width:0;flex:1">
+          <b>${lang === 'en' ? 'Stock In' : 'Hàng nhập'}</b>
+          <div class="small muted">${stockDetail || (lang === 'en' ? 'No paid stock-in today' : 'Chưa có chi hàng nhập hôm nay')}</div>
+        </div>
+        <b class="money red" style="white-space:nowrap">${expStockDay > 0 ? '-' : ''}${money(expStockDay)}</b>
+      </div>
+    `;
+  }
 
   document.getElementById('kSales').textContent = money(sales);
   document.getElementById('kExpense').textContent = money(expDay);
-  document.getElementById('kCashIn').textContent = money(cashSales(d) + cin);
+  document.getElementById('kCashIn').textContent = money(totalCashInDay);
   document.getElementById('kUnpaid').textContent = money(unpaid);
 
   let rawRecent = [
@@ -1143,12 +1265,7 @@ function slideRecent(dir) {
 }
 
 document.getElementById('reportDate').value = today();
-document.getElementById('reportDate').addEventListener('change', () => {
-  const d = document.getElementById('reportDate').value || today();
-  const od = document.getElementById('openingCashDate');
-  if (od) od.value = d;
-  renderHome();
-});
+document.getElementById('reportDate').addEventListener('change', renderHome);
 const exportDateInput = document.getElementById('exportDate');
 if (exportDateInput) exportDateInput.value = today();
 
@@ -1851,9 +1968,15 @@ function deleteStockIn(id) {
   renderAll();
 }
 
+function pickStockSuggestion(name) {
+  const inp = document.getElementById('siStockItem');
+  if (inp) inp.value = name;
+}
+
 function openStockInPurchase() {
+  const suggestions = ['Dứa', 'Dừa trái', 'Cam', 'Chanh', 'Dưa hấu', 'Huda', 'Coca', 'Suối chai'];
   const html = `
-    <div class="modalback" onclick="if(event.target===this)closeModal()">
+    <div class="modalback">
       <div class="modal">
         <div class="between">
           <h2>${lang === 'en' ? 'Log stock-in purchase' : 'Ghi hàng nhập kho'}</h2>
@@ -1866,13 +1989,13 @@ function openStockInPurchase() {
           </div>
           <div class="field">
             <label>${lang === 'en' ? 'Stock item name' : 'Tên hàng nhập (kho STORE)'}</label>
-            <input list="stockItemSuggestions" id="siStockItem" placeholder="${lang === 'en' ? 'Type or pick (e.g. Pineapple, Watermelon...)' : 'Nhập tên hàng (VD: Dứa, Dưa hấu, Chanh...)'}">
-            <datalist id="stockItemSuggestions">
-              <option value="Dứa"><option value="Dừa trái"><option value="Cam"><option value="Chanh"><option value="Dưa hấu">
-              <option value="Huda"><option value="Blanc 1664"><option value="Coca"><option value="Coca Light"><option value="Tonic">
-              <option value="Soda"><option value="Somersby táo"><option value="Somersby Blackberry"><option value="Suối chai"><option value="Heineken lon">
-            </datalist>
+            <input type="text" id="siStockItem" placeholder="${lang === 'en' ? 'Enter item name (e.g. Pineapple)' : 'Nhập tên hàng (VD: Dứa, Cam...)'}">
           </div>
+        </div>
+        <div class="stock-suggest-chips">
+          ${suggestions.map(s => `<button type="button" class="stock-suggest-btn" onclick="pickStockSuggestion('${esc(s)}')">${esc(s)}</button>`).join('')}
+        </div>
+        <div class="formgrid">
           <div class="field">
             <label>${lang === 'en' ? 'Stock quantity bought' : 'Số lượng nhập kho'}</label>
             <input type="number" id="siQty" min="0.1" step="any" value="1" placeholder="${lang === 'en' ? 'e.g. 10' : 'Ví dụ: 10'}">
@@ -1896,7 +2019,7 @@ function openStockInPurchase() {
             </select>
           </div>
         </div>
-        <div class="actions" style="justify-content:flex-end">
+        <div class="actions" style="justify-content:flex-end;margin-top:8px">
           <button class="btn secondary" onclick="closeModal()">${lang === 'en' ? 'Cancel' : 'Hủy'}</button>
           <button class="btn greenbtn" onclick="saveStockInPurchase()">${lang === 'en' ? 'Save stock-in' : 'Lưu hàng nhập'}</button>
         </div>
@@ -2213,7 +2336,7 @@ function deleteCash(id) {
   let x = db.cash.find(x => x.id === id);
   if (!x) return;
   document.getElementById('modalRoot').innerHTML = `
-    <div class="modalback" onclick="if(event.target===this)closeModal()">
+    <div class="modalback">
       <div class="modal">
         <div class="between">
           <h2>${lang === 'en' ? 'Delete transaction?' : 'Xóa giao dịch?'}</h2>
@@ -2434,7 +2557,7 @@ function buildExportPayload(onlyDay = true) {
     dayOpeningCash: Number(db.openingCash?.[d] || 0),
     date: d,
     exportScope: onlyDay ? 'daily' : 'full',
-    exportVersion: 51,
+    exportVersion: 52,
     exportGeneratedAt: new Date().toISOString()
   };
 }
@@ -2528,8 +2651,6 @@ const cashMonthInput = document.getElementById('cashMonthFilter');
 if (cashMonthInput) cashMonthInput.value = today().slice(0, 7);
 const stockInMonthInput = document.getElementById('stockInMonthFilter');
 if (stockInMonthInput) stockInMonthInput.value = today().slice(0, 7);
-const openCashDateInp = document.getElementById('openingCashDate');
-if (openCashDateInp) openCashDateInp.value = today();
 applyStaticLang();
 renderAll();
 </script>
