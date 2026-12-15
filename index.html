@@ -294,9 +294,9 @@ button { cursor: pointer; touch-action: manipulation; }
 .out-day-row {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
-  padding: 7px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--line);
   font-size: 13px;
 }
@@ -317,6 +317,10 @@ button { cursor: pointer; touch-action: manipulation; }
   font-weight: 650;
 }
 .stock-suggest-btn:active { background: #dce6fc; }
+#recent {
+  max-width: 100%;
+  overflow: hidden;
+}
 
 @media(max-width:760px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -566,7 +570,7 @@ button { cursor: pointer; touch-action: manipulation; }
     <div class="small muted" id="lblEndingCash">Tiền cuối ca</div>
     <div class="small muted" id="subEndingCash">Đầu ca + Thu tiền mặt − Chi tiền mặt OUT</div>
    </div>
-   <div style="font-size:19px;font-weight:850;color:var(--green)" class="money" id="endingCashDisplay">0đ</div>
+   <div style="font-size:18px;font-weight:850;color:var(--green);text-align:right" class="money" id="endingCashDisplay">0đ</div>
   </div>
 
   <hr class="shift-divider">
@@ -694,7 +698,7 @@ button { cursor: pointer; touch-action: manipulation; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
    <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v52: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v53: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -715,7 +719,7 @@ button { cursor: pointer; touch-action: manipulation; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v52 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v53 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
@@ -782,7 +786,7 @@ const I18N = {
     subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
     btnAddMenu: '＋ Thêm món menu',
     menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-    footerText: 'OASIS MANAGEMENT v52 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+    footerText: 'OASIS MANAGEMENT v53 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
     locale: 'vi-VN',
     noTx: 'Chưa có giao dịch.',
     noBill: 'Chưa có bill phù hợp.',
@@ -864,7 +868,7 @@ const I18N = {
     subMenu: 'Initial items and prices from Oasis menu.',
     btnAddMenu: '＋ Add menu item',
     menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-    footerText: 'OASIS MANAGEMENT v52 · Offline edition · Back up your data regularly',
+    footerText: 'OASIS MANAGEMENT v53 · Offline edition · Back up your data regularly',
     locale: 'en-US',
     noTx: 'No transactions yet.',
     noBill: 'No matching bills.',
@@ -1116,6 +1120,7 @@ function renderHome() {
   let dayStockList = (db.stockIns || []).filter(x => (x.paidDate || x.date) === d && x.status === 'paid');
 
   let expIceDay = dayIceList.reduce((s, x) => s + Number(x.amount || 0), 0);
+  let iceBagsDay = dayIceList.reduce((s, x) => s + (Number(x.qty) || 0), 0);
   let expStockDay = dayStockList.reduce((s, x) => s + Number(x.amount || 0), 0);
   let expDay = expIceDay + expStockDay;
 
@@ -1131,7 +1136,7 @@ function renderHome() {
 
   const endDisp = document.getElementById('endingCashDisplay');
   if (endDisp) {
-    endDisp.textContent = money(endingCashAmt);
+    endDisp.textContent = `${formatDMY(d)} - ${money(endingCashAmt)}`;
     endDisp.style.color = endingCashAmt < 0 ? 'var(--red)' : 'var(--green)';
   }
 
@@ -1140,24 +1145,35 @@ function renderHome() {
 
   const dayOutBox = document.getElementById('dayOutBreakdown');
   if (dayOutBox) {
-    const iceDetail = dayIceList.map(x => `${esc(x.note || 'Đá')} (${x.qty} bao): -${money(x.amount)}`).join(' · ');
-    const stockDetail = dayStockList.map(x => `${esc(x.stockName)} (+${Number(x.qty)}): -${money(x.amount)}`).join(' · ');
-    dayOutBox.innerHTML = `
+    const iceRowHtml = `
       <div class="out-day-row">
         <div style="min-width:0;flex:1">
-          <b>${lang === 'en' ? 'Ice' : 'Đá'}</b>
-          <div class="small muted">${iceDetail || (lang === 'en' ? 'No paid ice today' : 'Chưa có chi đá hôm nay')}</div>
+          <b>${lang === 'en' ? 'Ice (daily total)' : 'Đá (tổng trong ngày)'}</b>
+          <div class="small muted">${dayIceList.length ? (lang === 'en' ? `${iceBagsDay} bags (${dayIceList.length} entries)` : `${iceBagsDay} bao (${dayIceList.length} lần)`) : (lang === 'en' ? 'No paid ice today' : 'Chưa có chi đá hôm nay')}</div>
         </div>
         <b class="money red" style="white-space:nowrap">${expIceDay > 0 ? '-' : ''}${money(expIceDay)}</b>
       </div>
-      <div class="out-day-row">
-        <div style="min-width:0;flex:1">
-          <b>${lang === 'en' ? 'Stock In' : 'Hàng nhập'}</b>
-          <div class="small muted">${stockDetail || (lang === 'en' ? 'No paid stock-in today' : 'Chưa có chi hàng nhập hôm nay')}</div>
-        </div>
-        <b class="money red" style="white-space:nowrap">${expStockDay > 0 ? '-' : ''}${money(expStockDay)}</b>
-      </div>
     `;
+    const stockRowsHtml = dayStockList.length
+      ? dayStockList.map(x => `
+          <div class="out-day-row">
+            <div style="min-width:0;flex:1">
+              <b>${esc(x.stockName)}</b> <span class="pill ok" style="font-size:10.5px">+${Number(x.qty)}</span>
+              <div class="small muted">${lang === 'en' ? 'Stock in' : 'Hàng nhập'} · ${x.method === 'cash' ? (lang === 'en' ? 'Cash' : 'Tiền mặt') : (lang === 'en' ? 'Transfer' : 'Chuyển khoản')}</div>
+            </div>
+            <b class="money red" style="white-space:nowrap">-${money(x.amount)}</b>
+          </div>
+        `).join('')
+      : `
+          <div class="out-day-row">
+            <div style="min-width:0;flex:1">
+              <b>${lang === 'en' ? 'Stock In' : 'Hàng nhập'}</b>
+              <div class="small muted">${lang === 'en' ? 'No paid stock-in today' : 'Chưa có chi hàng nhập hôm nay'}</div>
+            </div>
+            <b class="money red" style="white-space:nowrap">0đ</b>
+          </div>
+        `;
+    dayOutBox.innerHTML = iceRowHtml + stockRowsHtml;
   }
 
   document.getElementById('kSales').textContent = money(sales);
@@ -2557,7 +2573,7 @@ function buildExportPayload(onlyDay = true) {
     dayOpeningCash: Number(db.openingCash?.[d] || 0),
     date: d,
     exportScope: onlyDay ? 'daily' : 'full',
-    exportVersion: 52,
+    exportVersion: 53,
     exportGeneratedAt: new Date().toISOString()
   };
 }
