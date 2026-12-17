@@ -902,6 +902,33 @@ const I18N = {
 
 const t = k => I18N[lang]?.[k] ?? I18N.vi[k] ?? k;
 
+const STOCK_ITEMS = [
+  { vi: 'Dứa', en: 'Pineapple', aliases: ['dứa', 'pineapple'] },
+  { vi: 'Dừa trái', en: 'Coconut', aliases: ['dừa trái', 'dừa', 'coconut', 'coconuts', 'fresh coconut'] },
+  { vi: 'Cam', en: 'Orange', aliases: ['cam', 'orange'] },
+  { vi: 'Chanh', en: 'Lime', aliases: ['chanh', 'lime', 'lemon'] },
+  { vi: 'Dưa hấu', en: 'Watermelon', aliases: ['dưa hấu', 'watermelon'] },
+  { vi: 'Huda', en: 'Huda', aliases: ['huda'] },
+  { vi: 'Coca', en: 'Coke', aliases: ['coca', 'coke', 'cola'] },
+  { vi: 'Suối chai', en: 'Bottled Water', aliases: ['suối chai', 'nước suối', 'bottled water', 'water'] }
+];
+
+function formatStockName(name) {
+  const raw = String(name ?? '').trim();
+  if (!raw) return '';
+  const low = raw.toLowerCase();
+  const found = STOCK_ITEMS.find(it => it.aliases.includes(low) || it.vi.toLowerCase() === low || it.en.toLowerCase() === low);
+  return found ? (lang === 'en' ? found.en : found.vi) : raw;
+}
+
+function formatStockNote(x) {
+  if (!x) return '';
+  if (x.stockName) {
+    return (lang === 'en' ? 'Stock in: ' : 'Nhập hàng: ') + `${Number(x.qty) || 0} ${formatStockName(x.stockName)}`;
+  }
+  return x.note || '';
+}
+
 function setLang(l) {
   lang = (l === 'en') ? 'en' : 'vi';
   localStorage.setItem(LANG_KEY, lang);
@@ -1260,7 +1287,7 @@ function renderHome() {
       ? dayStockList.map(x => `
           <div class="out-day-row">
             <div style="min-width:0;flex:1">
-              <b>${esc(x.stockName)}</b> <span class="pill ok" style="font-size:10.5px">+${Number(x.qty)}</span>
+              <b>${esc(formatStockName(x.stockName))}</b> <span class="pill ok" style="font-size:10.5px">+${Number(x.qty)}</span>
               <div class="small muted">${lang === 'en' ? 'Stock in' : 'Hàng nhập'} · ${x.method === 'cash' ? (lang === 'en' ? 'Cash' : 'Tiền mặt') : (lang === 'en' ? 'Transfer' : 'Chuyển khoản')}</div>
             </div>
             <b class="money red" style="white-space:nowrap">-${money(x.amount)}</b>
@@ -1292,7 +1319,7 @@ function renderHome() {
     ...(db.stockIns || []).map(x => {
       const effDate = (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date;
       const extraSub = (x.status === 'paid' && x.paidDate && x.paidDate !== x.date) ? ` (${lang === 'en' ? 'from' : 'nhập'} ${x.date})` : '';
-      return { id: x.id, date: effDate, type: 'out', amount: x.amount, label: (x.note || '') + extraSub };
+      return { id: x.id, date: effDate, type: 'out', amount: x.amount, label: formatStockNote(x) + extraSub };
     }),
     ...db.bills.filter(x => x.status !== 'voided').map(x => ({
       id: x.id,
@@ -2047,17 +2074,18 @@ function renderStockIn() {
     const isPaid = x.status === 'paid';
     const paidDateText = isPaid ? ` · ${lang === 'en' ? 'Paid' : 'Trả'}: ${esc(x.paidDate || x.date)}` : '';
     const methodText = x.method === 'cash' ? (lang === 'en' ? 'Cash' : 'Tiền mặt') : (lang === 'en' ? 'Transfer' : 'Chuyển khoản');
+    const dispName = formatStockName(x.stockName);
     return `
       <div class="ice-card ${isPaid ? 'is-paid' : 'is-pending'}">
         <div class="ice-card-main">
           <div class="ice-card-title">
             <span class="pill ${isPaid ? 'ok' : 'warn'}">${isPaid ? (lang === 'en' ? 'Paid' : 'Đã trả') : (lang === 'en' ? 'Unpaid' : 'Chưa trả')}</span>
-            <span style="font-size:14px;font-weight:750">${esc(x.stockName)}</span>
-            <span class="pill ok" style="font-size:11px">+${Number(x.qty)} ${esc(x.stockName)}</span>
+            <span style="font-size:14px;font-weight:750">${esc(dispName)}</span>
+            <span class="pill ok" style="font-size:11px">+${Number(x.qty)} ${esc(dispName)}</span>
           </div>
           <div class="ice-card-sub">
             <span>${lang === 'en' ? 'Date' : 'Ngày'}: <b>${esc(x.date)}</b>${paidDateText}</span>
-            <span>· Đơn giá: ${money(x.price)}</span>
+            <span>· ${lang === 'en' ? 'Unit price' : 'Đơn giá'}: ${money(x.price)}</span>
             <span>· ${methodText}</span>
           </div>
         </div>
@@ -2095,7 +2123,7 @@ function pickStockSuggestion(name) {
 }
 
 function openStockInPurchase() {
-  const suggestions = ['Dứa', 'Dừa trái', 'Cam', 'Chanh', 'Dưa hấu', 'Huda', 'Coca', 'Suối chai'];
+  const suggestions = STOCK_ITEMS.map(it => lang === 'en' ? it.en : it.vi);
   const html = `
     <div class="modalback">
       <div class="modal">
@@ -2110,7 +2138,7 @@ function openStockInPurchase() {
           </div>
           <div class="field">
             <label>${lang === 'en' ? 'Stock item name' : 'Tên hàng nhập (kho STORE)'}</label>
-            <input type="text" id="siStockItem" placeholder="${lang === 'en' ? 'Enter item name (e.g. Pineapple)' : 'Nhập tên hàng (VD: Dứa, Cam...)'}">
+            <input type="text" id="siStockItem" placeholder="${lang === 'en' ? 'Enter item name (e.g. Pineapple, Orange...)' : 'Nhập tên hàng (VD: Dứa, Cam...)'}">
           </div>
         </div>
         <div class="stock-suggest-chips">
@@ -2672,7 +2700,7 @@ function importData(e) {
 function exportCSV() {
   let rows = [['date', 'type', 'description', 'quantity', 'amount', 'status', 'method']];
   db.cash.forEach(x => rows.push([x.date, x.type, x.note, x.qty, x.amount, x.status, x.method]));
-  (db.stockIns || []).forEach(x => rows.push([x.date, 'out', x.note, x.qty, x.amount, x.status, x.method]));
+  (db.stockIns || []).forEach(x => rows.push([x.date, 'out', formatStockNote(x), x.qty, x.amount, x.status, x.method]));
   db.bills.forEach(x => rows.push([x.date, 'sale', x.code, x.people, x.total, x.status, x.method]));
   let csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
   let a = document.createElement('a');
