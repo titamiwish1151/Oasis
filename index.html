@@ -293,6 +293,13 @@ button { cursor: pointer; touch-action: manipulation; }
   min-width: 0;
   font-variant-numeric: tabular-nums;
 }
+.opening-form input:disabled {
+  background: #f3f5fa;
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: not-allowed;
+  opacity: 0.9;
+}
 .out-day-row {
   display: flex;
   justify-content: space-between;
@@ -558,7 +565,7 @@ button { cursor: pointer; touch-action: manipulation; }
    </div>
    <div class="opening-form">
     <input type="text" inputmode="numeric" id="openingCashInput" placeholder="VD: 1.000.000" oninput="onMoneyInput(this)">
-    <button type="button" class="btn" id="btnSaveOpeningCash" style="padding:9px 14px;flex-shrink:0" onclick="saveOpeningCash()">Lưu</button>
+    <button type="button" class="btn" id="btnSaveOpeningCash" style="padding:9px 14px;flex-shrink:0" onclick="onOpeningCashAction()">Lưu</button>
    </div>
   </div>
 
@@ -571,7 +578,7 @@ button { cursor: pointer; touch-action: manipulation; }
    </div>
    <div class="opening-form">
     <input type="text" inputmode="numeric" id="closingCashInput" placeholder="VD: 1.000.000" oninput="onMoneyInput(this)">
-    <button type="button" class="btn" id="btnSaveClosingCash" style="padding:9px 14px;flex-shrink:0" onclick="saveClosingCash()">Lưu</button>
+    <button type="button" class="btn" id="btnSaveClosingCash" style="padding:9px 14px;flex-shrink:0" onclick="onClosingCashAction()">Lưu</button>
    </div>
   </div>
 
@@ -737,6 +744,7 @@ const I18N = {
     btnSaveOpeningCash: 'Lưu',
     lblEndingCash: 'Tiền cuối ca',
     btnSaveClosingCash: 'Lưu',
+    btnEditCash: 'Sửa',
     lblDayOutList: 'Tổng OUT',
     lblKSales: 'Tổng bán hàng đã thu',
     subKSales: 'Bill đã thanh toán',
@@ -820,6 +828,7 @@ const I18N = {
     btnSaveOpeningCash: 'Save',
     lblEndingCash: 'Closing cash',
     btnSaveClosingCash: 'Save',
+    btnEditCash: 'Edit',
     lblDayOutList: 'Total OUT',
     lblKSales: 'Collected sales',
     subKSales: 'Paid bills',
@@ -1102,14 +1111,50 @@ function cashSales(d) {
   ), 0);
 }
 
+let openingCashEditingDate = null;
+let closingCashEditingDate = null;
+
+function isOpeningCashLocked(d) {
+  return db.openingCash && db.openingCash[d] !== undefined && db.openingCash[d] !== null && openingCashEditingDate !== d;
+}
+
+function isClosingCashLocked(d) {
+  return db.closingCash && db.closingCash[d] !== undefined && db.closingCash[d] !== null && closingCashEditingDate !== d;
+}
+
 function renderOpeningCashDisplay(dateKey) {
   if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
   const d = dateKey || document.getElementById('reportDate')?.value || today();
+  const hasVal = db.openingCash[d] !== undefined && db.openingCash[d] !== null;
   const amt = Number(db.openingCash[d] || 0);
+  const locked = isOpeningCashLocked(d);
   const disp = document.getElementById('openingCashDisplay');
   const vInp = document.getElementById('openingCashInput');
-  if (vInp) vInp.value = db.openingCash[d] !== undefined ? formatDotDigits(db.openingCash[d]) : '';
+  const btn = document.getElementById('btnSaveOpeningCash');
+  if (vInp) {
+    vInp.value = hasVal ? formatDotDigits(db.openingCash[d]) : '';
+    vInp.disabled = locked;
+  }
+  if (btn) {
+    btn.textContent = locked ? t('btnEditCash') : t('btnSaveOpeningCash');
+    btn.classList.toggle('secondary', locked);
+  }
   if (disp) disp.textContent = `${formatDMY(d)} - ${money(amt)}`;
+}
+
+function onOpeningCashAction() {
+  const d = document.getElementById('reportDate')?.value || today();
+  if (isOpeningCashLocked(d)) {
+    openingCashEditingDate = d;
+    renderOpeningCashDisplay(d);
+    const vInp = document.getElementById('openingCashInput');
+    if (vInp) {
+      vInp.focus();
+      if (vInp.select) vInp.select();
+    }
+    return;
+  }
+  saveOpeningCash();
 }
 
 function saveOpeningCash() {
@@ -1122,24 +1167,44 @@ function saveOpeningCash() {
     return;
   }
   db.openingCash[d] = amt;
+  openingCashEditingDate = null;
   save();
   renderHome();
-  const btn = document.getElementById('btnSaveOpeningCash');
-  if (btn) {
-    const oldText = t('btnSaveOpeningCash');
-    btn.textContent = lang === 'en' ? '✓ Saved' : '✓ Đã lưu';
-    setTimeout(() => { btn.textContent = oldText; }, 1200);
-  }
 }
 
 function renderClosingCashDisplay(dateKey) {
   if (!db.closingCash || typeof db.closingCash !== 'object') db.closingCash = {};
   const d = dateKey || document.getElementById('reportDate')?.value || today();
+  const hasVal = db.closingCash[d] !== undefined && db.closingCash[d] !== null;
   const amt = Number(db.closingCash[d] || 0);
+  const locked = isClosingCashLocked(d);
   const disp = document.getElementById('endingCashDisplay');
   const vInp = document.getElementById('closingCashInput');
-  if (vInp) vInp.value = db.closingCash[d] !== undefined ? formatDotDigits(db.closingCash[d]) : '';
+  const btn = document.getElementById('btnSaveClosingCash');
+  if (vInp) {
+    vInp.value = hasVal ? formatDotDigits(db.closingCash[d]) : '';
+    vInp.disabled = locked;
+  }
+  if (btn) {
+    btn.textContent = locked ? t('btnEditCash') : t('btnSaveClosingCash');
+    btn.classList.toggle('secondary', locked);
+  }
   if (disp) disp.textContent = `${formatDMY(d)} - ${money(amt)}`;
+}
+
+function onClosingCashAction() {
+  const d = document.getElementById('reportDate')?.value || today();
+  if (isClosingCashLocked(d)) {
+    closingCashEditingDate = d;
+    renderClosingCashDisplay(d);
+    const vInp = document.getElementById('closingCashInput');
+    if (vInp) {
+      vInp.focus();
+      if (vInp.select) vInp.select();
+    }
+    return;
+  }
+  saveClosingCash();
 }
 
 function saveClosingCash() {
@@ -1152,14 +1217,9 @@ function saveClosingCash() {
     return;
   }
   db.closingCash[d] = amt;
+  closingCashEditingDate = null;
   save();
   renderHome();
-  const btn = document.getElementById('btnSaveClosingCash');
-  if (btn) {
-    const oldText = t('btnSaveClosingCash');
-    btn.textContent = lang === 'en' ? '✓ Saved' : '✓ Đã lưu';
-    setTimeout(() => { btn.textContent = oldText; }, 1200);
-  }
 }
 
 function renderHome() {
@@ -1324,6 +1384,8 @@ function slideRecent(dir) {
 
 document.getElementById('reportDate').value = today();
 document.getElementById('reportDate').addEventListener('change', () => {
+  openingCashEditingDate = null;
+  closingCashEditingDate = null;
   renderHome();
   renderCash();
 });
