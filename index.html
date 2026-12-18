@@ -1,3 +1,11 @@
+Được. Mình đã bổ sung tính năng tự động lấy tiền cuối ca ngày hôm qua điền vào
+tiền đầu ca ngày hôm nay (và khóa ô nhập ở trạng thái đã lưu; nếu tiền thực tế
+đầu ca có khác hoặc cần chỉnh lại, bạn chỉ cần bấm Sửa để sửa). Nếu bạn quay lại
+chỉnh tiền cuối ca ngày hôm qua và chưa tự sửa tay tiền đầu ca hôm nay, số tiền
+đầu ca hôm nay cũng sẽ tự cập nhật theo.
+
+Dưới đây là toàn bộ code đã cập nhật:
+
 <!doctype html>
 <html lang="vi">
 <head>
@@ -972,6 +980,14 @@ const money = n => new Intl.NumberFormat('vi-VN').format(Number(n) || 0) + 'đ';
 const today = () => new Date().toLocaleDateString('en-CA');
 const uid = () => Math.random().toString(36).slice(2, 8).toUpperCase();
 
+function prevIsoDate(isoDate) {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  dt.setUTCDate(dt.getUTCDate() - 1);
+  return dt.toISOString().slice(0, 10);
+}
+
 function formatDMY(isoDate) {
   if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
   const [y, m, d] = isoDate.split('-');
@@ -1080,6 +1096,7 @@ function load() {
       }
       if (!Array.isArray(d.stockIns)) d.stockIns = [];
       if (!d.openingCash || typeof d.openingCash !== 'object') d.openingCash = {};
+      if (!d.openingCashAuto || typeof d.openingCashAuto !== 'object') d.openingCashAuto = {};
       if (!d.closingCash || typeof d.closingCash !== 'object') d.closingCash = {};
       (d.bills || []).forEach(b => {
         if (b.status === 'voided') {
@@ -1095,6 +1112,7 @@ function load() {
     cash: [],
     stockIns: [],
     openingCash: {},
+    openingCashAuto: {},
     closingCash: {},
     counts: {},
     settings: { pool: 100000, bbq: 100000, freeQty: 1 }
@@ -1141,6 +1159,26 @@ function cashSales(d) {
 let openingCashEditingDate = null;
 let closingCashEditingDate = null;
 
+function syncOpeningCashFromPrevDay(dateKey) {
+  if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
+  if (!db.openingCashAuto || typeof db.openingCashAuto !== 'object') db.openingCashAuto = {};
+  if (!db.closingCash || typeof db.closingCash !== 'object') db.closingCash = {};
+  const d = dateKey || today();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > today()) return;
+  const prevD = prevIsoDate(d);
+  if (!prevD) return;
+  const prevClosing = db.closingCash[prevD];
+  if (prevClosing === undefined || prevClosing === null) return;
+  const hasManualVal = db.openingCash[d] !== undefined && db.openingCash[d] !== null && !db.openingCashAuto[d];
+  if (hasManualVal) return;
+  const nextAmt = Number(prevClosing) || 0;
+  if (db.openingCash[d] !== nextAmt || !db.openingCashAuto[d]) {
+    db.openingCash[d] = nextAmt;
+    db.openingCashAuto[d] = true;
+    save();
+  }
+}
+
 function isOpeningCashLocked(d) {
   return db.openingCash && db.openingCash[d] !== undefined && db.openingCash[d] !== null && openingCashEditingDate !== d;
 }
@@ -1152,6 +1190,7 @@ function isClosingCashLocked(d) {
 function renderOpeningCashDisplay(dateKey) {
   if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
   const d = dateKey || document.getElementById('reportDate')?.value || today();
+  syncOpeningCashFromPrevDay(d);
   const hasVal = db.openingCash[d] !== undefined && db.openingCash[d] !== null;
   const amt = Number(db.openingCash[d] || 0);
   const locked = isOpeningCashLocked(d);
@@ -1186,6 +1225,7 @@ function onOpeningCashAction() {
 
 function saveOpeningCash() {
   if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
+  if (!db.openingCashAuto || typeof db.openingCashAuto !== 'object') db.openingCashAuto = {};
   const d = document.getElementById('reportDate')?.value || today();
   const rawVal = document.getElementById('openingCashInput')?.value;
   const amt = parseDotMoney(rawVal);
@@ -1194,6 +1234,7 @@ function saveOpeningCash() {
     return;
   }
   db.openingCash[d] = amt;
+  delete db.openingCashAuto[d];
   openingCashEditingDate = null;
   save();
   renderHome();
@@ -2584,6 +2625,7 @@ function removeMenu(id) {
 
 function buildExportPayload(onlyDay = true) {
   const d = onlyDay ? (document.getElementById('exportDate')?.value || today()) : today();
+  if (onlyDay) syncOpeningCashFromPrevDay(d);
   const matchDate = dt => !onlyDay || String(dt || '') === d;
   const notFutureDate = dt => !onlyDay || !dt || String(dt) <= d;
   const normalizeAsOf = x => {
@@ -2683,6 +2725,7 @@ function importData(e) {
       d.cash = Array.isArray(d.cash) ? d.cash : [];
       d.stockIns = Array.isArray(d.stockIns) ? d.stockIns : [];
       d.openingCash = d.openingCash && typeof d.openingCash === 'object' ? d.openingCash : {};
+      d.openingCashAuto = d.openingCashAuto && typeof d.openingCashAuto === 'object' ? d.openingCashAuto : {};
       d.closingCash = d.closingCash && typeof d.closingCash === 'object' ? d.closingCash : {};
       d.counts = d.counts && typeof d.counts === 'object' ? d.counts : {};
       d.settings = d.settings && typeof d.settings === 'object' ? { pool: 100000, bbq: 100000, freeQty: 1, ...d.settings } : { pool: 100000, bbq: 100000, freeQty: 1 };
