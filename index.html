@@ -1,3 +1,26 @@
+Tôi đã cập nhật logic Tiền đầu ca và Tiền cuối ca theo đúng yêu cầu của bạn:
+
+Những thay đổi chính:
+
+1.  Cả Tiền đầu ca và Tiền cuối ca mặc định đều inactive (disabled):
+      - Ô Tiền đầu ca luôn ở trạng thái khóa (disabled) khi mở trang hoặc sau
+        khi lưu (nếu cần chỉnh sửa hoặc nhập lần đầu, chỉ cần bấm nút Sửa ->
+        nhập -> Lưu thì sẽ khóa lại).
+      - Ô Tiền cuối ca luôn ở trạng thái khóa (disabled) kèm nút Tự động
+        (disabled), không cần đếm và nhập tay nữa.
+2.  Tiền cuối ca lấy theo Tiền đầu ca đầu ngày và tự động cộng/trừ:
+      - Đầu ngày (chưa có giao dịch): Tiền cuối ca = Tiền đầu ca.
+      - Khi tạo/thu Bill trả bằng Tiền mặt (cash): Tiền cuối ca tự động cộng
+        thêm (chuyển khoản không cộng vào tiền mặt).
+      - Khi ghi/thanh toán Hàng nhập (hoặc Sổ đá) đã thanh toán (paid) bằng Tiền
+        mặt (cash): Tiền cuối ca tự động trừ ra (chưa thanh toán hoặc chuyển
+        khoản không trừ vào tiền mặt).
+      - Khi xóa bill / xóa hàng nhập hoặc đổi trạng thái thanh toán: Tiền cuối
+        ca tự động tính lại và lưu vào db.closingCash[d] để ngày hôm sau kế thừa
+        sang Tiền đầu ca và xuất JSON gửi STORE chính xác.
+
+Dưới đây là toàn bộ file HTML đã cập nhật hoàn chỉnh:
+
 <!doctype html>
 <html lang="vi">
 <head>
@@ -564,8 +587,8 @@ button { cursor: pointer; touch-action: manipulation; }
     <div style="font-size:17px;font-weight:800;color:var(--navy);margin-top:2px" id="openingCashDisplay">0đ</div>
    </div>
    <div class="opening-form">
-    <input type="text" inputmode="numeric" id="openingCashInput" placeholder="VD: 1.000.000" oninput="onMoneyInput(this)">
-    <button type="button" class="btn" id="btnSaveOpeningCash" style="padding:9px 14px;flex-shrink:0" onclick="onOpeningCashAction()">Lưu</button>
+    <input type="text" inputmode="numeric" id="openingCashInput" placeholder="VD: 1.000.000" oninput="onMoneyInput(this)" disabled>
+    <button type="button" class="btn secondary" id="btnSaveOpeningCash" style="padding:9px 14px;flex-shrink:0" onclick="onOpeningCashAction()">Sửa</button>
    </div>
   </div>
 
@@ -577,8 +600,8 @@ button { cursor: pointer; touch-action: manipulation; }
     <div style="font-size:17px;font-weight:800;color:var(--green);margin-top:2px" id="endingCashDisplay">0đ</div>
    </div>
    <div class="opening-form">
-    <input type="text" inputmode="numeric" id="closingCashInput" placeholder="VD: 1.000.000" oninput="onMoneyInput(this)">
-    <button type="button" class="btn" id="btnSaveClosingCash" style="padding:9px 14px;flex-shrink:0" onclick="onClosingCashAction()">Lưu</button>
+    <input type="text" inputmode="numeric" id="closingCashInput" placeholder="VD: 1.000.000" disabled>
+    <button type="button" class="btn secondary" id="btnSaveClosingCash" style="padding:9px 14px;flex-shrink:0" disabled>Tự động</button>
    </div>
   </div>
 
@@ -743,7 +766,7 @@ const I18N = {
     lblOpeningCash: 'Tiền đầu ca',
     btnSaveOpeningCash: 'Lưu',
     lblEndingCash: 'Tiền cuối ca',
-    btnSaveClosingCash: 'Lưu',
+    btnSaveClosingCash: 'Tự động',
     btnEditCash: 'Sửa',
     lblDayOutList: 'Tổng OUT',
     lblKSales: 'Tổng bán hàng đã thu',
@@ -827,7 +850,7 @@ const I18N = {
     lblOpeningCash: 'Opening cash',
     btnSaveOpeningCash: 'Save',
     lblEndingCash: 'Closing cash',
-    btnSaveClosingCash: 'Save',
+    btnSaveClosingCash: 'Auto',
     btnEditCash: 'Edit',
     lblDayOutList: 'Total OUT',
     lblKSales: 'Collected sales',
@@ -992,6 +1015,12 @@ function formatDotDigits(val) {
   return String(Number(digits)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
+function formatSignedDotMoney(val) {
+  const num = Math.round(Number(val) || 0);
+  const sign = num < 0 ? '-' : '';
+  return sign + String(Math.abs(num)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
 function parseDotMoney(val) {
   const digits = String(val ?? '').replace(/\D/g, '');
   return digits ? Number(digits) : NaN;
@@ -1149,7 +1178,23 @@ function cashSales(d) {
 }
 
 let openingCashEditingDate = null;
-let closingCashEditingDate = null;
+
+function calcDayCashFlow(d) {
+  const cashInBills = cashSales(d);
+  const cashInOther = (db.cash || [])
+    .filter(x => (x.paidDate || x.date) === d && x.type === 'in' && x.status === 'paid' && x.method === 'cash')
+    .reduce((s, x) => s + Number(x.amount || 0), 0);
+  const cashOutIce = (db.cash || [])
+    .filter(x => (x.paidDate || x.date) === d && x.type === 'out' && x.status === 'paid' && x.method === 'cash')
+    .reduce((s, x) => s + Number(x.amount || 0), 0);
+  const cashOutStock = (db.stockIns || [])
+    .filter(x => (x.paidDate || x.date) === d && x.status === 'paid' && x.method === 'cash')
+    .reduce((s, x) => s + Number(x.amount || 0), 0);
+  return {
+    cashIn: cashInBills + cashInOther,
+    cashOut: cashOutIce + cashOutStock
+  };
+}
 
 function syncOpeningCashFromPrevDay(dateKey) {
   if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
@@ -1171,26 +1216,36 @@ function syncOpeningCashFromPrevDay(dateKey) {
   }
 }
 
-function isOpeningCashLocked(d) {
-  return db.openingCash && db.openingCash[d] !== undefined && db.openingCash[d] !== null && openingCashEditingDate !== d;
+function recalcClosingCashForDate(dateKey, shouldSave = true) {
+  if (!db.closingCash || typeof db.closingCash !== 'object') db.closingCash = {};
+  const d = dateKey || today();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return 0;
+  syncOpeningCashFromPrevDay(d);
+  const openAmt = Number(db.openingCash?.[d] || 0);
+  const { cashIn, cashOut } = calcDayCashFlow(d);
+  const nextClosing = openAmt + cashIn - cashOut;
+  if (db.closingCash[d] !== nextClosing) {
+    db.closingCash[d] = nextClosing;
+    if (shouldSave) save();
+  }
+  return nextClosing;
 }
 
-function isClosingCashLocked(d) {
-  return db.closingCash && db.closingCash[d] !== undefined && db.closingCash[d] !== null && closingCashEditingDate !== d;
+function isOpeningCashLocked(d) {
+  return openingCashEditingDate !== d;
 }
 
 function renderOpeningCashDisplay(dateKey) {
   if (!db.openingCash || typeof db.openingCash !== 'object') db.openingCash = {};
   const d = dateKey || document.getElementById('reportDate')?.value || today();
   syncOpeningCashFromPrevDay(d);
-  const hasVal = db.openingCash[d] !== undefined && db.openingCash[d] !== null;
   const amt = Number(db.openingCash[d] || 0);
   const locked = isOpeningCashLocked(d);
   const disp = document.getElementById('openingCashDisplay');
   const vInp = document.getElementById('openingCashInput');
   const btn = document.getElementById('btnSaveOpeningCash');
   if (vInp) {
-    vInp.value = hasVal ? formatDotDigits(db.openingCash[d]) : '';
+    vInp.value = formatSignedDotMoney(amt);
     vInp.disabled = locked;
   }
   if (btn) {
@@ -1228,6 +1283,7 @@ function saveOpeningCash() {
   db.openingCash[d] = amt;
   delete db.openingCashAuto[d];
   openingCashEditingDate = null;
+  recalcClosingCashForDate(d, false);
   save();
   renderHome();
 }
@@ -1235,51 +1291,20 @@ function saveOpeningCash() {
 function renderClosingCashDisplay(dateKey) {
   if (!db.closingCash || typeof db.closingCash !== 'object') db.closingCash = {};
   const d = dateKey || document.getElementById('reportDate')?.value || today();
-  const hasVal = db.closingCash[d] !== undefined && db.closingCash[d] !== null;
-  const amt = Number(db.closingCash[d] || 0);
-  const locked = isClosingCashLocked(d);
+  const amt = recalcClosingCashForDate(d, true);
   const disp = document.getElementById('endingCashDisplay');
   const vInp = document.getElementById('closingCashInput');
   const btn = document.getElementById('btnSaveClosingCash');
   if (vInp) {
-    vInp.value = hasVal ? formatDotDigits(db.closingCash[d]) : '';
-    vInp.disabled = locked;
+    vInp.value = formatSignedDotMoney(amt);
+    vInp.disabled = true;
   }
   if (btn) {
-    btn.textContent = locked ? t('btnEditCash') : t('btnSaveClosingCash');
-    btn.classList.toggle('secondary', locked);
+    btn.textContent = t('btnSaveClosingCash');
+    btn.classList.add('secondary');
+    btn.disabled = true;
   }
   if (disp) disp.textContent = `${formatDMY(d)} - ${money(amt)}`;
-}
-
-function onClosingCashAction() {
-  const d = document.getElementById('reportDate')?.value || today();
-  if (isClosingCashLocked(d)) {
-    closingCashEditingDate = d;
-    renderClosingCashDisplay(d);
-    const vInp = document.getElementById('closingCashInput');
-    if (vInp) {
-      vInp.focus();
-      if (vInp.select) vInp.select();
-    }
-    return;
-  }
-  saveClosingCash();
-}
-
-function saveClosingCash() {
-  if (!db.closingCash || typeof db.closingCash !== 'object') db.closingCash = {};
-  const d = document.getElementById('reportDate')?.value || today();
-  const rawVal = document.getElementById('closingCashInput')?.value;
-  const amt = parseDotMoney(rawVal);
-  if (!Number.isFinite(amt) || amt < 0) {
-    alert(lang === 'en' ? 'Please enter a valid closing cash amount.' : 'Vui lòng nhập số tiền cuối ca hợp lệ (>= 0).');
-    return;
-  }
-  db.closingCash[d] = amt;
-  closingCashEditingDate = null;
-  save();
-  renderHome();
 }
 
 function renderHome() {
@@ -1445,7 +1470,6 @@ function slideRecent(dir) {
 document.getElementById('reportDate').value = today();
 document.getElementById('reportDate').addEventListener('change', () => {
   openingCashEditingDate = null;
-  closingCashEditingDate = null;
   renderHome();
   renderCash();
 });
@@ -1526,7 +1550,9 @@ function deleteBill(id) {
 function confirmDeleteBill(id) {
   let i = db.bills.findIndex(x => x.id === id);
   if (i < 0) { closeModal(); return; }
+  const bDate = db.bills[i].date;
   db.bills.splice(i, 1);
+  if (bDate) recalcClosingCashForDate(bDate, false);
   save();
   closeModal();
   renderAll();
@@ -2013,6 +2039,7 @@ function saveBill(id, payMethod = null) {
     b.status = paidAmount(b) >= b.total ? 'paid' : 'partial';
   }
   if (!id) db.bills.push(b);
+  if (b.date) recalcClosingCashForDate(b.date, false);
   save();
   closeModal();
   renderAll();
@@ -2067,6 +2094,7 @@ function confirmBillPayment(id) {
   b.status = b.paidAmount >= Number(b.total || 0) ? 'paid' : 'partial';
   b.method = method;
   b.paidAt = new Date().toISOString();
+  if (b.date) recalcClosingCashForDate(b.date, false);
   save();
   closeModal();
   renderAll();
@@ -2139,13 +2167,17 @@ function settleStockIn(id) {
   if (!x) return;
   x.status = 'paid';
   x.paidDate = document.getElementById('reportDate')?.value || today();
+  recalcClosingCashForDate(x.paidDate, false);
   save();
   renderAll();
 }
 
 function deleteStockIn(id) {
   if (!Array.isArray(db.stockIns)) return;
+  const target = db.stockIns.find(item => item.id === id);
+  const targetDate = target ? (target.paidDate || target.date) : '';
   db.stockIns = db.stockIns.filter(item => item.id !== id);
+  if (targetDate) recalcClosingCashForDate(targetDate, false);
   save();
   renderAll();
 }
@@ -2243,6 +2275,7 @@ function saveStockInPurchase() {
     note,
     stockAdd
   });
+  recalcClosingCashForDate(date, false);
   save();
   closeModal();
   renderAll();
@@ -2309,6 +2342,7 @@ function saveCash() {
     status: cStatus,
     method: document.getElementById('cMethod').value
   });
+  if (cDate) recalcClosingCashForDate(cDate, false);
   save();
   closeModal();
   renderAll();
@@ -2317,6 +2351,7 @@ function saveCash() {
 function toggleCashPaidQuick(id) {
   const x = db.cash.find(item => item.id === id);
   if (!x) return;
+  const oldDate = x.paidDate || x.date;
   if (x.status === 'pending') {
     x.status = 'paid';
     x.paidDate = document.getElementById('reportDate')?.value || today();
@@ -2324,6 +2359,9 @@ function toggleCashPaidQuick(id) {
     x.status = 'pending';
     x.paidDate = '';
   }
+  const newDate = x.paidDate || x.date;
+  if (oldDate) recalcClosingCashForDate(oldDate, false);
+  if (newDate && newDate !== oldDate) recalcClosingCashForDate(newDate, false);
   save();
   renderAll();
 }
@@ -2406,6 +2444,7 @@ function confirmSettleAllPendingCash() {
       x.paidDate = pd;
     }
   });
+  recalcClosingCashForDate(pd, false);
   save();
   closeModal();
   renderAll();
@@ -2432,9 +2471,12 @@ function deleteCash(id) {
 }
 
 function confirmDeleteCash(id) {
+  const target = db.cash.find(x => x.id === id);
+  const targetDate = target ? (target.paidDate || target.date) : '';
   let before = db.cash.length;
   db.cash = db.cash.filter(x => x.id !== id);
   if (db.cash.length === before) { closeModal(); return; }
+  if (targetDate) recalcClosingCashForDate(targetDate, false);
   save();
   closeModal();
   renderAll();
@@ -2617,7 +2659,10 @@ function removeMenu(id) {
 
 function buildExportPayload(onlyDay = true) {
   const d = onlyDay ? (document.getElementById('exportDate')?.value || today()) : today();
-  if (onlyDay) syncOpeningCashFromPrevDay(d);
+  if (onlyDay) {
+    syncOpeningCashFromPrevDay(d);
+    recalcClosingCashForDate(d, true);
+  }
   const matchDate = dt => !onlyDay || String(dt || '') === d;
   const notFutureDate = dt => !onlyDay || !dt || String(dt) <= d;
   const normalizeAsOf = x => {
