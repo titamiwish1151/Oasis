@@ -1,3 +1,13 @@
+Đã sửa lại bố cục cửa sổ Tạo bill mới (Create new bill):
+
+  - Toàn bộ phần thân giữa (Thông tin bill + Danh mục + Nút Extra Towel + Lưới
+    chọn món + Khung Món đã chọn) nằm trong vùng cuộn dọc rộng rãi
+    .bill-scroll-body, chỉ ghim cố định tiêu đề ở trên và thanh Tổng bill / Lưu
+    / Thanh toán ở dưới.
+  - Khung Món đã chọn (#billLines) không còn bị bóp chiều cao, tự giãn dài xuống
+    theo số món và có khung nền riêng dễ quan sát; lưới chọn món mở rộng tối đa
+    280px và tự co theo số món trong từng danh mục.
+
 <!doctype html>
 <html lang="vi">
 <head>
@@ -249,14 +259,15 @@ button { cursor: pointer; touch-action: manipulation; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 10px;
+  padding: 8px;
   overflow: hidden;
 }
 .modal {
   background: #fff;
   width: min(650px, 100%);
   max-width: 100%;
-  max-height: 88vh;
+  max-height: 92vh;
+  max-height: 92dvh;
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
@@ -376,6 +387,7 @@ button { cursor: pointer; touch-action: manipulation; }
   .ice-card-side .btn { padding: 6px 9px !important; font-size: 12px !important; }
   .opening-form { width: 100%; }
   .opening-form input { flex: 1 1 auto; width: auto; }
+  .modalback { padding: 6px; }
 }
 
 .recipe-box {
@@ -433,8 +445,8 @@ button { cursor: pointer; touch-action: manipulation; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 12px;
-  margin: 0 0 6px;
+  padding: 9px 12px;
+  margin: 0 0 8px;
   border: 1px solid #c7d4f6;
   background: #edf1fb;
   color: var(--navy);
@@ -448,7 +460,7 @@ button { cursor: pointer; touch-action: manipulation; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 9px 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: #fff;
@@ -496,9 +508,6 @@ button { cursor: pointer; touch-action: manipulation; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin: 6px 0 10px;
-  max-height: 190px;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
   padding: 2px;
 }
 .quick-drink-btn {
@@ -516,7 +525,7 @@ button { cursor: pointer; touch-action: manipulation; }
   min-width: 0;
 }
 .quick-drink-btn:active, .quick-drink-btn:hover { background: #edf1fb; border-color: var(--blue); }
-.quick-drink-btn .qname { font-size: 13px; font-weight: 650; color: var(--text); line-height: 1.25; }
+.quick-drink-btn .qname { font-size: 13px; font-weight: 650; color: var(--text); line-height: 1.25; word-break: break-word; }
 .quick-drink-btn .qprice { font-size: 12px; font-weight: 750; color: var(--blue); white-space: nowrap; }
 .recent-controls { display: inline-flex; align-items: center; gap: 6px; }
 .recent-nav-btn {
@@ -591,52 +600,64 @@ input.dateinput { width: 100%; max-width: 180px; }
 .bill-modal {
   display: flex;
   flex-direction: column;
-  height: 92vh;
-  height: min(92dvh, 780px);
-  max-height: none;
+  height: 94vh;
+  height: min(94dvh, 900px);
+  max-height: 94dvh;
   overflow: hidden;
-  padding: 14px;
+  padding: 12px 14px;
 }
 .bill-modal h2 { margin: 0; font-size: 18px; }
-.bill-head { flex: 0 0 auto; margin-bottom: 4px; }
+.bill-head { flex: 0 0 auto; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.bill-scroll-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 6px 2px 10px 0;
+}
 .bill-form {
-  flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 10px;
 }
 .bill-form .field { margin: 4px 0; min-width: 0; }
 .bill-form .field input, .bill-form .field select { height: 42px; padding: 0 10px; }
-.bill-menu-area { flex: 0 0 auto; }
+.bill-menu-area { margin-top: 6px; }
 .bill-modal .quick-menu-grid {
-  height: 150px;
-  max-height: none;
-  margin: 0 0 6px;
-  grid-auto-rows: 52px;
+  height: auto;
+  max-height: 280px;
+  margin: 0 0 10px;
   align-content: start;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.bill-modal .quick-drink-btn { height: 52px; overflow: hidden; padding: 6px 10px; }
-.bill-modal .quick-drink-btn .qname {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.bill-modal .quick-drink-btn { min-height: 52px; height: auto; padding: 7px 10px; }
+.bill-selected-wrap {
+  background: #f8faff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 6px;
+}
+.bill-selected-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .bill-selected {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  border-top: 1px solid var(--line);
+  overflow: visible;
+  min-height: 90px;
 }
-.bill-foot { flex: 0 0 auto; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px; }
+.bill-foot { flex: 0 0 auto; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; background: #fff; }
 .bill-total-row { margin-bottom: 8px; }
 .bill-actions { flex-wrap: nowrap; justify-content: flex-end; }
 .bill-actions .btn { flex: 1 1 auto; min-width: 0; padding: 11px 6px; font-size: 13px; white-space: nowrap; }
-@media (max-height: 700px) { .bill-modal .quick-menu-grid { height: 108px; } }
 .menu-edit-row {
   display: grid;
   grid-template-columns: minmax(0, 2fr) 110px minmax(0, 1.3fr) auto auto;
@@ -836,7 +857,7 @@ input.dateinput { width: 100%; max-width: 180px; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none">
    <button type="button" class="btn secondary" id="btnExportCsv" data-action="exportCsv">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v61: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v62: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -857,7 +878,7 @@ input.dateinput { width: 100%; max-width: 180px; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v61 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v62 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
@@ -895,7 +916,7 @@ input.dateinput { width: 100%; max-width: 180px; }
       lblFreeQty: 'Số free drink / Pool Pass', btnSaveSettings: 'Lưu cài đặt', hMenu: 'Menu đồ uống',
       subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
       btnAddMenu: '＋ Thêm món menu', menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-      footerText: 'OASIS MANAGEMENT v61 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+      footerText: 'OASIS MANAGEMENT v62 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
       locale: 'vi-VN', noTx: 'Chưa có giao dịch.', noBill: 'Chưa có bill phù hợp.',
       txIn: 'IN', txOut: 'OUT', txSale: 'Bán hàng', billPrefix: 'Bill',
       paid: 'Đã thanh toán', partial: 'Đã thu một phần', open: 'Chưa thanh toán', remain: 'Còn',
@@ -929,7 +950,7 @@ input.dateinput { width: 100%; max-width: 180px; }
       lblFreeQty: 'Free drinks / Pool Pass', btnSaveSettings: 'Save settings', hMenu: 'Drink menu',
       subMenu: 'Initial items and prices from Oasis menu.', btnAddMenu: '＋ Add menu item',
       menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-      footerText: 'OASIS MANAGEMENT v61 · Offline edition · Back up your data regularly',
+      footerText: 'OASIS MANAGEMENT v62 · Offline edition · Back up your data regularly',
       locale: 'en-US', noTx: 'No transactions yet.', noBill: 'No matching bills.',
       txIn: 'IN', txOut: 'OUT', txSale: 'Sales', billPrefix: 'Bill',
       paid: 'Paid', partial: 'Partially paid', open: 'Unpaid', remain: 'Due',
@@ -1418,18 +1439,23 @@ input.dateinput { width: 100%; max-width: 180px; }
     document.getElementById('modalRoot').innerHTML = `
 <div class="modalback" id="modalBack"><div class="modal bill-modal">
   <div class="between bill-head"><h2>${b ? esc(b.code) : L('Tạo bill mới', 'Create new bill')}</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>
-  <div class="bill-form">
-    <div class="field"><label>${L('Loại', 'Type')}</label><select id="bType" ${b ? 'disabled' : ''}><option value="pool" ${type === 'pool' ? 'selected' : ''}>Pool Pass</option><option value="bbq" ${type === 'bbq' ? 'selected' : ''}>BBQ Pass</option><option value="staff" ${type === 'staff' ? 'selected' : ''}>${t('staffFree')}</option><option value="other" ${type === 'other' ? 'selected' : ''}>${t('drinksOther')}</option></select></div>
-    <div class="field"><label>${L('Số người', 'People')}</label><input id="bPeople" type="number" min="1" inputmode="numeric" value="${b ? b.people : 1}" ${b ? 'disabled' : ''}></div>
-    <div class="field"><label>${L('Tên khách', 'Guest / note')}</label><input id="bCustomer" type="text" value="${esc(b?.customer || '')}"></div>
-    <div class="field"><label>${L('Ngày', 'Date')}</label><input id="bDate" type="date" value="${esc(b?.date || repDate)}" ${b ? 'disabled' : ''}></div>
+  <div class="bill-scroll-body">
+    <div class="bill-form">
+      <div class="field"><label>${L('Loại', 'Type')}</label><select id="bType" ${b ? 'disabled' : ''}><option value="pool" ${type === 'pool' ? 'selected' : ''}>Pool Pass</option><option value="bbq" ${type === 'bbq' ? 'selected' : ''}>BBQ Pass</option><option value="staff" ${type === 'staff' ? 'selected' : ''}>${t('staffFree')}</option><option value="other" ${type === 'other' ? 'selected' : ''}>${t('drinksOther')}</option></select></div>
+      <div class="field"><label>${L('Số người', 'People')}</label><input id="bPeople" type="number" min="1" inputmode="numeric" value="${b ? b.people : 1}" ${b ? 'disabled' : ''}></div>
+      <div class="field"><label>${L('Tên khách', 'Guest / note')}</label><input id="bCustomer" type="text" value="${esc(b?.customer || '')}"></div>
+      <div class="field"><label>${L('Ngày', 'Date')}</label><input id="bDate" type="date" value="${esc(b?.date || repDate)}" ${b ? 'disabled' : ''}></div>
+    </div>
+    <div class="bill-menu-area">
+      <div id="billCats" class="cat-chips"></div>
+      <button type="button" class="extra-towel-btn" data-action="addExtraTowel"><span>🧻 Extra Towel (Khăn thêm)</span><span>${towelPriceFmt}</span></button>
+      <div id="billMenuGrid" class="quick-menu-grid"></div>
+    </div>
+    <div class="bill-selected-wrap">
+      <div class="bill-selected-title"><span>${L('Món đã chọn', 'Selected items')}</span><span class="pill" id="billSelectedCount">0</span></div>
+      <div id="billLines" class="bill-selected"></div>
+    </div>
   </div>
-  <div class="bill-menu-area">
-    <div id="billCats" class="cat-chips"></div>
-    <button type="button" class="extra-towel-btn" data-action="addExtraTowel"><span>🧻 Extra Towel (Khăn thêm)</span><span>${towelPriceFmt}</span></button>
-    <div id="billMenuGrid" class="quick-menu-grid"></div>
-  </div>
-  <div id="billLines" class="bill-selected"></div>
   <div class="bill-foot">
     <div class="between bill-total-row"><b>${L('Tổng bill', 'Total')}</b><div class="billtotal" id="billTotal">0đ</div></div>
     <div id="quickPayBox" class="actions bill-actions hidden"><button type="button" class="btn secondary" data-action="toggleQuickPay" data-show="0">${L('Quay lại', 'Back')}</button><button type="button" class="btn greenbtn" data-action="saveBillPay" data-id="${bid}" data-method="cash">💵 ${L('Tiền mặt', 'Cash')}</button><button type="button" class="btn" data-action="saveBillPay" data-id="${bid}" data-method="transfer">🏦 ${L('Chuyển khoản', 'Transfer')}</button></div>
@@ -1521,11 +1547,12 @@ input.dateinput { width: 100%; max-width: 180px; }
       return '<div class="selected-row"><div class="selected-info"><div class="selected-name">' + esc(it.name) + '</div><div class="selected-sub">' + money(it.price) + '</div></div><div class="qty-stepper"><button type="button" class="qty-btn minus" data-action="stepQty" data-idx="' + n + '" data-delta="-1">−</button><span class="qty-val">' + it.qty + '</span><button type="button" class="qty-btn" data-action="stepQty" data-idx="' + n + '" data-delta="1">+</button></div></div>';
     }).join('');
     const linesEl = document.getElementById('billLines');
-    const prevTop = linesEl.scrollTop;
-    const prevCount = Number(linesEl.dataset.count || 0);
-    linesEl.innerHTML = rows || '<div class="empty" style="padding:14px 0;font-size:13px">' + (lang === 'en' ? 'No items yet. Tap a drink above.' : 'Chưa có món. Chạm vào món ở trên để thêm.') + '</div>';
-    linesEl.dataset.count = currentBillItems.length;
-    linesEl.scrollTop = currentBillItems.length > prevCount ? linesEl.scrollHeight : prevTop;
+    linesEl.innerHTML = rows || '<div class="empty" style="padding:18px 0;font-size:13px">' + (lang === 'en' ? 'No items yet. Tap a drink above.' : 'Chưa có món. Chạm vào món ở trên để thêm.') + '</div>';
+    const countEl = document.getElementById('billSelectedCount');
+    if (countEl) {
+      const totalQty = currentBillItems.reduce((s, i) => s + (Number(i.qty) || 0), 0);
+      countEl.textContent = totalQty + (lang === 'en' ? ' items' : ' món');
+    }
     const passExtra = (!b && (type === 'pool' || type === 'bbq')) ? ((type === 'pool' ? Number(db.settings.pool || 0) : Number(db.settings.bbq || 0)) * people) : 0;
     document.getElementById('billTotal').textContent = money(passExtra + currentBillItems.reduce((s, i) => s + (i.free ? 0 : i.price * i.qty), 0));
   }
