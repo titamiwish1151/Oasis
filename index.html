@@ -514,6 +514,83 @@ button { cursor: pointer; touch-action: manipulation; }
   gap: 6px;
 }
 @media(min-width:761px) { .recent-slide { flex: 0 0 320px; } }
+
+/* Ô ngày: không tràn khung (iOS/Android) */
+input[type=date], input[type=month] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  height: 42px;
+  line-height: 1.2;
+  text-align: left;
+  background: #fff;
+}
+input[type=date]::-webkit-date-and-time-value, input[type=month]::-webkit-date-and-time-value { text-align: left; min-height: 1.2em; margin: 0; }
+.field input[type=date] { display: block; width: 100%; }
+input.dateinput { max-width: 180px; }
+
+/* Khung "Tạo bill mới" cố định: không đổi chiều cao khi thêm/bớt món */
+.bill-modal {
+  display: flex;
+  flex-direction: column;
+  height: 92vh;
+  height: min(92dvh, 780px);
+  max-height: none;
+  overflow: hidden;
+  padding: 14px;
+}
+.bill-modal h2 { margin: 0; font-size: 18px; }
+.bill-head { flex: 0 0 auto; margin-bottom: 4px; }
+.bill-form {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 10px;
+}
+.bill-form .field { margin: 4px 0; }
+.bill-form .field input, .bill-form .field select { height: 42px; padding: 0 10px; }
+.bill-menu-area { flex: 0 0 auto; }
+.bill-modal .cat-chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  height: 38px;
+  margin: 6px 0;
+  align-items: center;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.bill-modal .cat-chips::-webkit-scrollbar { display: none; }
+.bill-modal .cat-chip { flex: 0 0 auto; white-space: nowrap; }
+.bill-modal .quick-menu-grid {
+  height: 172px;
+  max-height: none;
+  margin: 0 0 6px;
+  grid-auto-rows: 52px;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bill-modal .quick-drink-btn { height: 52px; overflow: hidden; padding: 6px 10px; }
+.bill-modal .quick-drink-btn .qname {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bill-selected {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid var(--line);
+}
+.bill-foot { flex: 0 0 auto; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px; }
+.bill-total-row { margin-bottom: 8px; }
+.bill-actions { flex-wrap: nowrap; justify-content: flex-end; }
+.bill-actions .btn { flex: 1 1 auto; min-width: 0; padding: 11px 6px; font-size: 13px; white-space: nowrap; }
+@media (max-height: 700px) { .bill-modal .quick-menu-grid { height: 120px; } }
 .menu-edit-row {
   display: grid;
   grid-template-columns: minmax(0, 2fr) 110px minmax(0, 1.3fr) auto auto;
@@ -928,7 +1005,10 @@ button { cursor: pointer; touch-action: manipulation; }
       const raw = readStore();
       const d = raw ? JSON.parse(raw) : null;
       if (d && typeof d === 'object') {
-        if (!Array.isArray(d.menu) || !d.menu.length) d.menu = JSON.parse(JSON.stringify(defaultMenu));
+        if (!Array.isArray(d.menu) || !d.menu.length || d.menuVersion !== 60) {
+          d.menu = JSON.parse(JSON.stringify(defaultMenu));
+          d.menuVersion = 60;
+        }
         if (!Array.isArray(d.bills)) d.bills = [];
         if (!Array.isArray(d.cash)) d.cash = [];
         if (!Array.isArray(d.stockIns)) d.stockIns = [];
@@ -957,7 +1037,7 @@ button { cursor: pointer; touch-action: manipulation; }
     return {
       menu: JSON.parse(JSON.stringify(defaultMenu)),
       bills: [], cash: [], stockIns: [],
-      openingCash: {}, openingCashAuto: {}, closingCash: {}, counts: {},
+      openingCash: {}, openingCashAuto: {}, closingCash: {}, counts: {}, menuVersion: 60,
       settings: { pool: 100000, bbq: 100000, freeQty: 1 }
     };
   }
@@ -1226,7 +1306,7 @@ button { cursor: pointer; touch-action: manipulation; }
     }).join('') : '<div class="card empty" style="grid-column:1/-1">' + t('noBill') + '</div>';
   }
 
-  function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+  function closeModal() { document.getElementById('modalRoot').innerHTML = ''; document.body.style.overflow = ''; }
 
   function deleteBill(id) {
     const b = db.bills.find(x => x.id === id);
@@ -1248,21 +1328,32 @@ button { cursor: pointer; touch-action: manipulation; }
     const b = existing ? JSON.parse(JSON.stringify(existing)) : null;
     const type = b ? b.type : (defaultType || 'pool');
     const repDate = document.getElementById('reportDate').value || today();
-    document.getElementById('modalRoot').innerHTML =
-      '<div class="modalback" id="modalBack"><div class="modal"><div class="between"><h2>' + (b ? esc(b.code) : (lang === 'en' ? 'Create new bill' : 'Tạo bill mới')) + '</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
-      '<div class="formgrid">' +
-      '<div class="field"><label>' + (lang === 'en' ? 'Type' : 'Loại') + '</label><select id="bType" ' + (b ? 'disabled' : '') + '><option value="pool" ' + (type === 'pool' ? 'selected' : '') + '>Pool Pass</option><option value="bbq" ' + (type === 'bbq' ? 'selected' : '') + '>BBQ Pass</option><option value="staff" ' + (type === 'staff' ? 'selected' : '') + '>' + t('staffFree') + '</option><option value="other" ' + (type === 'other' ? 'selected' : '') + '>' + t('drinksOther') + '</option></select></div>' +
-      '<div class="field"><label>' + (lang === 'en' ? 'People' : 'Số người') + '</label><input id="bPeople" type="number" min="1" value="' + (b ? b.people : 1) + '" ' + (b ? 'disabled' : '') + '></div>' +
-      '<div class="field"><label>' + (lang === 'en' ? 'Guest / note' : 'Tên khách') + '</label><input id="bCustomer" value="' + esc(b?.customer || '') + '"></div>' +
-      '<div class="field"><label>' + (lang === 'en' ? 'Date' : 'Ngày') + '</label><input id="bDate" type="date" value="' + esc(b?.date || repDate) + '" ' + (b ? 'disabled' : '') + '></div>' +
-      '</div><div id="billLines"></div><div class="between" style="margin-top:14px"><b>' + (lang === 'en' ? 'Total' : 'Tổng bill') + '</b><div class="billtotal" id="billTotal">0đ</div></div>' +
-      '<div id="quickPayBox" class="hidden" style="margin-top:12px;padding:12px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px"><div class="actions" style="justify-content:flex-end"><button type="button" class="btn secondary" data-action="toggleQuickPay" data-show="0">' + (lang === 'en' ? 'Back' : 'Quay lại') + '</button><button type="button" class="btn greenbtn" data-action="saveBillPay" data-id="' + esc(b?.id || '') + '" data-method="cash">💵 ' + (lang === 'en' ? 'Cash' : 'Tiền mặt') + '</button><button type="button" class="btn" data-action="saveBillPay" data-id="' + esc(b?.id || '') + '" data-method="transfer">🏦 ' + (lang === 'en' ? 'Transfer' : 'Chuyển khoản') + '</button></div></div>' +
-      '<div id="billMainActions" class="actions" style="justify-content:flex-end;margin-top:15px"><button type="button" class="btn secondary" data-action="closeModal">' + (lang === 'en' ? 'Cancel' : 'Hủy') + '</button><button type="button" class="btn" data-action="saveBill" data-id="' + esc(b?.id || '') + '">' + (lang === 'en' ? 'Save bill' : 'Lưu bill') + '</button><button type="button" class="btn greenbtn ' + (type === 'staff' ? 'hidden' : '') + '" id="btnPayNowMain" data-action="toggleQuickPay" data-show="1">✓ ' + (lang === 'en' ? 'Pay now' : 'Thanh toán luôn') + '</button></div>' +
-      '</div></div>';
+    const L = (vi, en) => (lang === 'en' ? en : vi);
+    const bid = esc(b?.id || '');
+    document.getElementById('modalRoot').innerHTML = `
+<div class="modalback" id="modalBack"><div class="modal bill-modal">
+  <div class="between bill-head"><h2>${b ? esc(b.code) : L('Tạo bill mới', 'Create new bill')}</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>
+  <div class="bill-form">
+    <div class="field"><label>${L('Loại', 'Type')}</label><select id="bType" ${b ? 'disabled' : ''}><option value="pool" ${type === 'pool' ? 'selected' : ''}>Pool Pass</option><option value="bbq" ${type === 'bbq' ? 'selected' : ''}>BBQ Pass</option><option value="staff" ${type === 'staff' ? 'selected' : ''}>${t('staffFree')}</option><option value="other" ${type === 'other' ? 'selected' : ''}>${t('drinksOther')}</option></select></div>
+    <div class="field"><label>${L('Số người', 'People')}</label><input id="bPeople" type="number" min="1" inputmode="numeric" value="${b ? b.people : 1}" ${b ? 'disabled' : ''}></div>
+    <div class="field"><label>${L('Tên khách', 'Guest / note')}</label><input id="bCustomer" type="text" value="${esc(b?.customer || '')}"></div>
+    <div class="field"><label>${L('Ngày', 'Date')}</label><input id="bDate" type="date" value="${esc(b?.date || repDate)}" ${b ? 'disabled' : ''}></div>
+  </div>
+  <div class="bill-menu-area"><div id="billCats" class="cat-chips"></div><div id="billMenuGrid" class="quick-menu-grid"></div></div>
+  <div id="billLines" class="bill-selected"></div>
+  <div class="bill-foot">
+    <div class="between bill-total-row"><b>${L('Tổng bill', 'Total')}</b><div class="billtotal" id="billTotal">0đ</div></div>
+    <div id="quickPayBox" class="actions bill-actions hidden"><button type="button" class="btn secondary" data-action="toggleQuickPay" data-show="0">${L('Quay lại', 'Back')}</button><button type="button" class="btn greenbtn" data-action="saveBillPay" data-id="${bid}" data-method="cash">💵 ${L('Tiền mặt', 'Cash')}</button><button type="button" class="btn" data-action="saveBillPay" data-id="${bid}" data-method="transfer">🏦 ${L('Chuyển khoản', 'Transfer')}</button></div>
+    <div id="billMainActions" class="actions bill-actions"><button type="button" class="btn secondary" data-action="closeModal">${L('Hủy', 'Cancel')}</button><button type="button" class="btn" data-action="saveBill" data-id="${bid}">${L('Lưu bill', 'Save bill')}</button><button type="button" class="btn greenbtn ${type === 'staff' ? 'hidden' : ''}" id="btnPayNowMain" data-action="toggleQuickPay" data-show="1">✓ ${L('Thanh toán luôn', 'Pay now')}</button></div>
+  </div>
+</div></div>`;
+    document.body.style.overflow = 'hidden';
+    activeOrderCat = 'soft';
 
     currentBillItems = b ? b.items : [];
     currentBillExisting = b;
     if (!b && (type === 'pool' || type === 'staff')) syncPoolFreeItems(Math.max(1, Number(document.getElementById('bPeople').value) || 1));
+    renderBillMenu();
     renderBillLines();
 
     const bTypeEl = document.getElementById('bType');
@@ -1284,7 +1375,7 @@ button { cursor: pointer; touch-action: manipulation; }
 
   const MENU_CATS = [
     { key: 'soft', vi: 'SOFT DRINKS*' }, { key: 'coffee_tea', vi: 'COFFEE & TEA*' }, { key: 'juices', vi: 'JUICES*' },
-    { key: 'beer_cider', vi: 'BEER/CIDER' }, { key: 'spirits', vi: 'SPIRITS' }, { key: 'cocktails', vi: 'COCKTAILS' },
+    { key: 'beer_cider', vi: 'BEER/CIDER' }, { key: 'spirits', vi: 'SPIRITS' }, { key: 'cocktails', vi: 'COCKTAILS/MOCKTAILS' },
     { key: 'wine', vi: 'WINE' }, { key: 'towel', vi: 'TOWEL' }
   ];
   function getMenuCategory(m) { return (m && m.cat) || 'soft'; }
@@ -1301,12 +1392,26 @@ button { cursor: pointer; touch-action: manipulation; }
       curFree++;
     }
   }
+  function renderBillMenu() {
+    const curCat = KNOWN_CATS.includes(activeOrderCat) ? activeOrderCat : 'soft';
+    activeOrderCat = curCat;
+    const chips = document.getElementById('billCats');
+    const grid = document.getElementById('billMenuGrid');
+    if (!chips || !grid) return;
+    if (!chips.children.length) {
+      chips.innerHTML = MENU_CATS.map(c => '<button type="button" class="cat-chip" data-action="setCat" data-cat="' + c.key + '">' + c.vi + '</button>').join('');
+    }
+    chips.querySelectorAll('.cat-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.cat === curCat));
+    const list = db.menu.filter(m => getMenuCategory(m) === curCat);
+    grid.innerHTML = list.length
+      ? list.map(m => '<button type="button" class="quick-drink-btn" data-action="pickMenu" data-id="' + esc(m.id) + '"><span class="qname">' + esc(m.name) + (m.free ? ' *' : '') + '</span><span class="qprice">' + money(m.price) + '</span></button>').join('')
+      : '<div class="empty" style="grid-column:1/-1;padding:12px;font-size:13px">' + (lang === 'en' ? 'No items in this group.' : 'Chưa có món trong nhóm này.') + '</div>';
+    grid.scrollTop = 0;
+  }
   function renderBillLines() {
     const b = currentBillExisting;
     const type = document.getElementById('bType').value;
     const people = Number(document.getElementById('bPeople').value) || 1;
-    const curCat = KNOWN_CATS.includes(activeOrderCat) ? activeOrderCat : 'soft';
-    const list = db.menu.filter(m => getMenuCategory(m) === curCat);
     const starDrinks = db.menu.filter(m => Boolean(m.free));
     let freeSlotIdx = 0;
     const rows = currentBillItems.map((it, n) => {
@@ -1317,9 +1422,12 @@ button { cursor: pointer; touch-action: manipulation; }
       }
       return '<div class="selected-row"><div class="selected-info"><div class="selected-name">' + esc(it.name) + '</div><div class="selected-sub">' + money(it.price) + '</div></div><div class="qty-stepper"><button type="button" class="qty-btn minus" data-action="stepQty" data-idx="' + n + '" data-delta="-1">−</button><span class="qty-val">' + it.qty + '</span><button type="button" class="qty-btn" data-action="stepQty" data-idx="' + n + '" data-delta="1">+</button></div></div>';
     }).join('');
-    document.getElementById('billLines').innerHTML =
-      '<div class="cat-chips">' + MENU_CATS.map(c => '<button type="button" class="cat-chip ' + (curCat === c.key ? 'active' : '') + '" data-action="setCat" data-cat="' + c.key + '">' + c.vi + '</button>').join('') + '</div>' +
-      '<div class="quick-menu-grid">' + list.map(m => '<button type="button" class="quick-drink-btn" data-action="pickMenu" data-id="' + esc(m.id) + '"><span class="qname">' + esc(m.name) + (m.free ? ' *' : '') + '</span><span class="qprice">' + money(m.price) + '</span></button>').join('') + '</div>' + rows;
+    const linesEl = document.getElementById('billLines');
+    const prevTop = linesEl.scrollTop;
+    const prevCount = Number(linesEl.dataset.count || 0);
+    linesEl.innerHTML = rows || '<div class="empty" style="padding:14px 0;font-size:13px">' + (lang === 'en' ? 'No items yet. Tap a drink above.' : 'Chưa có món. Chạm vào món ở trên để thêm.') + '</div>';
+    linesEl.dataset.count = currentBillItems.length;
+    linesEl.scrollTop = currentBillItems.length > prevCount ? linesEl.scrollHeight : prevTop;
     const passExtra = (!b && (type === 'pool' || type === 'bbq')) ? ((type === 'pool' ? Number(db.settings.pool || 0) : Number(db.settings.bbq || 0)) * people) : 0;
     document.getElementById('billTotal').textContent = money(passExtra + currentBillItems.reduce((s, i) => s + (i.free ? 0 : i.price * i.qty), 0));
   }
@@ -1487,8 +1595,109 @@ button { cursor: pointer; touch-action: manipulation; }
     document.getElementById('cashSummaryPill').textContent = 'Tháng ' + curMonth + ': ' + baseList.reduce((s, x) => s + (Number(x.qty) || 0), 0) + ' bao · Tổng ' + money(baseList.reduce((s, x) => s + Number(x.amount || 0), 0));
   }
 
-  const COCKTAIL_DRINKS = [{ name: 'MOJITO', text: '60ml Bacardi, 25ml syrup, lime, mint, soda.' }];
-  const POOL_GUIDES = [{ name: 'Draining the sump', text: 'Switch off pump -> drain -> rinse -> normal.' }];
+  const numberSteps = arr => arr.map((x, i) => (i + 1) + '. ' + x).join('\n');
+  const COCKTAIL_DRINKS = [
+    { name: 'LONG ISLAND ICED TEA', text: numberSteps([
+      'Add 12.5ml of Smirnoff, Bombay, tequila, Bacardi, Cointreau, ice and the juice of 1 lime to shaker',
+      'Shake 15-20 seconds',
+      'Strain into large glass full of ice',
+      'Top up with cola / Coke Light / Coke Zero (ask)',
+      'Lime wheel on the rim']) },
+    { name: 'PINA COLADA', text: numberSteps([
+      'Put into the blender 1/2 a glass of ice',
+      'Add 50ml of white rum, 30ml of coconut cream, 50ml of fresh pineapple juice',
+      'Blend until smooth',
+      'Put a few ice cubes into a glass',
+      'Add a wheel of pineapple']) },
+    { name: 'ESPRESSO MARTINI', text: numberSteps([
+      'Add 40ml of vodka, 30ml of Kahlua, 30ml of coffee and ice to a shaker',
+      'Shake hard for 1 minute',
+      'Double strain into chilled cocktail glass',
+      'Grate chocolate over the top']) },
+    { name: 'MOJITO', text: numberSteps([
+      'Put juice of 1/2 a lime and cut other half into 4 pieces, 25ml of sugar syrup, 60ml of Bacardi and a large handful of mint into a shaker',
+      'Muddle',
+      'Put ice, fresh lime and mint to a glass',
+      'Strain shaker into glass',
+      'Top up with soda water',
+      'Add a slice of lime']) },
+    { name: 'ORANGE MOJITO', text: numberSteps([
+      'Add a large handful of mint, 25ml sugar syrup, 1 whole lime juice, 75ml of orange juice and 60ml of Bacardi into a shaker',
+      'Muddle',
+      'Put ice, fresh mint and lime into a glass',
+      'Strain into glass',
+      'Top up glass with soda',
+      'Add a segment of orange']) },
+    { name: 'MARGARITA', text: numberSteps([
+      'Add 50ml of tequila, 20ml of Cointreau, 15ml of fresh lime juice and ice to shaker',
+      'Shake for 15-20 seconds',
+      'Add salt to rim of chilled champagne glass',
+      'Double strain into glass',
+      'Add lime twist']) },
+    { name: 'PINEAPPLE MOJITO', text: numberSteps([
+      'Add a large handful of mint, 15ml of sugar syrup, 1 whole lime juice, 70ml of pineapple juice and 60ml of Bacardi to a cocktail shaker',
+      'Muddle',
+      'Put ice, fresh mint and lime into a glass',
+      'Strain into glass',
+      'Top up with soda',
+      'Add pineapple chunk to glass']) },
+    { name: 'PASSION FRUIT MOJITO', text: numberSteps([
+      'Put half a passion fruit, handful of mint, 25ml of sugar syrup, half a lime juice and 60ml of Bacardi into a cocktail shaker',
+      'Muddle',
+      'Add ice, fresh mint and lime to a glass',
+      'Strain into glass',
+      'Top up with soda',
+      'Put other half of passion fruit on to drink']) },
+    { name: 'WATERMELON MOJITO', text: numberSteps([
+      'Put a large handful of mint, 25ml sugar syrup, half a lime juice, 60ml of Bacardi and 60ml of watermelon juice to a shaker',
+      'Muddle',
+      'Add ice, fresh mint and lime to a glass',
+      'Strain into glass',
+      'Top up with soda',
+      'Add watermelon chunk to glass']) },
+    { name: 'DAIQUIRI', text: numberSteps([
+      'Add 60ml of Bacardi, 30ml of fresh lime juice and 20ml of sugar syrup to a cocktail shaker with ice and shake',
+      'Double strain into a chilled cocktail glass',
+      'Add a lime twist to the edge of the glass so it is half in, half out']) },
+    { name: 'COCONUT WHITE RUSSIAN', text: numberSteps([
+      'Add 60ml of Kahlua and 50ml of Smirnoff to a rocks glass filled with ice and stir',
+      'Pour 60ml of coconut milk over the ice slowly']) },
+    { name: 'DIRTY MARTINI', text: numberSteps([
+      'Add 75ml of Gordons gin or Stolichnaya vodka, 15ml of Martini Extra Dry and 15ml of olive brine to a cocktail shaker with ice',
+      'Shake for 15-20 seconds',
+      'Double strain into a chilled cocktail glass',
+      'Add a skewer (Vietnamese flag) with 3 green olives']) },
+    { name: 'GIMLET', text: numberSteps([
+      'Add 75ml of gin, 15ml of fresh lime juice and 15ml of sugar syrup into cocktail shaker with ice',
+      'Shake 15-20 seconds',
+      'Double strain into a chilled cocktail glass',
+      'Add a lime wheel']) },
+    { name: 'NEGRONI', text: numberSteps([
+      'Add 1 large piece of ice into a rocks glass',
+      '30ml of gin and stir, 30ml of Martini Rosso and stir and add 30ml of Campari and stir',
+      'Add half a slice of orange into the glass']) },
+    { name: 'OLD FASHIONED', text: numberSteps([
+      '1 teaspoon of sugar, 1 teaspoon of water and 3 dashes of bitters into a mixing glass and stir until dissolved',
+      'Fill mixing glass with ice and 60ml of Jack Daniels and stir until well chilled',
+      'Strain into rocks glass with 1 large piece of ice',
+      'Squeeze an orange twist over the glass and then drop into the glass']) }
+  ];
+  const POOL_GUIDES = [
+    { name: 'Draining the sump', text: numberSteps([
+      'Switch off pump',
+      'Close left hand side valve',
+      'Open valve inside pump house',
+      'Move valve to drain to sewage',
+      'Switch on pump',
+      'Switch off pump',
+      'Close valve inside pump house',
+      'Open left hand valve / turn on pump / 15 secs',
+      'Move valve to rinse (1pm)',
+      'Turn on pump (30 secs)',
+      'Turn off pump',
+      'Set valve back to normal',
+      'Switch on pump']) }
+  ];
   function renderRecipes() {
     const sel = document.getElementById('recipeSelect');
     if (!sel.options.length) sel.innerHTML = COCKTAIL_DRINKS.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
@@ -1595,7 +1804,7 @@ button { cursor: pointer; touch-action: manipulation; }
     }
     else if (act === 'saveBill') saveBill(btn.dataset.id || '', null);
     else if (act === 'saveBillPay') saveBill(btn.dataset.id || '', btn.dataset.method || 'cash');
-    else if (act === 'setCat') { activeOrderCat = btn.dataset.cat; renderBillLines(); }
+    else if (act === 'setCat') { activeOrderCat = btn.dataset.cat; renderBillMenu(); }
     else if (act === 'pickMenu') {
       const m = db.menu.find(x => x.id === btn.dataset.id);
       if (!m) return;
