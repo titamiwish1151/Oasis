@@ -1775,8 +1775,7 @@ input.dateinput { width: 100%; max-width: 180px; }
     document.getElementById('cashSummaryPill').textContent = 'Tháng ' + curMonth + ': ' + baseList.reduce((s, x) => s + (Number(x.qty) || 0), 0) + ' bao · Tổng ' + money(baseList.reduce((s, x) => s + Number(x.amount || 0), 0));
   }
 
-  const numberSteps = arr => arr.map((x, i) => (i + 1) + '. ' + x).join('
-');
+  const numberSteps = arr => arr.map((x, i) => (i + 1) + '. ' + x).join('\n');
   const COCKTAIL_DRINKS = [
     { name: 'LONG ISLAND ICED TEA', text: numberSteps([
       'ADD 12.5ML OF SMIRNOFF, BOMBAY, TEQUILA, BACARDI, COINTREU, ICE AND THE JUICE OF 1 LIME TO SHAKER',
@@ -1885,9 +1884,7 @@ input.dateinput { width: 100%; max-width: 180px; }
     sel.innerHTML = COCKTAIL_DRINKS.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
     sel.value = String(prevIdx < COCKTAIL_DRINKS.length ? prevIdx : 0);
     const d = COCKTAIL_DRINKS[Number(sel.value) || 0];
-    document.getElementById('recipeDisplay').textContent = d.name + '
-
-' + d.text;
+    document.getElementById('recipeDisplay').textContent = d.name + '\n\n' + d.text;
   }
   function renderDrain() {
     const sel = document.getElementById('drainSelect');
@@ -1895,9 +1892,7 @@ input.dateinput { width: 100%; max-width: 180px; }
     sel.innerHTML = POOL_GUIDES.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
     sel.value = String(prevIdx < POOL_GUIDES.length ? prevIdx : 0);
     const d = POOL_GUIDES[Number(sel.value) || 0];
-    document.getElementById('drainDisplay').textContent = d.name + '
-
-' + d.text;
+    document.getElementById('drainDisplay').textContent = d.name + '\n\n' + d.text;
   }
   function renderMenuSettings() {
     const box = document.getElementById('menuSettings');
@@ -1947,8 +1942,7 @@ input.dateinput { width: 100%; max-width: 180px; }
     db.cash.forEach(x => rows.push([x.date, x.paidDate || '', getPaidTime(x), x.type, x.note, x.qty, x.amount, x.status, x.method]));
     (db.stockIns || []).forEach(x => rows.push([x.date, x.paidDate || '', getPaidTime(x), 'out', formatStockNote(x), x.qty, x.amount, x.status, x.method]));
     db.bills.forEach(x => rows.push([x.date, x.status === 'paid' ? (x.paidAt ? x.paidAt.slice(0, 10) : x.date) : '', getPaidTime(x), 'sale', x.code, x.people, x.total, x.status, x.method]));
-    const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('
-');
+    const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     a.download = 'oasis-transactions-' + today() + '.csv';
