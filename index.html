@@ -514,6 +514,28 @@ button { cursor: pointer; touch-action: manipulation; }
   gap: 6px;
 }
 @media(min-width:761px) { .recent-slide { flex: 0 0 320px; } }
+.menu-edit-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 110px minmax(0, 1.3fr) auto auto;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.menu-edit-row input[type=text], .menu-edit-row input[type=number], .menu-edit-row select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid #d9dfeb;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--text);
+}
+.menu-free { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+@media(max-width:760px) {
+  .menu-edit-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .menu-edit-row .menu-name { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -822,7 +844,10 @@ button { cursor: pointer; touch-action: manipulation; }
   }
 
   const money = n => new Intl.NumberFormat('vi-VN').format(Number(n) || 0) + 'đ';
-  const today = () => new Date().toLocaleDateString('en-CA');
+  const today = () => {
+    const dt = new Date();
+    return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  };
   const nowTime = () => {
     const dt = new Date();
     return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
@@ -910,7 +935,14 @@ button { cursor: pointer; touch-action: manipulation; }
         if (!d.openingCashAuto || typeof d.openingCashAuto !== 'object') d.openingCashAuto = {};
         if (!d.closingCash || typeof d.closingCash !== 'object') d.closingCash = {};
         if (!d.settings || typeof d.settings !== 'object') d.settings = { pool: 100000, bbq: 100000, freeQty: 1 };
+        d.menu.forEach(m => {
+          if (!m.cat) { const dm = defaultMenu.find(x => x.name === m.name); m.cat = dm ? dm.cat : 'soft'; }
+          m.price = Number(m.price) || 0;
+        });
         d.bills.forEach(b => {
+          if (!Array.isArray(b.items)) b.items = [];
+          if (!Array.isArray(b.payments)) b.payments = [];
+          b.total = Number(b.total) || 0;
           if (b.status === 'voided') {
             b.status = Number(b.paidAmount || 0) > 0 ? (Number(b.paidAmount) >= Number(b.total || 0) ? 'paid' : 'partial') : 'open';
           }
@@ -1099,9 +1131,9 @@ button { cursor: pointer; touch-action: manipulation; }
     document.getElementById('kUnpaid').textContent = money(unpaid);
 
     const rawRecent = [
-      ...db.cash.map(x => Object.assign({}, x, { date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x), label: x.note || '' })),
+      ...db.cash.map(x => Object.assign({}, x, { date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x) || formatTimeHM(x.created), label: x.note || '' })),
       ...(db.stockIns || []).map(x => ({ id: x.id, date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x), type: 'out', amount: x.amount, label: formatStockNote(x) })),
-      ...db.bills.filter(x => x.status !== 'voided').map(x => ({ id: x.id, date: x.date, time: getPaidTime(x), type: 'sale', amount: x.total, label: t('billPrefix') + ' ' + x.code }))
+      ...db.bills.filter(x => x.status !== 'voided').map(x => ({ id: x.id, date: x.date, time: getPaidTime(x) || formatTimeHM(x.created), type: 'sale', amount: x.total, label: t('billPrefix') + ' ' + x.code }))
     ];
     const seen = new Set();
     const recent = rawRecent.filter(x => {
@@ -1109,7 +1141,7 @@ button { cursor: pointer; touch-action: manipulation; }
       if (seen.has(k)) return false;
       seen.add(k);
       return true;
-    }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.time || '').localeCompare(String(a.time || '')));
 
     const byDate = new Map();
     recent.forEach(x => {
@@ -1176,7 +1208,8 @@ button { cursor: pointer; touch-action: manipulation; }
       const typeLbl = b.type === 'pool' ? t('poolPass') : b.type === 'bbq' ? t('bbqPass') : b.type === 'staff' ? t('staffFree') : t('drinksOther');
       const stLbl = (b.type === 'staff' && Number(b.total || 0) === 0) ? '0đ' : (b.status === 'paid' ? t('paid') : hasPayment ? t('partial') : t('open'));
       const pTime = getPaidTime(b);
-      const timeInfo = (b.status === 'paid' || hasPayment) && pTime ? ' · ' + (lang === 'en' ? 'Paid' : 'Thanh toán') + ': ' + esc(pTime) : '';
+      const cTime = formatTimeHM(b.created);
+      const timeInfo = (cTime ? ' · ' + (lang === 'en' ? 'Created' : 'Tạo') + ': ' + esc(cTime) : '') + ((b.status === 'paid' || hasPayment) && pTime ? ' · ' + (lang === 'en' ? 'Paid' : 'Thanh toán') + ': ' + esc(pTime) : '');
       const due = Math.max(0, Number(b.total || 0) - paid);
       return '<article class="bill"><div class="between"><div><h3>' + esc(b.code) + (b.customer ? ' · ' + esc(b.customer) : '') + '</h3><div class="small muted">' + esc(b.date) + ' · ' + typeLbl + timeInfo + '</div></div><span class="pill ' + (b.status === 'paid' ? 'ok' : 'warn') + '">' + stLbl + '</span></div>' +
         '<div class="items">' + (b.items || []).map(i => esc(i.name) + ' × ' + i.qty + (i.free ? ' (' + t('freeTag') + ')' : '')).join(' · ') + '</div>' +
@@ -1287,6 +1320,11 @@ button { cursor: pointer; touch-action: manipulation; }
     document.getElementById('billTotal').textContent = money(passExtra + currentBillItems.reduce((s, i) => s + (i.free ? 0 : i.price * i.qty), 0));
   }
 
+  function nextBillNumber() {
+    let max = 0;
+    db.bills.forEach(b => { const m = /(\d+)\s*$/.exec(String(b.code || '')); if (m) max = Math.max(max, Number(m[1])); });
+    return max + 1;
+  }
   function saveBill(id, payMethod) {
     let b = id ? db.bills.find(x => x.id === id) : null;
     const type = b ? b.type : document.getElementById('bType').value;
@@ -1304,7 +1342,7 @@ button { cursor: pointer; touch-action: manipulation; }
     } else {
       b = {
         id: uid(),
-        code: 'OAS-' + String(db.bills.length + 1).padStart(4, '0'),
+        code: 'OAS-' + String(nextBillNumber()).padStart(4, '0'),
         paidAmount: 0,
         payments: [],
         date: document.getElementById('bDate').value || today(),
@@ -1323,6 +1361,9 @@ button { cursor: pointer; touch-action: manipulation; }
         b.total += price * people;
       }
       db.bills.push(b);
+    }
+    if (b.type === 'staff' && b.total > 0 && b.status === 'paid' && paidAmount(b) < b.total) {
+      b.status = paidAmount(b) > 0 ? 'partial' : 'open';
     }
     if (b.type === 'staff' && b.total === 0) {
       b.status = 'paid';
@@ -1456,10 +1497,26 @@ button { cursor: pointer; touch-action: manipulation; }
     const d = POOL_GUIDES[Number(sel.value) || 0];
     document.getElementById('drainDisplay').textContent = d.name + '\n\n' + d.text;
   }
+  function renderMenuSettings() {
+    const box = document.getElementById('menuSettings');
+    if (!box) return;
+    const cats = MENU_CATS.filter(c => c.key !== 'all');
+    box.innerHTML = db.menu.map(m => {
+      const id = esc(m.id);
+      return '<div class="menu-edit-row">' +
+        '<input type="text" class="menu-name" data-mfield="name" data-id="' + id + '" value="' + esc(m.name) + '" placeholder="' + (lang === 'en' ? 'Item name' : 'Tên món') + '">' +
+        '<input type="number" min="0" step="1000" inputmode="numeric" data-mfield="price" data-id="' + id + '" value="' + (Number(m.price) || 0) + '" aria-label="' + (lang === 'en' ? 'Price' : 'Giá') + '">' +
+        '<select data-mfield="cat" data-id="' + id + '">' + cats.map(c => '<option value="' + c.key + '"' + (getMenuCategory(m) === c.key ? ' selected' : '') + '>' + c.vi + '</option>').join('') + '<option value="towel"' + (getMenuCategory(m) === 'towel' ? ' selected' : '') + '>TOWEL</option></select>' +
+        '<label class="menu-free"><input type="checkbox" data-mfield="free" data-id="' + id + '"' + (m.free ? ' checked' : '') + '> Free *</label>' +
+        '<button type="button" class="btn danger" data-action="deleteMenu" data-id="' + id + '" style="padding:7px 11px">×</button>' +
+        '</div>';
+    }).join('');
+  }
   function renderSettings() {
     document.getElementById('poolPrice').value = db.settings.pool;
     document.getElementById('bbqPrice').value = db.settings.bbq;
     document.getElementById('freeQty').value = db.settings.freeQty;
+    renderMenuSettings();
   }
 
   function buildExportPayload(onlyDay) {
@@ -1623,16 +1680,39 @@ button { cursor: pointer; touch-action: manipulation; }
       saveDb();
       alert('Đã lưu.');
     }
-    else if (act === 'resetMenu') { db.menu = JSON.parse(JSON.stringify(defaultMenu)); saveDb(); renderSettings(); }
+    else if (act === 'resetMenu') {
+      if (!confirm(lang === 'en' ? 'Restore the standard Oasis menu? Your menu edits will be lost.' : 'Khôi phục menu chuẩn Oasis? Các chỉnh sửa menu sẽ mất.')) return;
+      db.menu = JSON.parse(JSON.stringify(defaultMenu)); saveDb(); renderSettings();
+    }
     else if (act === 'addMenu') {
-      const name = prompt('Tên món:');
-      if (!name) return;
-      db.menu.push({ id: uid(), name, price: Number(prompt('Giá:', '0')) || 0, free: false });
+      db.menu.push({ id: uid(), name: lang === 'en' ? 'New item' : 'Món mới', price: 0, free: false, cat: 'soft' });
       saveDb();
+      renderMenuSettings();
+      const nameInputs = document.querySelectorAll('#menuSettings .menu-name');
+      const last = nameInputs[nameInputs.length - 1];
+      if (last) { last.focus(); if (last.select) last.select(); }
+    }
+    else if (act === 'deleteMenu') {
+      if (db.menu.length <= 1) return;
+      db.menu = db.menu.filter(m => m.id !== btn.dataset.id);
+      saveDb();
+      renderMenuSettings();
     }
   });
 
   document.addEventListener('change', e => {
+    const mf = e.target.closest('[data-mfield]');
+    if (mf) {
+      const m = db.menu.find(x => x.id === mf.dataset.id);
+      if (!m) return;
+      const f = mf.dataset.mfield;
+      if (f === 'name') { const v = mf.value.trim(); if (v) m.name = v; else mf.value = m.name; }
+      else if (f === 'price') m.price = Math.max(0, Number(mf.value) || 0);
+      else if (f === 'cat') m.cat = mf.value;
+      else if (f === 'free') m.free = mf.checked;
+      saveDb();
+      return;
+    }
     const sel = e.target.closest('.free-slot-select');
     if (sel) {
       const idx = Number(sel.dataset.idx);
