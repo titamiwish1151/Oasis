@@ -1,37 +1,3 @@
-Dưới đây là toàn bộ file index.html đã được cập nhật đầy đủ theo các yêu cầu của
-bạn:
-
-Các điểm đã sửa & bổ sung
-
-1.  Sửa triệt để lỗi tràn khung ô ngày/tháng (Sales Bills, Ghi hàng nhập kho,
-    Hàng nhập, Tạo bill):
-      - Chuyển thanh lọc của Sale (#billDateFilter) và Hàng nhập
-        (#stockInMonthFilter) sang CSS Grid minmax(0, 1fr) auto.
-      - Đổi .formgrid trên mobile từ 1fr sang minmax(0, 1fr), thêm min-width: 0;
-        overflow: hidden cho .field và ép input[type=date], input[type=month]
-        không vượt quá khung trên iOS/Android.
-2.  Nút Extra Towel & danh mục đồ uống đồng đều, set cứng:
-      - Bỏ tab TOWEL khỏi thanh danh mục, thêm nút riêng 🧻 Extra Towel: 20.000
-        VND ngay bên dưới cụm danh mục trong modal tạo bill.
-      - Sắp xếp lại 8 danh mục đồng đều thành lưới 4×2 (Tất cả, Soft Drinks*,
-        Coffee & Tea*, Juices*, Beer & Cider, Spirits, Cocktails, Wine), cùng
-        kích thước, không còn bị khuất ngang.
-      - Nâng menuVersion: 62 và đồng bộ lại toàn bộ danh mục món trong loadDb()
-        để các món trong từng danh mục luôn cố định đúng nhóm chuẩn Oasis.
-3.  Bổ sung nội dung đầy đủ cho Công thức (Recipes) & Thoát hồ (Pool Drain):
-      - Recipes: Giữ đủ 15 công thức cũ và bổ sung thêm Mango Martini (đúng theo
-        menu Oasis).
-      - Pool Drain (Thoát hồ): Bổ sung đầy đủ 5 quy trình vận hành hồ (Thoát
-        nước hố thu / Draining the sump, Hạ mực nước hồ / Drain to Waste, Rửa
-        ngược & Rửa xuôi / Backwash & Rinse, Lọc tuần hoàn bình thường, Hút vệ
-        sinh đáy hồ) kèm hướng dẫn song ngữ Anh - Việt.
-4.  Xóa sạch mốc thời gian bill cũ & chỉ lấy giờ khi bấm thanh toán:
-      - Thêm bước chuyển đổi tự động (billTimeResetV1) xóa toàn bộ created,
-        paidTime, paidAt trên các bill cũ đã lưu.
-      - Từ hôm nay, bill mới tạo sẽ không gắn giờ tạo; chỉ khi bấm nút thanh
-        toán (Thanh toán luôn hoặc Thu → Xác nhận thu) hệ thống mới ghi và hiển
-        thị giờ thanh toán.
-
 <!doctype html>
 <html lang="vi">
 <head>
@@ -449,7 +415,7 @@ button { cursor: pointer; touch-action: manipulation; }
   background: #f7f8fc;
   color: var(--text);
   border-radius: 10px;
-  padding: 5px 4px;
+  padding: 4px;
   height: 38px;
   font-size: 11.5px;
   font-weight: 700;
@@ -872,7 +838,7 @@ input.dateinput { width: 100%; max-width: 180px; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none">
    <button type="button" class="btn secondary" id="btnExportCsv" data-action="exportCsv">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v60: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v61: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -893,13 +859,14 @@ input.dateinput { width: 100%; max-width: 180px; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v60 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v61 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
 <script>
 (function() {
   const LANG_KEY = 'oasisMgmtLangV1';
+  const TIME_FEATURE_START_DATE = '2026-12-19';
   let lang = 'vi';
   try { lang = localStorage.getItem(LANG_KEY) || 'vi'; } catch (e) {}
 
@@ -930,7 +897,7 @@ input.dateinput { width: 100%; max-width: 180px; }
       lblFreeQty: 'Số free drink / Pool Pass', btnSaveSettings: 'Lưu cài đặt', hMenu: 'Menu đồ uống',
       subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
       btnAddMenu: '＋ Thêm món menu', menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-      footerText: 'OASIS MANAGEMENT v60 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+      footerText: 'OASIS MANAGEMENT v61 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
       locale: 'vi-VN', noTx: 'Chưa có giao dịch.', noBill: 'Chưa có bill phù hợp.',
       txIn: 'IN', txOut: 'OUT', txSale: 'Bán hàng', billPrefix: 'Bill',
       paid: 'Đã thanh toán', partial: 'Đã thu một phần', open: 'Chưa thanh toán', remain: 'Còn',
@@ -964,7 +931,7 @@ input.dateinput { width: 100%; max-width: 180px; }
       lblFreeQty: 'Free drinks / Pool Pass', btnSaveSettings: 'Save settings', hMenu: 'Drink menu',
       subMenu: 'Initial items and prices from Oasis menu.', btnAddMenu: '＋ Add menu item',
       menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-      footerText: 'OASIS MANAGEMENT v60 · Offline edition · Back up your data regularly',
+      footerText: 'OASIS MANAGEMENT v61 · Offline edition · Back up your data regularly',
       locale: 'en-US', noTx: 'No transactions yet.', noBill: 'No matching bills.',
       txIn: 'IN', txOut: 'OUT', txSale: 'Sales', billPrefix: 'Bill',
       paid: 'Paid', partial: 'Partially paid', open: 'Unpaid', remain: 'Due',
@@ -1021,6 +988,7 @@ input.dateinput { width: 100%; max-width: 180px; }
   }
   function getPaidTime(item) {
     if (!item) return '';
+    if (item.code && item.date && String(item.date) < TIME_FEATURE_START_DATE) return '';
     if (item.paidTime) return String(item.paidTime).slice(0, 5);
     if (item.paidAt) return formatTimeHM(item.paidAt);
     if (Array.isArray(item.payments) && item.payments.length) {
@@ -1118,8 +1086,8 @@ input.dateinput { width: 100%; max-width: 180px; }
           if (!exists) { d.menu.push(JSON.parse(JSON.stringify(dm))); dirty = true; }
         });
 
-        // Xóa sạch mốc thời gian trên toàn bộ bill cũ (chỉ ghi giờ từ hôm nay khi bấm thanh toán)
-        const resetOldBillTimes = d.billTimeResetV1 !== 1;
+        // Xóa sạch toàn bộ mốc thời gian của bill cũ; chỉ bill thanh toán từ hôm nay (2026-12-19) mới ghi giờ
+        const resetOldBillTimes = d.billTimeResetV2 !== 1;
         d.bills.forEach(b => {
           if (!Array.isArray(b.items)) b.items = [];
           if (!Array.isArray(b.payments)) b.payments = [];
@@ -1127,16 +1095,16 @@ input.dateinput { width: 100%; max-width: 180px; }
           if (b.status === 'voided') {
             b.status = Number(b.paidAmount || 0) > 0 ? (Number(b.paidAmount) >= Number(b.total || 0) ? 'paid' : 'partial') : 'open';
           }
-          if (resetOldBillTimes) {
+          if (resetOldBillTimes || (b.date && String(b.date) < TIME_FEATURE_START_DATE)) {
+            if (b.created || b.paidTime || b.paidAt || b.payments.some(p => p.time || p.created)) dirty = true;
             b.created = '';
             b.paidTime = '';
             b.paidAt = '';
             b.payments.forEach(p => { p.time = ''; p.created = ''; });
-            dirty = true;
           }
         });
         if (resetOldBillTimes) {
-          d.billTimeResetV1 = 1;
+          d.billTimeResetV2 = 1;
           dirty = true;
         }
         if (dirty) writeStore(JSON.stringify(d));
@@ -1147,7 +1115,7 @@ input.dateinput { width: 100%; max-width: 180px; }
       menu: JSON.parse(JSON.stringify(defaultMenu)),
       bills: [], cash: [], stockIns: [],
       openingCash: {}, openingCashAuto: {}, closingCash: {}, counts: {},
-      menuVersion: 62, menuCatFix: 2, billTimeResetV1: 1,
+      menuVersion: 62, menuCatFix: 2, billTimeResetV2: 1,
       settings: { pool: 100000, bbq: 100000, freeQty: 1 }
     };
   }
@@ -1406,7 +1374,6 @@ input.dateinput { width: 100%; max-width: 180px; }
       const typeLbl = b.type === 'pool' ? t('poolPass') : b.type === 'bbq' ? t('bbqPass') : b.type === 'staff' ? t('staffFree') : t('drinksOther');
       const stLbl = (b.type === 'staff' && Number(b.total || 0) === 0) ? '0đ' : (b.status === 'paid' ? t('paid') : hasPayment ? t('partial') : t('open'));
       const pTime = getPaidTime(b);
-      // Chỉ hiển thị thời gian sau khi bấm nút thanh toán (không hiển thị giờ tạo bill)
       const timeInfo = ((b.status === 'paid' || hasPayment) && pTime)
         ? ' · ' + (lang === 'en' ? 'Paid' : 'Thanh toán') + ': ' + esc(pTime)
         : '';
@@ -1463,7 +1430,7 @@ input.dateinput { width: 100%; max-width: 180px; }
   </div>
   <div class="bill-menu-area">
     <div id="billCats" class="cat-chips"></div>
-    <button type="button" class="extra-towel-btn" data-action="addExtraTowel"><span>🧻 Extra Towel</span><span>${towelPriceFmt}</span></button>
+    <button type="button" class="extra-towel-btn" data-action="addExtraTowel"><span>🧻 Extra Towel (Khăn thêm)</span><span>${towelPriceFmt}</span></button>
     <div id="billMenuGrid" class="quick-menu-grid"></div>
   </div>
   <div id="billLines" class="bill-selected"></div>
@@ -1617,7 +1584,6 @@ input.dateinput { width: 100%; max-width: 180px; }
       b.paidTime = '';
       b.paidAt = '';
     } else if (payMethod) {
-      // Chỉ lấy mốc thời gian khi người dùng bấm thanh toán
       const pTime = nowTime();
       const pAt = new Date().toISOString();
       b.payments = [{ amount: b.total, method: payMethod, date: b.date || today(), time: pTime, created: pAt }];
@@ -1736,140 +1702,105 @@ input.dateinput { width: 100%; max-width: 180px; }
   const numberSteps = arr => arr.map((x, i) => (i + 1) + '. ' + x).join('\n');
   const COCKTAIL_DRINKS = [
     { name: 'LONG ISLAND ICED TEA', text: numberSteps([
-      'Add 12.5ml of Smirnoff, Bombay, tequila, Bacardi, Cointreau, ice and the juice of 1 lime to shaker',
-      'Shake 15-20 seconds',
-      'Strain into large glass full of ice',
-      'Top up with cola / Coke Light / Coke Zero (ask)',
-      'Lime wheel on the rim']) },
+      'ADD 12.5ML OF SMIRNOFF, BOMBAY, TEQUILA, BACARDI, COINTREU, ICE AND THE JUICE OF 1 LIME TO SHAKER',
+      'SHAKE 15-20 SECONDS',
+      'STRAIN INTO LARGE GLASS FULL OF ICE',
+      'TOP UP WITH COLA/COKE LIGHT/COKE ZERO (ASK)',
+      'LIME WHEEL ON THE RIM']) },
     { name: 'PINA COLADA', text: numberSteps([
-      'Put into the blender 1/2 a glass of ice',
-      'Add 50ml of white rum, 30ml of coconut cream, 50ml of fresh pineapple juice',
-      'Blend until smooth',
-      'Put a few ice cubes into a glass',
-      'Add a wheel of pineapple']) },
+      'PUT INTO THE BLENDER 1/2 A GLASS OF ICE',
+      'ADD 50ML OF WHITE RUM, 30ML OF COCONUT CREAM, 50ML OF FRESH PINEAPPLE JUICE',
+      'BLEND UNTIL SMOOTH',
+      'PUT A FEW ICE CUBES INTO A GLASS',
+      'ADD A WHEEL OF PINEAPPLE']) },
     { name: 'ESPRESSO MARTINI', text: numberSteps([
-      'Add 40ml of vodka, 30ml of Kahlua, 30ml of coffee and ice to a shaker',
-      'Shake hard for 1 minute',
-      'Double strain into chilled cocktail glass',
-      'Grate chocolate over the top']) },
-    { name: 'MANGO MARTINI', text: numberSteps([
-      'Add 45ml of vodka, 15ml of Cointreau (triple sec), 60ml of fresh mango puree/juice, 15ml of lime juice and 10ml of sugar syrup into shaker with ice',
-      'Shake hard for 15-20 seconds until well chilled',
-      'Double strain into a chilled martini glass',
-      'Garnish with a thin slice of mango or lime twist']) },
+      'ADD 40ML OF VODKA, 30ML OF KAHLUA, 30ML OF COFFEE AND ICE TO A SHAKER',
+      'SHAKE HARD FOR 1 MINUTE',
+      'DOUBLE STRAIN INTO CHILLED COCKTAIL GLASS',
+      'GRATE CHOCOLATE OVER THE TOP']) },
     { name: 'MOJITO', text: numberSteps([
-      'Put juice of 1/2 a lime and cut other half into 4 pieces, 25ml of sugar syrup, 60ml of Bacardi and a large handful of mint into a shaker',
-      'Muddle',
-      'Put ice, fresh lime and mint to a glass',
-      'Strain shaker into glass',
-      'Top up with soda water',
-      'Add a slice of lime']) },
+      'PUT JUICE OF ½ A LIME AND CUT OTHER HALF INTO 4 PIECES, 25ML OF SUGAR SYRUP, 60ML OF BACARDI AND A LARGE HANDFUL OF MINT INTO A SHAKER',
+      'MUDDLE',
+      'PUT ICE, FRESH LIME AND MINT TO A GLASS',
+      'STRAIN SHAKER INTO GLASS',
+      'TOP UP WITH SODA WATER',
+      'ADD A SLICE OF LIME']) },
     { name: 'ORANGE MOJITO', text: numberSteps([
-      'Add a large handful of mint, 25ml sugar syrup, 1 whole lime juice, 75ml of orange juice and 60ml of Bacardi into a shaker',
-      'Muddle',
-      'Put ice, fresh mint and lime into a glass',
-      'Strain into glass',
-      'Top up glass with soda',
-      'Add a segment of orange']) },
+      'ADD A LARGE HANDFUL OF MINT, 25ML SUGAR SYRUP, 1 WHOLE LIME JUICE, 75ML OF ORANGE JUICE AND 60ML OF BACARDI INTO A SHAKER',
+      'MUDDLE',
+      'PUT ICE, FRESH MINT AND LIME INTO A GLASS',
+      'STRAIN INTO GLASS',
+      'TOP UP GLASS WITH SODA',
+      'ADD A SEGMENT OF ORANGE']) },
     { name: 'MARGARITA', text: numberSteps([
-      'Add 50ml of tequila, 20ml of Cointreau, 15ml of fresh lime juice and ice to shaker',
-      'Shake for 15-20 seconds',
-      'Add salt to rim of chilled champagne glass',
-      'Double strain into glass',
-      'Add lime twist']) },
+      'ADD 50ML OF TEQUILA, 20ML OF COINTREU, 15ML OF FRESH LIME JUICE AND ICE TO SHAKER',
+      'SHAKE FOR 15-20 SECONDS',
+      'ADD SALT TO RIM OF CHILLED CHAMPAGNE GLASS',
+      'DOUBLE STRAIN INTO GLASS',
+      'ADD LIME TWIST']) },
     { name: 'PINEAPPLE MOJITO', text: numberSteps([
-      'Add a large handful of mint, 15ml of sugar syrup, 1 whole lime juice, 70ml of pineapple juice and 60ml of Bacardi to a cocktail shaker',
-      'Muddle',
-      'Put ice, fresh mint and lime into a glass',
-      'Strain into glass',
-      'Top up with soda',
-      'Add pineapple chunk to glass']) },
+      'ADD A LARGE HANDFUL OF MINT, 15ML OF SUGAR SYRUP, 1 WHOLE LIME JUICE, 70ML OF PINEAPPLE JUICE AND 60ML OF BACARDI TO A COCKTAIL SHAKER',
+      'MUDDLE',
+      'PUT ICE, FRESH MINT AND LIME INTO A GLASS',
+      'STRAIN INTO GLASS',
+      'TOP UP WITH SODA',
+      'ADD PINEAPPLE CHUNK TO GLASS']) },
     { name: 'PASSION FRUIT MOJITO', text: numberSteps([
-      'Put half a passion fruit, handful of mint, 25ml of sugar syrup, half a lime juice and 60ml of Bacardi into a cocktail shaker',
-      'Muddle',
-      'Add ice, fresh mint and lime to a glass',
-      'Strain into glass',
-      'Top up with soda',
-      'Put other half of passion fruit on to drink']) },
+      'PUT HALF A PASSION FRUIT, HANDFUL OF MINT, 25 ML OF SUGAR SYRUP, HALF A LIME JUICE AND 60ML OF BACARDI INTO A COCKTAIL SHAKER',
+      'MUDDLE',
+      'ADD ICE, FRESH MINT AND LIME TO A GLASS',
+      'STRAIN INTO GLASS',
+      'TOP UP WITH SODA',
+      'PUT OTHER HALF OF PASSION FRUIT ON TO DRINK']) },
     { name: 'WATERMELON MOJITO', text: numberSteps([
-      'Put a large handful of mint, 25ml sugar syrup, half a lime juice, 60ml of Bacardi and 60ml of watermelon juice to a shaker',
-      'Muddle',
-      'Add ice, fresh mint and lime to a glass',
-      'Strain into glass',
-      'Top up with soda',
-      'Add watermelon chunk to glass']) },
+      'PUT A LARGE HANDFUL OF MINT, 25ML SUGAR SYRUP, HALF A LIME JUICE, 60ML OF BACARDI AND 60ML OF WATERMELON JUICE TO A SHAKER',
+      'MUDDLE',
+      'ADD ICE, FRESH MINT AND LIME TO A GLASS',
+      'STRAIN INTO GLASS',
+      'TOP UP WITH SODA',
+      'ADD WATERMELON CHUNK TO GLASS']) },
     { name: 'DAIQUIRI', text: numberSteps([
-      'Add 60ml of Bacardi, 30ml of fresh lime juice and 20ml of sugar syrup to a cocktail shaker with ice and shake',
-      'Double strain into a chilled cocktail glass',
-      'Add a lime twist to the edge of the glass so it is half in, half out']) },
+      'ADD 60ML OF BACARDI, 30ML OF FRESH LIME JUICE AND 20ML OF SUGAR SYRUP TO A COCKTAIL SHAKER WITH ICE AND SHAKE.',
+      'DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS',
+      'ADD A LIME TWIST TO THE EDGE OF THE GLASS SO IT IS HALF IN, HALF OUT.']) },
     { name: 'COCONUT WHITE RUSSIAN', text: numberSteps([
-      'Add 60ml of Kahlua and 50ml of Smirnoff to a rocks glass filled with ice and stir',
-      'Pour 60ml of coconut milk over the ice slowly']) },
+      'ADD 60ML OF KAHLUA AND 50ML OF SMIRNOFF TO A ROCKS GLASS FILLED WITH ICE AND STIR.',
+      'POUR 60ML OF COCONUT MILK OVER THE ICE SLOWLY.']) },
     { name: 'DIRTY MARTINI', text: numberSteps([
-      'Add 75ml of Gordons gin or Stolichnaya vodka, 15ml of Martini Extra Dry and 15ml of olive brine to a cocktail shaker with ice',
-      'Shake for 15-20 seconds',
-      'Double strain into a chilled cocktail glass',
-      'Add a skewer (Vietnamese flag) with 3 green olives']) },
+      'ADD 75ML OF GORDONS GIN OR STOLICHNAYA VODKA, 15ML OF MARTINI EXTRA DRY AND 15ML OF OLIVE BRINE TO A COCKTAIL SHAKER WITH ICE.',
+      'SHAKE FOR 15-20 SECONDS',
+      'DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS',
+      'ADD A SKEWER (VIETNAMESE FLAG) WITH 3 GREEN OLIVES.']) },
     { name: 'GIMLET', text: numberSteps([
-      'Add 75ml of gin, 15ml of fresh lime juice and 15ml of sugar syrup into cocktail shaker with ice',
-      'Shake 15-20 seconds',
-      'Double strain into a chilled cocktail glass',
-      'Add a lime wheel']) },
+      'ADD 75ML OF GIN, 15ML OF FRESH LIME JUICE AND 15ML OF SUGAR SYRUP INTO COCKTAIL SHAKER WITH ICE',
+      'SHAKE 15-20 SECONDS',
+      'DOUBLE STRAIN INTO A CHILLED COCKTAIL GLASS',
+      'ADD A LIME WHEEL']) },
     { name: 'NEGRONI', text: numberSteps([
-      'Add 1 large piece of ice into a rocks glass',
-      '30ml of gin and stir, 30ml of Martini Rosso and stir and add 30ml of Campari and stir',
-      'Add half a slice of orange into the glass']) },
+      'ADD 1 LARGE PIECE OF ICE INTO A ROCKS GLASS',
+      '30ML OF GIN AND STIR, 30ML OF MARTINI ROSSO AND STIR AND ADD 30ML OF CAMPARI AND STIR.',
+      'ADD HALF OF SLICE OF ORANGE INTO THE GLASS.']) },
     { name: 'OLD FASHIONED', text: numberSteps([
-      '1 teaspoon of sugar, 1 teaspoon of water and 3 dashes of bitters into a mixing glass and stir until dissolved',
-      'Fill mixing glass with ice and 60ml of Jack Daniels and stir until well chilled',
-      'Strain into rocks glass with 1 large piece of ice',
-      'Squeeze an orange twist over the glass and then drop into the glass']) }
+      '1 TEASPOON OF SUGAR, 1 TEASPOON OF WATER AND 3 DASHES OF BITTERS INTO A MIXING GLASS AND STIR UNTIL DISSOLVED.',
+      'FILL MIXING GLASS WITH ICE AND 60ML OF JACK DANIELS AND STIR UNTIL WELL CHILLED.',
+      'STRAIN INTO ROCKS GLASS WITH 1 LARGE PIECE OF ICE.',
+      'SQUEEZE AN ORANGE TWIST OVER THE GLASS AND THEN DROP INTO THE GLASS.']) }
   ];
   const POOL_GUIDES = [
-    { name: 'Draining the sump / Thoát nước hố thu (Sump Drain)', text: numberSteps([
-      'Switch off pump / Tắt máy bơm',
-      'Close left hand side valve / Đóng van bên tay trái',
-      'Open valve inside pump house / Mở van bên trong phòng bơm',
-      'Move valve to drain to sewage / Chuyển van sang chế độ xả cống (Waste)',
-      'Switch on pump / Bật máy bơm cho thoát nước',
-      'Switch off pump / Tắt máy bơm khi thoát xong',
-      'Close valve inside pump house / Đóng van bên trong phòng bơm',
-      'Open left hand valve / turn on pump / 15 secs (Mở van trái, bật bơm 15 giây)',
-      'Move valve to rinse (1pm) / Xoay van sang chế độ Rinse (vị trí 1 giờ)',
-      'Turn on pump (30 secs) / Bật máy bơm 30 giây',
-      'Turn off pump / Tắt máy bơm',
-      'Set valve back to normal / Đưa van về chế độ lọc bình thường (Filter)',
-      'Switch on pump / Bật lại máy bơm']) },
-    { name: 'Drain to Waste / Hạ mực nước hồ (Xả bỏ)', text: numberSteps([
-      'Switch off pump completely before turning any valve / Tắt hoàn toàn máy bơm trước khi xoay van',
-      'Open main drain / waste line valve / Mở van đường ống xả thải',
-      'Set multiport valve to WASTE (Drain) / Xoay van đa năng sang chế độ WASTE',
-      'Switch on pump and monitor pool water level / Bật máy bơm và theo dõi mực nước hồ',
-      'Switch off pump immediately once desired water level is reached / Tắt bơm ngay khi mực nước đạt mức mong muốn',
-      'Set multiport valve back to FILTER / Đưa van đa năng về lại chế độ FILTER',
-      'Switch on pump for normal circulation / Bật máy bơm để lọc tuần hoàn bình thường']) },
-    { name: 'Backwash & Rinse / Rửa ngược & Rửa xuôi bình lọc', text: numberSteps([
-      'Switch off pump / Tắt máy bơm',
-      'Turn multiport valve to BACKWASH / Xoay van đa năng sang vị trí BACKWASH',
-      'Switch on pump for 2–3 minutes until sight glass runs clear / Bật bơm 2–3 phút cho đến khi ống kính quan sát thấy nước trong',
-      'Switch off pump / Tắt máy bơm',
-      'Turn multiport valve to RINSE / Xoay van đa năng sang vị trí RINSE',
-      'Switch on pump for 30–45 seconds / Bật bơm 30–45 giây để làm sạch cặn còn sót',
-      'Switch off pump / Tắt máy bơm',
-      'Return valve to FILTER and switch pump back on / Đưa van về vị trí FILTER và bật lại máy bơm']) },
-    { name: 'Vacuum Pool Floor / Hút vệ sinh đáy hồ', text: numberSteps([
-      'Connect vacuum head, pole and hose / Lắp bàn hút, sào nhôm và ống mềm',
-      'Submerge hose slowly to remove all air bubbles / Nhấn chìm ống từ từ để đuổi hết bọt khí',
-      'Switch off pump briefly if connecting to skimmer / Tắt bơm nhanh nếu đấu ống vào họng hút Skimmer',
-      'Set valve to FILTER (or WASTE if pool is very dirty) / Chọn van FILTER (hoặc WASTE nếu đáy quá bẩn)',
-      'Switch on pump and vacuum slowly in overlapping passes / Bật bơm và hút chậm từng dải chồng lên nhau',
-      'Clean pump basket & skimmer basket after vacuuming / Vệ sinh giỏ rác bơm & skimmer sau khi hút xong']) },
-    { name: 'Normal Filtration / Lọc tuần hoàn bình thường', text: numberSteps([
-      'Ensure pump basket and skimmer baskets are clean / Đảm bảo giỏ rác máy bơm và skimmer sạch',
-      'Verify multiport valve is set to FILTER / Kiểm tra van đa năng đang ở chế độ FILTER',
-      'Open skimmer and main drain suction valves / Mở van hút mặt (skimmer) và hút đáy',
-      'Open return inlet valves to the pool / Mở van trả nước về hồ',
-      'Switch on pump and check pressure gauge (normal range) / Bật bơm và kiểm tra đồng hồ áp suất']) }
+    { name: 'Draining the sump', text: numberSteps([
+      'Switch off pump',
+      'Close left hand side valve',
+      'Open valve inside pump house',
+      'Move valve to drain to sewage',
+      'Switch on pump',
+      'Switch off pump',
+      'Close valve inside pump house',
+      'Open left hand valve / turn on pump / 15 secs',
+      'Move valve to rinse (1pm)',
+      'Turn on pump (30 secs)',
+      'Turn off pump',
+      'Set valve back to normal',
+      'Switch on pump']) }
   ];
   function renderRecipes() {
     const sel = document.getElementById('recipeSelect');
