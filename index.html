@@ -564,7 +564,6 @@ button { cursor: pointer; touch-action: manipulation; }
 }
 @media(min-width:761px) { .recent-slide { flex: 0 0 320px; } }
 
-/* Ô ngày/tháng: tuyệt đối không tràn khung (iOS/Android) */
 input[type=date], input[type=month] {
   -webkit-appearance: none;
   appearance: none;
@@ -589,7 +588,6 @@ input[type=date]::-webkit-date-and-time-value, input[type=month]::-webkit-date-a
 }
 input.dateinput { width: 100%; max-width: 180px; }
 
-/* Khung "Tạo bill mới" cố định: không đổi chiều cao khi thêm/bớt món */
 .bill-modal {
   display: flex;
   flex-direction: column;
@@ -1070,7 +1068,6 @@ input.dateinput { width: 100%; max-width: 180px; }
         if (!d.closingCash || typeof d.closingCash !== 'object') d.closingCash = {};
         if (!d.settings || typeof d.settings !== 'object') d.settings = { pool: 100000, bbq: 100000, freeQty: 1 };
 
-        // Đảm bảo nội dung nước uống trong từng danh mục luôn cố định đúng nhóm
         d.menu.forEach(m => {
           const dm = defaultMenu.find(x => String(x.name).trim().toLowerCase() === String(m.name || '').trim().toLowerCase());
           if (dm) {
@@ -1086,7 +1083,6 @@ input.dateinput { width: 100%; max-width: 180px; }
           if (!exists) { d.menu.push(JSON.parse(JSON.stringify(dm))); dirty = true; }
         });
 
-        // Xóa sạch toàn bộ mốc thời gian của bill cũ; chỉ bill thanh toán từ hôm nay (2026-12-19) mới ghi giờ
         const resetOldBillTimes = d.billTimeResetV2 !== 1;
         d.bills.forEach(b => {
           if (!Array.isArray(b.items)) b.items = [];
