@@ -416,16 +416,6 @@ button { cursor: pointer; touch-action: manipulation; }
   gap: 6px;
   flex-wrap: wrap;
 }
-.free-pill-btn {
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #475569;
-  border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 700;
-}
-.free-pill-btn.active { border-color: #16834b; background: #e8f7ef; color: #167347; }
 .qty-stepper { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .qty-btn {
   width: 34px;
@@ -534,8 +524,8 @@ button { cursor: pointer; touch-action: manipulation; }
       <p id="todayText"></p>
     </div>
     <div class="lang-switch" aria-label="Language switch">
-      <button type="button" id="langVi" onclick="setLang('vi')">VN</button>
-      <button type="button" id="langEn" onclick="setLang('en')">EN</button>
+      <button type="button" id="langVi" data-action="setLang" data-lang="vi">VN</button>
+      <button type="button" id="langEn" data-action="setLang" data-lang="en">EN</button>
     </div>
   </div>
 </header>
@@ -554,7 +544,7 @@ button { cursor: pointer; touch-action: manipulation; }
 <section id="home" class="page">
  <div class="row" style="justify-content:space-between">
   <div class="field" style="margin:0"><label id="lblReportDate">Ngày xem báo cáo</label><input id="reportDate" class="dateinput" type="date"></div>
-  <button class="btn" id="btnNewBillHome" onclick="openBill()">＋ Tạo bill mới</button>
+  <button type="button" class="btn" id="btnNewBillHome" data-action="openBill" data-type="pool">＋ Tạo bill mới</button>
  </div>
 
  <div class="card shift-card">
@@ -564,8 +554,8 @@ button { cursor: pointer; touch-action: manipulation; }
     <div style="font-size:17px;font-weight:800;color:var(--navy);margin-top:2px" id="openingCashDisplay">0đ</div>
    </div>
    <div class="opening-form">
-    <input type="text" inputmode="numeric" id="openingCashInput" placeholder="VD: 1.000.000" oninput="onMoneyInput(this)" disabled>
-    <button type="button" class="btn secondary" id="btnSaveOpeningCash" style="padding:9px 14px;flex-shrink:0" onclick="onOpeningCashAction()">Sửa</button>
+    <input type="text" inputmode="numeric" id="openingCashInput" placeholder="VD: 1.000.000" disabled>
+    <button type="button" class="btn secondary" id="btnSaveOpeningCash" style="padding:9px 14px;flex-shrink:0" data-action="openingCash">Sửa</button>
    </div>
   </div>
 
@@ -604,8 +594,8 @@ button { cursor: pointer; touch-action: manipulation; }
    <h2 id="secRecent">Hoạt động gần đây</h2>
    <div class="recent-controls">
      <span class="pill" id="recentCounter">0 / 0</span>
-     <button type="button" class="recent-nav-btn" id="recentPrev" onclick="slideRecent(-1)" aria-label="Previous">‹</button>
-     <button type="button" class="recent-nav-btn" id="recentNext" onclick="slideRecent(1)" aria-label="Next">›</button>
+     <button type="button" class="recent-nav-btn" id="recentPrev" data-action="slideRecent" data-dir="-1" aria-label="Previous">‹</button>
+     <button type="button" class="recent-nav-btn" id="recentNext" data-action="slideRecent" data-dir="1" aria-label="Next">›</button>
    </div>
  </div>
  <div id="recent"></div>
@@ -615,14 +605,14 @@ button { cursor: pointer; touch-action: manipulation; }
  <div class="section">
   <div><h2 id="secBills">Bill bán hàng</h2><div class="small muted" id="subBills">Tạo bill, thêm món sau đó và theo dõi free drink</div></div>
   <div class="actions">
-   <button type="button" class="btn secondary" id="btnStaffFreeTab" style="border:1px solid #86efac;background:#f0fdf4;color:#166534" onclick="openBill('staff')">🥤 Free chủ / NV (0đ)</button>
-   <button class="btn" id="btnNewBillTab" onclick="openBill()">＋ Tạo bill</button>
+   <button type="button" class="btn secondary" id="btnStaffFreeTab" style="border:1px solid #86efac;background:#f0fdf4;color:#166534" data-action="openBill" data-type="staff">🥤 Free chủ / NV (0đ)</button>
+   <button type="button" class="btn" id="btnNewBillTab" data-action="openBill" data-type="pool">＋ Tạo bill</button>
   </div>
  </div>
  <div class="row" style="margin-bottom:10px">
-  <input type="date" id="billDateFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px" onchange="renderBills()">
-  <button type="button" class="btn secondary" id="btnClearBillDate" onclick="clearBillDateFilter()">Xóa ngày</button>
-  <select id="billFilter" onchange="renderBills()" style="padding:9px;border:1px solid var(--line);border-radius:9px">
+  <input type="date" id="billDateFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px">
+  <button type="button" class="btn secondary" id="btnClearBillDate" data-action="clearBillDate">Xóa ngày</button>
+  <select id="billFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px">
    <option value="open" id="optBillOpen" selected>Chưa thanh toán</option>
    <option value="all" id="optBillAll">Tất cả bill</option>
    <option value="paid" id="optBillPaid">Đã thanh toán</option>
@@ -636,8 +626,8 @@ button { cursor: pointer; touch-action: manipulation; }
   <div class="section">
    <div><h2 id="secCash">Sổ đá</h2><div class="small muted" id="subCash">Theo dõi nợ đá và bill đá trong tháng</div></div>
    <div class="actions">
-     <button class="btn greenbtn" id="btnSettleAllCash" onclick="settleAllPendingCash()">✓ Trả hết nợ đá</button>
-     <button class="btn" id="btnNewCash" onclick="openCash()">＋ Ghi lần giao / mua</button>
+     <button type="button" class="btn greenbtn" id="btnSettleAllCash" data-action="settleAllCash">✓ Trả hết nợ đá</button>
+     <button type="button" class="btn" id="btnNewCash" data-action="openCash">＋ Ghi lần giao / mua</button>
    </div>
   </div>
 
@@ -648,18 +638,18 @@ button { cursor: pointer; touch-action: manipulation; }
   <div class="card" id="unpaidOutList" style="margin-bottom:12px"></div>
 
   <div style="margin-bottom:10px">
-    <span class="pill wrap-pill" id="cashSummaryPill">Tháng 2026-12: 0 bao - Tổng 0đ (Đã trả: 0đ - Nợ: 0đ)</span>
+    <span class="pill wrap-pill" id="cashSummaryPill">Tháng: 0 bao - Tổng 0đ</span>
   </div>
 </section>
 
 <section id="stockin" class="page hidden">
  <div class="section">
   <div><h2 id="secStockIn">Hàng nhập</h2><div class="small muted" id="subStockIn">Ghi hàng mua về theo từng tháng (tự động cộng kho STORE khi xuất JSON)</div></div>
-  <button class="btn" id="btnNewStockIn" onclick="openStockInPurchase()">＋ Ghi hàng nhập</button>
+  <button type="button" class="btn" id="btnNewStockIn" data-action="openStockIn">＋ Ghi hàng nhập</button>
  </div>
  <div class="row" style="margin-bottom:8px">
-   <input type="month" id="stockInMonthFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px" onchange="renderStockIn()">
-   <button type="button" class="btn secondary" id="btnAllStockInMonths" onclick="clearStockInMonthFilter()">Tất cả tháng</button>
+   <input type="month" id="stockInMonthFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px">
+   <button type="button" class="btn secondary" id="btnAllStockInMonths" data-action="clearStockInMonth">Tất cả tháng</button>
  </div>
  <div style="margin-bottom:10px">
    <span class="pill wrap-pill" id="stockInSummaryPill">0 phiếu</span>
@@ -672,7 +662,7 @@ button { cursor: pointer; touch-action: manipulation; }
   <div><h2 id="secRecipes">Công thức pha chế</h2><div class="small muted" id="subRecipes">Chọn món từ danh sách để xem công thức</div></div>
  </div>
  <div class="recipe-box">
-  <select id="recipeSelect" class="recipe-select" onchange="renderRecipes()"></select>
+  <select id="recipeSelect" class="recipe-select"></select>
   <pre id="recipeDisplay" class="recipe-text"></pre>
  </div>
 </section>
@@ -682,7 +672,7 @@ button { cursor: pointer; touch-action: manipulation; }
   <div><h2 id="secDrain">Thoát hồ</h2><div class="small muted" id="subDrain">Quy trình vận hành thoát nước hồ</div></div>
  </div>
  <div class="recipe-box">
-  <select id="drainSelect" class="recipe-select" onchange="renderDrain()"></select>
+  <select id="drainSelect" class="recipe-select"></select>
   <pre id="drainDisplay" class="recipe-text"></pre>
  </div>
 </section>
@@ -695,11 +685,11 @@ button { cursor: pointer; touch-action: manipulation; }
    <div class="field" style="margin:0;max-width:260px"><label for="exportDate" id="lblExportDate">Ngày dữ liệu cần xuất</label><input id="exportDate" class="dateinput" type="date"></div>
   </div>
   <div class="actions">
-   <button class="btn secondary" id="btnExportJson" onclick="exportData(true)">Xuất JSON ngày đã chọn (gửi STORE)</button>
-   <button class="btn secondary" id="btnExportFullJson" onclick="exportData(false)">Sao lưu toàn bộ</button>
-   <button type="button" class="btn secondary" id="lblImportBackup" onclick="triggerImportBackup()">Nhập bản sao lưu</button>
-   <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importData(event)">
-   <button class="btn secondary" id="btnExportCsv" onclick="exportCSV()">Xuất giao dịch CSV</button>
+   <button type="button" class="btn secondary" id="btnExportJson" data-action="exportDaily">Xuất JSON ngày đã chọn (gửi STORE)</button>
+   <button type="button" class="btn secondary" id="btnExportFullJson" data-action="exportFull">Sao lưu toàn bộ</button>
+   <button type="button" class="btn secondary" id="lblImportBackup" data-action="triggerImport">Nhập bản sao lưu</button>
+   <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none">
+   <button type="button" class="btn secondary" id="btnExportCsv" data-action="exportCsv">Xuất giao dịch CSV</button>
   </div>
   <div class="notice" id="exportNotice">OASIS MANAGEMENT v59: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
@@ -709,14 +699,14 @@ button { cursor: pointer; touch-action: manipulation; }
    <div class="field"><label id="lblBbqPrice">BBQ Pass (VNĐ/người)</label><input id="bbqPrice" type="number" min="0"></div>
    <div class="field"><label id="lblFreeQty">Số free drink / Pool Pass</label><input id="freeQty" type="number" min="0" step="1"></div>
   </div>
-  <button class="btn" id="btnSaveSettings" onclick="saveSettings()">Lưu cài đặt</button>
+  <button type="button" class="btn" id="btnSaveSettings" data-action="saveSettings">Lưu cài đặt</button>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hMenu">Menu đồ uống</h3>
   <div class="small muted" id="subMenu">Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.</div>
   <div id="menuSettings"></div>
   <div class="actions">
-    <button class="btn secondary" id="btnAddMenu" onclick="addMenuItem()">＋ Thêm món menu</button>
-    <button type="button" class="btn secondary" onclick="resetMenuToDefault()">↻ Khôi phục menu chuẩn Oasis</button>
+    <button type="button" class="btn secondary" id="btnAddMenu" data-action="addMenu">＋ Thêm món menu</button>
+    <button type="button" class="btn secondary" id="btnResetMenu" data-action="resetMenu">↻ Khôi phục menu chuẩn Oasis</button>
   </div>
   <div class="small muted" style="margin-top:15px" id="menuFootnote">Lưu ý: các nhóm có dấu * trên menu ảnh (Soft Drinks, Coffee & Tea, Juices, Huda) được đánh dấu đủ điều kiện free drink. Kiểm tra lại chính sách thực tế của quán trước khi sử dụng.</div>
  </div>
@@ -727,773 +717,967 @@ button { cursor: pointer; touch-action: manipulation; }
 <div id="modalRoot"></div>
 
 <script>
-const LANG_KEY = 'oasisMgmtLangV1';
-let lang = localStorage.getItem(LANG_KEY) || 'vi';
-const I18N = {
-  vi: {
-    navHome: 'Tổng quan', navBills: 'Sale', navCash: 'Sổ đá', navStockIn: 'Hàng nhập',
-    navRecipes: 'Công thức', navDrain: 'Thoát hồ', navSettings: 'Cài đặt',
-    lblReportDate: 'Ngày xem báo cáo', btnNewBillHome: '＋ Tạo bill mới',
-    lblOpeningCash: 'Tiền đầu ca', btnSaveOpeningCash: 'Lưu', lblEndingCash: 'Tiền cuối ca',
-    btnSaveClosingCash: 'Tự động', btnEditCash: 'Sửa', lblDayOutList: 'Tổng OUT',
-    lblKSales: 'Tổng bán hàng đã thu', subKSales: 'Bill đã thanh toán',
-    lblKExpense: 'Chi tiền mặt (ngày chọn)', subKExpense: 'OUT đã thanh toán trong ngày',
-    lblKCashIn: 'Thu tiền mặt', subKCashIn: 'Không gồm chuyển khoản',
-    lblKUnpaid: 'Chưa thanh toán', subKUnpaid: 'Bill còn mở',
-    secUnpaidOut: 'Nợ đá', secRecent: 'Hoạt động gần đây', secBills: 'Bill bán hàng',
-    subBills: 'Tạo bill, thêm món sau đó và theo dõi free drink', btnNewBillTab: '＋ Tạo bill',
-    optBillAll: 'Tất cả bill', optBillOpen: 'Chưa thanh toán', optBillPaid: 'Đã thanh toán',
-    secCash: 'Sổ đá', subCash: 'Theo dõi nợ đá và bill đá trong tháng',
-    btnNewCash: '＋ Ghi lần giao / mua', btnAllStockInMonths: 'Tất cả tháng', btnClearBillDate: 'Xóa ngày',
-    secStockIn: 'Hàng nhập', subStockIn: 'Ghi hàng mua về theo từng tháng (tự động cộng kho STORE khi xuất JSON)',
-    btnNewStockIn: '＋ Ghi hàng nhập', secRecipes: 'Công thức pha chế', subRecipes: 'Chọn món từ danh sách để xem công thức',
-    secDrain: 'Thoát hồ', subDrain: 'Quy trình vận hành thoát nước hồ', secSettings: 'Cài đặt & dữ liệu',
-    subSettings: 'Dữ liệu lưu trên trình duyệt / thiết bị này', hDataMgmt: 'Quản lý dữ liệu',
-    btnExportJson: 'Xuất JSON ngày (gửi STORE)', btnExportFullJson: 'Sao lưu toàn bộ',
-    lblImportBackup: 'Nhập bản sao lưu', btnExportCsv: 'Xuất giao dịch CSV',
-    exportNotice: 'Xuất JSON chỉ lấy bill và giao dịch của ngày đang chọn ở mục Ngày xem báo cáo.',
-    hTicketInfo: 'Thông tin vé', lblPoolPrice: 'Pool Pass (VNĐ/người)', lblBbqPrice: 'BBQ Pass (VNĐ/người)',
-    lblFreeQty: 'Số free drink / Pool Pass', btnSaveSettings: 'Lưu cài đặt', hMenu: 'Menu đồ uống',
-    subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
-    btnAddMenu: '＋ Thêm món menu', menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-    footerText: 'OASIS MANAGEMENT v59 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
-    locale: 'vi-VN', noTx: 'Chưa có giao dịch.', noBill: 'Chưa có bill phù hợp.',
-    txIn: 'IN', txOut: 'OUT', txSale: 'Bán hàng', billPrefix: 'Bill',
-    paid: 'Đã thanh toán', partial: 'Đã thu một phần', open: 'Chưa thanh toán', remain: 'Còn',
-    poolPass: 'Pool Pass', bbqPass: 'BBQ Pass', staffFree: 'Free chủ / NV (0đ)', drinksOther: 'Đồ uống / khác',
-    freeTag: 'Free', btnStaffFreeTab: '🥤 Free chủ / NV (0đ)', editBtn: 'Sửa / thêm món',
-    lockedMsg: '🔒 Đã phát sinh thanh toán · khóa chỉnh sửa', delBtn: 'Xóa bill', collectBtn: 'Thu'
-  },
-  en: {
-    navHome: 'Overview', navBills: 'Sales Bills', navCash: 'Ice Log', navStockIn: 'Stock In',
-    navRecipes: 'Recipes', navDrain: 'Pool Drain', navSettings: 'Settings',
-    lblReportDate: 'Report date', btnNewBillHome: '＋ New bill',
-    lblOpeningCash: 'Opening cash', btnSaveOpeningCash: 'Save', lblEndingCash: 'Closing cash',
-    btnSaveClosingCash: 'Auto', btnEditCash: 'Edit', lblDayOutList: 'Total OUT',
-    lblKSales: 'Collected sales', subKSales: 'Paid bills',
-    lblKExpense: 'Cash expenses (selected date)', subKExpense: 'Paid OUT for the day',
-    lblKCashIn: 'Cash collected', subKCashIn: 'Excludes bank transfer',
-    lblKUnpaid: 'Unpaid', subKUnpaid: 'Open bills',
-    secUnpaidOut: 'Unpaid Ice', secRecent: 'Recent activity', secBills: 'Sales bills',
-    subBills: 'Create bills, add items later, and track free drinks', btnNewBillTab: '＋ New bill',
-    optBillAll: 'All bills', optBillOpen: 'Unpaid', optBillPaid: 'Paid',
-    secCash: 'Ice Log', subCash: 'Track unpaid ice and monthly ice bills',
-    btnNewCash: '＋ Log delivery / purchase', btnAllStockInMonths: 'All months', btnClearBillDate: 'Clear date',
-    secStockIn: 'Stock In', subStockIn: 'Log purchased goods monthly (auto-adds to STORE inventory upon JSON export)',
-    btnNewStockIn: '＋ Log stock in', secRecipes: 'Cocktail recipes', subRecipes: 'Select a drink to view recipe',
-    secDrain: 'Pool Drain', subDrain: 'Select procedure to view steps', secSettings: 'Settings & data',
-    subSettings: 'Data is stored locally in this browser / device', hDataMgmt: 'Data management',
-    btnExportJson: 'Export daily JSON (for STORE)', btnExportFullJson: 'Full backup',
-    lblImportBackup: 'Import backup', btnExportCsv: 'Export CSV',
-    exportNotice: 'JSON export only includes bills and transactions for the selected Report date.',
-    hTicketInfo: 'Pass pricing', lblPoolPrice: 'Pool Pass (VND/person)', lblBbqPrice: 'BBQ Pass (VND/person)',
-    lblFreeQty: 'Free drinks / Pool Pass', btnSaveSettings: 'Save settings', hMenu: 'Drink menu',
-    subMenu: 'Initial items and prices from Oasis menu.', btnAddMenu: '＋ Add menu item',
-    menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-    footerText: 'OASIS MANAGEMENT v59 · Offline edition · Back up your data regularly',
-    locale: 'en-US', noTx: 'No transactions yet.', noBill: 'No matching bills.',
-    txIn: 'IN', txOut: 'OUT', txSale: 'Sales', billPrefix: 'Bill',
-    paid: 'Paid', partial: 'Partially paid', open: 'Unpaid', remain: 'Due',
-    poolPass: 'Pool Pass', bbqPass: 'BBQ Pass', staffFree: 'Owner / Staff Free (0đ)', drinksOther: 'Drinks / Other',
-    freeTag: 'Free', btnStaffFreeTab: '🥤 Owner / Staff Free (0đ)', editBtn: 'Edit / add items',
-    lockedMsg: '🔒 Payment recorded · editing locked', delBtn: 'Delete bill', collectBtn: 'Collect'
+(function() {
+  const LANG_KEY = 'oasisMgmtLangV1';
+  let lang = 'vi';
+  try { lang = localStorage.getItem(LANG_KEY) || 'vi'; } catch (e) {}
+
+  const I18N = {
+    vi: {
+      navHome: 'Tổng quan', navBills: 'Sale', navCash: 'Sổ đá', navStockIn: 'Hàng nhập',
+      navRecipes: 'Công thức', navDrain: 'Thoát hồ', navSettings: 'Cài đặt',
+      lblReportDate: 'Ngày xem báo cáo', btnNewBillHome: '＋ Tạo bill mới',
+      lblOpeningCash: 'Tiền đầu ca', btnSaveOpeningCash: 'Lưu', lblEndingCash: 'Tiền cuối ca',
+      btnSaveClosingCash: 'Tự động', btnEditCash: 'Sửa', lblDayOutList: 'Tổng OUT',
+      lblKSales: 'Tổng bán hàng đã thu', subKSales: 'Bill đã thanh toán',
+      lblKExpense: 'Chi tiền mặt (ngày chọn)', subKExpense: 'OUT đã thanh toán trong ngày',
+      lblKCashIn: 'Thu tiền mặt', subKCashIn: 'Không gồm chuyển khoản',
+      lblKUnpaid: 'Chưa thanh toán', subKUnpaid: 'Bill còn mở',
+      secUnpaidOut: 'Nợ đá', secRecent: 'Hoạt động gần đây', secBills: 'Bill bán hàng',
+      subBills: 'Tạo bill, thêm món sau đó và theo dõi free drink', btnNewBillTab: '＋ Tạo bill',
+      optBillAll: 'Tất cả bill', optBillOpen: 'Chưa thanh toán', optBillPaid: 'Đã thanh toán',
+      secCash: 'Sổ đá', subCash: 'Theo dõi nợ đá và bill đá trong tháng',
+      btnNewCash: '＋ Ghi lần giao / mua', btnAllStockInMonths: 'Tất cả tháng', btnClearBillDate: 'Xóa ngày',
+      secStockIn: 'Hàng nhập', subStockIn: 'Ghi hàng mua về theo từng tháng (tự động cộng kho STORE khi xuất JSON)',
+      btnNewStockIn: '＋ Ghi hàng nhập', secRecipes: 'Công thức pha chế', subRecipes: 'Chọn món từ danh sách để xem công thức',
+      secDrain: 'Thoát hồ', subDrain: 'Quy trình vận hành thoát nước hồ', secSettings: 'Cài đặt & dữ liệu',
+      subSettings: 'Dữ liệu lưu trên trình duyệt / thiết bị này', hDataMgmt: 'Quản lý dữ liệu',
+      btnExportJson: 'Xuất JSON ngày (gửi STORE)', btnExportFullJson: 'Sao lưu toàn bộ',
+      lblImportBackup: 'Nhập bản sao lưu', btnExportCsv: 'Xuất giao dịch CSV',
+      exportNotice: 'Xuất JSON chỉ lấy bill và giao dịch của ngày đang chọn ở mục Ngày xem báo cáo.',
+      hTicketInfo: 'Thông tin vé', lblPoolPrice: 'Pool Pass (VNĐ/người)', lblBbqPrice: 'BBQ Pass (VNĐ/người)',
+      lblFreeQty: 'Số free drink / Pool Pass', btnSaveSettings: 'Lưu cài đặt', hMenu: 'Menu đồ uống',
+      subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
+      btnAddMenu: '＋ Thêm món menu', menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
+      footerText: 'OASIS MANAGEMENT v59 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+      locale: 'vi-VN', noTx: 'Chưa có giao dịch.', noBill: 'Chưa có bill phù hợp.',
+      txIn: 'IN', txOut: 'OUT', txSale: 'Bán hàng', billPrefix: 'Bill',
+      paid: 'Đã thanh toán', partial: 'Đã thu một phần', open: 'Chưa thanh toán', remain: 'Còn',
+      poolPass: 'Pool Pass', bbqPass: 'BBQ Pass', staffFree: 'Free chủ / NV (0đ)', drinksOther: 'Đồ uống / khác',
+      freeTag: 'Free', btnStaffFreeTab: '🥤 Free chủ / NV (0đ)', editBtn: 'Sửa / thêm món',
+      lockedMsg: '🔒 Đã phát sinh thanh toán · khóa chỉnh sửa', delBtn: 'Xóa bill', collectBtn: 'Thu'
+    },
+    en: {
+      navHome: 'Overview', navBills: 'Sales Bills', navCash: 'Ice Log', navStockIn: 'Stock In',
+      navRecipes: 'Recipes', navDrain: 'Pool Drain', navSettings: 'Settings',
+      lblReportDate: 'Report date', btnNewBillHome: '＋ New bill',
+      lblOpeningCash: 'Opening cash', btnSaveOpeningCash: 'Save', lblEndingCash: 'Closing cash',
+      btnSaveClosingCash: 'Auto', btnEditCash: 'Edit', lblDayOutList: 'Total OUT',
+      lblKSales: 'Collected sales', subKSales: 'Paid bills',
+      lblKExpense: 'Cash expenses (selected date)', subKExpense: 'Paid OUT for the day',
+      lblKCashIn: 'Cash collected', subKCashIn: 'Excludes bank transfer',
+      lblKUnpaid: 'Unpaid', subKUnpaid: 'Open bills',
+      secUnpaidOut: 'Unpaid Ice', secRecent: 'Recent activity', secBills: 'Sales bills',
+      subBills: 'Create bills, add items later, and track free drinks', btnNewBillTab: '＋ New bill',
+      optBillAll: 'All bills', optBillOpen: 'Unpaid', optBillPaid: 'Paid',
+      secCash: 'Ice Log', subCash: 'Track unpaid ice and monthly ice bills',
+      btnNewCash: '＋ Log delivery / purchase', btnAllStockInMonths: 'All months', btnClearBillDate: 'Clear date',
+      secStockIn: 'Stock In', subStockIn: 'Log purchased goods monthly (auto-adds to STORE inventory upon JSON export)',
+      btnNewStockIn: '＋ Log stock in', secRecipes: 'Cocktail recipes', subRecipes: 'Select a drink to view recipe',
+      secDrain: 'Pool Drain', subDrain: 'Select procedure to view steps', secSettings: 'Settings & data',
+      subSettings: 'Data is stored locally in this browser / device', hDataMgmt: 'Data management',
+      btnExportJson: 'Export daily JSON (for STORE)', btnExportFullJson: 'Full backup',
+      lblImportBackup: 'Import backup', btnExportCsv: 'Export CSV',
+      exportNotice: 'JSON export only includes bills and transactions for the selected Report date.',
+      hTicketInfo: 'Pass pricing', lblPoolPrice: 'Pool Pass (VND/person)', lblBbqPrice: 'BBQ Pass (VND/person)',
+      lblFreeQty: 'Free drinks / Pool Pass', btnSaveSettings: 'Save settings', hMenu: 'Drink menu',
+      subMenu: 'Initial items and prices from Oasis menu.', btnAddMenu: '＋ Add menu item',
+      menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
+      footerText: 'OASIS MANAGEMENT v59 · Offline edition · Back up your data regularly',
+      locale: 'en-US', noTx: 'No transactions yet.', noBill: 'No matching bills.',
+      txIn: 'IN', txOut: 'OUT', txSale: 'Sales', billPrefix: 'Bill',
+      paid: 'Paid', partial: 'Partially paid', open: 'Unpaid', remain: 'Due',
+      poolPass: 'Pool Pass', bbqPass: 'BBQ Pass', staffFree: 'Owner / Staff Free (0đ)', drinksOther: 'Drinks / Other',
+      freeTag: 'Free', btnStaffFreeTab: '🥤 Owner / Staff Free (0đ)', editBtn: 'Edit / add items',
+      lockedMsg: '🔒 Payment recorded · editing locked', delBtn: 'Delete bill', collectBtn: 'Collect'
+    }
+  };
+  const t = k => (I18N[lang] && I18N[lang][k]) || I18N.vi[k] || k;
+
+  const STOCK_ITEMS = [
+    { vi: 'Dứa', en: 'Pineapple', aliases: ['dứa', 'pineapple'] },
+    { vi: 'Dừa trái', en: 'Coconut', aliases: ['dừa trái', 'dừa', 'coconut', 'coconuts', 'fresh coconut'] },
+    { vi: 'Cam', en: 'Orange', aliases: ['cam', 'orange'] },
+    { vi: 'Chanh', en: 'Lime', aliases: ['chanh', 'lime', 'lemon'] },
+    { vi: 'Dưa hấu', en: 'Watermelon', aliases: ['dưa hấu', 'watermelon'] },
+    { vi: 'Huda', en: 'Huda', aliases: ['huda'] },
+    { vi: 'Coca', en: 'Coke', aliases: ['coca', 'coke', 'cola'] },
+    { vi: 'Suối chai', en: 'Bottled Water', aliases: ['suối chai', 'nước suối', 'bottled water', 'water'] }
+  ];
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
-};
-const t = k => I18N[lang]?.[k] ?? I18N.vi[k] ?? k;
+  function formatStockName(name) {
+    const raw = String(name ?? '').trim();
+    if (!raw) return '';
+    const low = raw.toLowerCase();
+    const found = STOCK_ITEMS.find(it => it.aliases.includes(low) || it.vi.toLowerCase() === low || it.en.toLowerCase() === low);
+    return found ? (lang === 'en' ? found.en : found.vi) : raw;
+  }
+  function formatStockNote(x) {
+    if (!x) return '';
+    if (x.stockName) return (lang === 'en' ? 'Stock in: ' : 'Nhập hàng: ') + (Number(x.qty) || 0) + ' ' + formatStockName(x.stockName);
+    return x.note || '';
+  }
 
-const STOCK_ITEMS = [
-  { vi: 'Dứa', en: 'Pineapple', aliases: ['dứa', 'pineapple'] },
-  { vi: 'Dừa trái', en: 'Coconut', aliases: ['dừa trái', 'dừa', 'coconut', 'coconuts', 'fresh coconut'] },
-  { vi: 'Cam', en: 'Orange', aliases: ['cam', 'orange'] },
-  { vi: 'Chanh', en: 'Lime', aliases: ['chanh', 'lime', 'lemon'] },
-  { vi: 'Dưa hấu', en: 'Watermelon', aliases: ['dưa hấu', 'watermelon'] },
-  { vi: 'Huda', en: 'Huda', aliases: ['huda'] },
-  { vi: 'Coca', en: 'Coke', aliases: ['coca', 'coke', 'cola'] },
-  { vi: 'Suối chai', en: 'Bottled Water', aliases: ['suối chai', 'nước suối', 'bottled water', 'water'] }
-];
+  const money = n => new Intl.NumberFormat('vi-VN').format(Number(n) || 0) + 'đ';
+  const today = () => new Date().toLocaleDateString('en-CA');
+  const nowTime = () => {
+    const dt = new Date();
+    return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+  };
+  function formatTimeHM(v) {
+    if (!v) return '';
+    const s = String(v);
+    if (/^\d{1,2}:\d{2}/.test(s)) return s.slice(0, 5);
+    const dt = new Date(s);
+    if (Number.isNaN(dt.getTime())) return '';
+    return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+  }
+  function getPaidTime(item) {
+    if (!item) return '';
+    if (item.paidTime) return String(item.paidTime).slice(0, 5);
+    if (item.paidAt) return formatTimeHM(item.paidAt);
+    if (Array.isArray(item.payments) && item.payments.length) {
+      const last = item.payments[item.payments.length - 1];
+      return formatTimeHM(last.time || last.created || '');
+    }
+    return '';
+  }
+  const uid = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+  function prevIsoDate(isoDate) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+    const parts = isoDate.split('-').map(Number);
+    const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    dt.setUTCDate(dt.getUTCDate() - 1);
+    return dt.toISOString().slice(0, 10);
+  }
+  function formatDMY(isoDate) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
+    const parts = isoDate.split('-');
+    return parts[2] + '/' + parts[1] + '/' + parts[0];
+  }
+  function formatDotDigits(val) {
+    const digits = String(val ?? '').replace(/\D/g, '');
+    if (!digits) return '';
+    return String(Number(digits)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  function formatSignedDotMoney(val) {
+    const num = Math.round(Number(val) || 0);
+    return (num < 0 ? '-' : '') + String(Math.abs(num)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  function parseDotMoney(val) {
+    const digits = String(val ?? '').replace(/\D/g, '');
+    return digits ? Number(digits) : NaN;
+  }
 
-function formatStockName(name) {
-  const raw = String(name ?? '').trim();
-  if (!raw) return '';
-  const low = raw.toLowerCase();
-  const found = STOCK_ITEMS.find(it => it.aliases.includes(low) || it.vi.toLowerCase() === low || it.en.toLowerCase() === low);
-  return found ? (lang === 'en' ? found.en : found.vi) : raw;
-}
-function formatStockNote(x) {
-  if (!x) return '';
-  if (x.stockName) return (lang === 'en' ? 'Stock in: ' : 'Nhập hàng: ') + `${Number(x.qty) || 0} ${formatStockName(x.stockName)}`;
-  return x.note || '';
-}
-function setLang(l) {
-  lang = (l === 'en') ? 'en' : 'vi';
-  localStorage.setItem(LANG_KEY, lang);
-  document.documentElement.lang = lang;
+  const defaultMenu = [
+    ['Water', 20, true, 'soft'], ['Coke', 30, true, 'soft'], ['Coke Zero', 30, true, 'soft'],
+    ['Tonic', 30, true, 'soft'], ['Soda', 30, true, 'soft'], ['Red Bull', 40, true, 'soft'],
+    ['Black Coffee', 25, true, 'coffee_tea'], ['Milk Coffee', 30, true, 'coffee_tea'], ['White Coffee', 35, true, 'coffee_tea'],
+    ['Coconut Coffee', 40, true, 'coffee_tea'], ['Teas - Ginger/Green/Lemon', 40, true, 'coffee_tea'], ['Lychee/Peach/Strawberry', 40, true, 'coffee_tea'],
+    ['Orange Juice', 40, true, 'juices'], ['Pineapple Juice', 40, true, 'juices'], ['Watermelon Juice', 40, true, 'juices'], ['Coconuts', 40, true, 'juices'],
+    ['Huda', 35, true, 'beer_cider'], ['Heineken 0% Lager', 50, false, 'beer_cider'], ['Somersby Cider Original', 60, false, 'beer_cider'],
+    ['Somersby Cider Blackberry', 60, false, 'beer_cider'], ['Bia 1664 Blanc', 70, false, 'beer_cider'],
+    ['Cointreau', 50, false, 'spirits'], ['Kahlua', 50, false, 'spirits'], ['Jose Cuervo Gold', 60, false, 'spirits'],
+    ['Malibu', 60, false, 'spirits'], ['Gordons Gin', 60, false, 'spirits'], ['Smirnoff', 60, false, 'spirits'],
+    ['Bacardi', 60, false, 'spirits'], ['Johnny Walker Red', 60, false, 'spirits'], ['Jack Daniels', 70, false, 'spirits'], ['Jameson', 70, false, 'spirits'],
+    ['Long Island Ice Tea', 120, false, 'cocktails'], ['Espresso Martini', 120, false, 'cocktails'], ['Mango Martini', 120, false, 'cocktails'],
+    ['Margarita', 120, false, 'cocktails'], ['Pina Colada', 120, false, 'cocktails'], ['Mojito', 120, false, 'cocktails'],
+    ['Mojito (small)', 85, false, 'cocktails'], ['Mojito Orange', 120, false, 'cocktails'], ['Mojito Orange (small)', 85, false, 'cocktails'],
+    ['Mojito Watermelon', 120, false, 'cocktails'], ['Mojito Watermelon (small)', 85, false, 'cocktails'],
+    ['Mojito Pineapple', 120, false, 'cocktails'], ['Mojito Pineapple (small)', 85, false, 'cocktails'],
+    ['Mojito Passion Fruit', 120, false, 'cocktails'], ['Mojito Passion Fruit (small)', 85, false, 'cocktails'],
+    ['Vang Đà Lạt Trắng', 350, false, 'wine'], ['Vang Đà Lạt Đỏ', 350, false, 'wine'], ['Sam Banh 95 Vang Sủi Trắng', 500, false, 'wine'],
+    ['Towel / Khăn tắm (thêm)', 20, false, 'towel']
+  ].map((x, i) => ({ id: 'm' + i, name: x[0], price: x[1] * 1000, free: x[2], cat: x[3] }));
+
+  let memDb = null;
+  function readStore() { try { return localStorage.getItem('oasisManagerV1'); } catch (e) { return memDb; } }
+  function writeStore(v) { memDb = v; try { localStorage.setItem('oasisManagerV1', v); } catch (e) {} }
+
+  function loadDb() {
+    try {
+      const raw = readStore();
+      const d = raw ? JSON.parse(raw) : null;
+      if (d && typeof d === 'object') {
+        if (!Array.isArray(d.menu) || !d.menu.length) d.menu = JSON.parse(JSON.stringify(defaultMenu));
+        if (!Array.isArray(d.bills)) d.bills = [];
+        if (!Array.isArray(d.cash)) d.cash = [];
+        if (!Array.isArray(d.stockIns)) d.stockIns = [];
+        if (!d.openingCash || typeof d.openingCash !== 'object') d.openingCash = {};
+        if (!d.openingCashAuto || typeof d.openingCashAuto !== 'object') d.openingCashAuto = {};
+        if (!d.closingCash || typeof d.closingCash !== 'object') d.closingCash = {};
+        if (!d.settings || typeof d.settings !== 'object') d.settings = { pool: 100000, bbq: 100000, freeQty: 1 };
+        d.bills.forEach(b => {
+          if (b.status === 'voided') {
+            b.status = Number(b.paidAmount || 0) > 0 ? (Number(b.paidAmount) >= Number(b.total || 0) ? 'paid' : 'partial') : 'open';
+          }
+        });
+        return d;
+      }
+    } catch (e) {}
+    return {
+      menu: JSON.parse(JSON.stringify(defaultMenu)),
+      bills: [], cash: [], stockIns: [],
+      openingCash: {}, openingCashAuto: {}, closingCash: {}, counts: {},
+      settings: { pool: 100000, bbq: 100000, freeQty: 1 }
+    };
+  }
+  let db = loadDb();
+  function saveDb() { writeStore(JSON.stringify(db)); }
+
+  function setLang(l) {
+    lang = (l === 'en') ? 'en' : 'vi';
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    applyStaticLang();
+    renderAll();
+  }
+  function applyStaticLang() {
+    document.getElementById('langVi').classList.toggle('active', lang === 'vi');
+    document.getElementById('langEn').classList.toggle('active', lang === 'en');
+    const ids = [
+      'navHome', 'navBills', 'navCash', 'navStockIn', 'navRecipes', 'navDrain', 'navSettings',
+      'secStockIn', 'subStockIn', 'btnNewStockIn', 'lblReportDate', 'btnNewBillHome',
+      'lblOpeningCash', 'btnSaveOpeningCash', 'lblEndingCash', 'btnSaveClosingCash', 'lblDayOutList',
+      'lblKSales', 'subKSales', 'lblKExpense', 'subKExpense', 'lblKCashIn', 'subKCashIn',
+      'lblKUnpaid', 'subKUnpaid', 'secUnpaidOut', 'secRecent', 'secBills', 'subBills',
+      'btnStaffFreeTab', 'btnNewBillTab', 'optBillAll', 'optBillOpen', 'optBillPaid',
+      'secCash', 'subCash', 'btnNewCash', 'btnAllStockInMonths', 'btnClearBillDate',
+      'secRecipes', 'subRecipes', 'secDrain', 'subDrain', 'secSettings', 'subSettings',
+      'hDataMgmt', 'btnExportJson', 'btnExportFullJson', 'lblImportBackup', 'btnExportCsv',
+      'exportNotice', 'hTicketInfo', 'lblPoolPrice', 'lblBbqPrice', 'lblFreeQty', 'btnSaveSettings',
+      'hMenu', 'subMenu', 'btnAddMenu', 'menuFootnote', 'footerText'
+    ];
+    ids.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t(id); });
+    const ph = lang === 'en' ? 'e.g. 1.000.000' : 'VD: 1.000.000';
+    const openInp = document.getElementById('openingCashInput');
+    const closeInp = document.getElementById('closingCashInput');
+    if (openInp) openInp.placeholder = ph;
+    if (closeInp) closeInp.placeholder = ph;
+    document.getElementById('todayText').textContent = new Date().toLocaleDateString(t('locale'), {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+  }
+
+  function showTab(name) {
+    document.querySelectorAll('.page').forEach(x => x.classList.add('hidden'));
+    const target = document.getElementById(name);
+    if (target) target.classList.remove('hidden');
+    document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
+    if (name === 'home') renderHome();
+    if (name === 'bills') renderBills();
+    if (name === 'cash') renderCash();
+    if (name === 'stockin') renderStockIn();
+    if (name === 'recipes') renderRecipes();
+    if (name === 'drain') renderDrain();
+    if (name === 'settings') renderSettings();
+  }
+
+  function dayBills(d) { return db.bills.filter(b => b.date === d && b.status !== 'voided'); }
+  function paidAmount(b) {
+    return Array.isArray(b.payments)
+      ? b.payments.reduce((s, p) => s + Number(p.amount || 0), 0)
+      : Number(b.paidAmount ?? (b.status === 'paid' ? b.total : 0));
+  }
+  function cashSales(d) {
+    return dayBills(d).reduce((s, b) => s + (
+      Array.isArray(b.payments)
+        ? b.payments.filter(p => p.method === 'cash').reduce((a, p) => a + Number(p.amount || 0), 0)
+        : (b.method === 'cash' ? paidAmount(b) : 0)
+    ), 0);
+  }
+
+  let openingCashEditingDate = null;
+  let recentCount = 0;
+  let currentBillItems = [];
+  let currentBillExisting = null;
+  let activeOrderCat = 'soft';
+
+  function calcDayCashFlow(d) {
+    const cashInBills = cashSales(d);
+    const cashInOther = (db.cash || []).filter(x => (x.paidDate || x.date) === d && x.type === 'in' && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + Number(x.amount || 0), 0);
+    const cashOutIce = (db.cash || []).filter(x => (x.paidDate || x.date) === d && x.type === 'out' && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + Number(x.amount || 0), 0);
+    const cashOutStock = (db.stockIns || []).filter(x => (x.paidDate || x.date) === d && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + Number(x.amount || 0), 0);
+    return { cashIn: cashInBills + cashInOther, cashOut: cashOutIce + cashOutStock };
+  }
+  function syncOpeningCashFromPrevDay(dateKey) {
+    const d = dateKey || today();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > today()) return;
+    const prevD = prevIsoDate(d);
+    if (!prevD || db.closingCash[prevD] === undefined || db.closingCash[prevD] === null) return;
+    const hasManualVal = db.openingCash[d] !== undefined && db.openingCash[d] !== null && !db.openingCashAuto[d];
+    if (hasManualVal) return;
+    const nextAmt = Number(db.closingCash[prevD]) || 0;
+    if (db.openingCash[d] !== nextAmt || !db.openingCashAuto[d]) {
+      db.openingCash[d] = nextAmt;
+      db.openingCashAuto[d] = true;
+      saveDb();
+    }
+  }
+  function recalcClosingCashForDate(dateKey, shouldSave = true) {
+    const d = dateKey || today();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return 0;
+    syncOpeningCashFromPrevDay(d);
+    const flow = calcDayCashFlow(d);
+    const nextClosing = (Number(db.openingCash[d] || 0)) + flow.cashIn - flow.cashOut;
+    if (db.closingCash[d] !== nextClosing) {
+      db.closingCash[d] = nextClosing;
+      if (shouldSave) saveDb();
+    }
+    return nextClosing;
+  }
+  function isOpeningCashLocked(d) { return openingCashEditingDate !== d; }
+  function renderOpeningCashDisplay(dateKey) {
+    const d = dateKey || document.getElementById('reportDate').value || today();
+    syncOpeningCashFromPrevDay(d);
+    const amt = Number(db.openingCash[d] || 0);
+    const locked = isOpeningCashLocked(d);
+    const vInp = document.getElementById('openingCashInput');
+    const btn = document.getElementById('btnSaveOpeningCash');
+    if (vInp) { vInp.value = formatSignedDotMoney(amt); vInp.disabled = locked; }
+    if (btn) { btn.textContent = locked ? t('btnEditCash') : t('btnSaveOpeningCash'); btn.classList.toggle('secondary', locked); }
+    document.getElementById('openingCashDisplay').textContent = formatDMY(d) + ' - ' + money(amt);
+  }
+  function onOpeningCashAction() {
+    const d = document.getElementById('reportDate').value || today();
+    if (isOpeningCashLocked(d)) {
+      openingCashEditingDate = d;
+      renderOpeningCashDisplay(d);
+      const vInp = document.getElementById('openingCashInput');
+      if (vInp) { vInp.focus(); if (vInp.select) vInp.select(); }
+      return;
+    }
+    const amt = parseDotMoney(document.getElementById('openingCashInput').value);
+    if (!Number.isFinite(amt) || amt < 0) return alert(lang === 'en' ? 'Invalid opening cash.' : 'Số tiền đầu ca không hợp lệ.');
+    db.openingCash[d] = amt;
+    delete db.openingCashAuto[d];
+    openingCashEditingDate = null;
+    recalcClosingCashForDate(d, false);
+    saveDb();
+    renderHome();
+  }
+  function renderClosingCashDisplay(dateKey) {
+    const d = dateKey || document.getElementById('reportDate').value || today();
+    const amt = recalcClosingCashForDate(d, true);
+    const vInp = document.getElementById('closingCashInput');
+    if (vInp) { vInp.value = formatSignedDotMoney(amt); vInp.disabled = true; }
+    document.getElementById('endingCashDisplay').textContent = formatDMY(d) + ' - ' + money(amt);
+  }
+
+  function renderHome() {
+    const d = document.getElementById('reportDate').value || today();
+    renderOpeningCashDisplay(d);
+    renderClosingCashDisplay(d);
+
+    const bs = dayBills(d);
+    const sales = bs.reduce((s, b) => s + paidAmount(b), 0);
+    const unpaid = bs.filter(b => b.status !== 'paid').reduce((s, b) => s + Number(b.total || 0), 0);
+
+    const dayIceList = db.cash.filter(x => (x.paidDate || x.date) === d && x.type === 'out' && x.status === 'paid');
+    const dayStockList = (db.stockIns || []).filter(x => (x.paidDate || x.date) === d && x.status === 'paid');
+    const expIceDay = dayIceList.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const iceBagsDay = dayIceList.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+    const expStockDay = dayStockList.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const expDay = expIceDay + expStockDay;
+    const cin = db.cash.filter(x => (x.paidDate || x.date) === d && x.type === 'in' && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + Number(x.amount || 0), 0);
+    const totalCashInDay = cashSales(d) + cin;
+
+    document.getElementById('dayOutTotalDisplay').textContent = (expDay > 0 ? '-' : '') + money(expDay);
+    const iceRowHtml = '<div class="out-day-row"><div style="min-width:0;flex:1"><b>' + (lang === 'en' ? 'Ice (daily total)' : 'Đá (tổng trong ngày)') + '</b><div class="small muted">' + (dayIceList.length ? (iceBagsDay + (lang === 'en' ? ' bags' : ' bao')) : (lang === 'en' ? 'No paid ice today' : 'Chưa có chi đá hôm nay')) + '</div></div><b class="money red">' + (expIceDay > 0 ? '-' : '') + money(expIceDay) + '</b></div>';
+    const stockRowsHtml = dayStockList.length ? dayStockList.map(x => {
+      const pTime = getPaidTime(x);
+      return '<div class="out-day-row"><div style="min-width:0;flex:1"><b>' + esc(formatStockName(x.stockName)) + '</b> <span class="pill ok">+' + Number(x.qty) + '</span><div class="small muted">' + (lang === 'en' ? 'Stock in' : 'Hàng nhập') + ' · ' + (x.method === 'cash' ? (lang === 'en' ? 'Cash' : 'Tiền mặt') : (lang === 'en' ? 'Transfer' : 'Chuyển khoản')) + (pTime ? ' · ' + esc(pTime) : '') + '</div></div><b class="money red">-' + money(x.amount) + '</b></div>';
+    }).join('') : '<div class="out-day-row"><div style="min-width:0;flex:1"><b>' + (lang === 'en' ? 'Stock In' : 'Hàng nhập') + '</b><div class="small muted">' + (lang === 'en' ? 'No paid stock-in today' : 'Chưa có chi hàng nhập hôm nay') + '</div></div><b class="money red">0đ</b></div>';
+    document.getElementById('dayOutBreakdown').innerHTML = iceRowHtml + stockRowsHtml;
+
+    document.getElementById('kSales').textContent = money(sales);
+    document.getElementById('kExpense').textContent = money(expDay);
+    document.getElementById('kCashIn').textContent = money(totalCashInDay);
+    document.getElementById('kUnpaid').textContent = money(unpaid);
+
+    const rawRecent = [
+      ...db.cash.map(x => Object.assign({}, x, { date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x), label: x.note || '' })),
+      ...(db.stockIns || []).map(x => ({ id: x.id, date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x), type: 'out', amount: x.amount, label: formatStockNote(x) })),
+      ...db.bills.filter(x => x.status !== 'voided').map(x => ({ id: x.id, date: x.date, time: getPaidTime(x), type: 'sale', amount: x.total, label: t('billPrefix') + ' ' + x.code }))
+    ];
+    const seen = new Set();
+    const recent = rawRecent.filter(x => {
+      const k = x.id ? String(x.id) : (x.date + '|' + x.type + '|' + x.label + '|' + x.amount);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+    const byDate = new Map();
+    recent.forEach(x => {
+      const dk = String(x.date || today());
+      if (!byDate.has(dk)) byDate.set(dk, []);
+      byDate.get(dk).push(x);
+    });
+    const dayGroups = Array.from(byDate.entries()).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14);
+    recentCount = dayGroups.length;
+    const recentEl = document.getElementById('recent');
+    recentEl.innerHTML = dayGroups.length
+      ? '<div class="recent-track" id="recentTrack">' + dayGroups.map((entry, idx) => {
+          const dk = entry[0], items = entry[1];
+          return '<div class="recent-slide" data-idx="' + idx + '"><div class="between"><span class="pill" style="background:var(--navy);color:#fff">' + esc(dk) + '</span><span class="small muted">' + items.length + ' ' + (lang === 'en' ? 'entries' : 'mục') + '</span></div><div>' +
+            items.map(x => '<div class="between" style="padding:7px 0;border-bottom:1px solid var(--line)"><div style="min-width:0;flex:1"><b style="font-size:13px">' + esc(x.label || (lang === 'en' ? 'Transaction' : 'Giao dịch')) + '</b><div class="small muted">' + (x.type === 'in' ? t('txIn') : x.type === 'out' ? t('txOut') : t('txSale')) + (x.time ? ' · ' + esc(x.time) : '') + '</div></div><b class="money ' + (x.type === 'out' ? 'red' : 'green') + '">' + (x.type === 'out' ? '-' : '+') + money(x.amount) + '</b></div>').join('') +
+            '</div></div>';
+        }).join('') + '</div>'
+      : '<div class="card empty">' + t('noTx') + '</div>';
+    const track = document.getElementById('recentTrack');
+    if (track) track.addEventListener('scroll', updateRecentCounter, { passive: true });
+    updateRecentCounter();
+  }
+
+  function updateRecentCounter() {
+    const counter = document.getElementById('recentCounter');
+    const prevBtn = document.getElementById('recentPrev');
+    const nextBtn = document.getElementById('recentNext');
+    const track = document.getElementById('recentTrack');
+    if (!counter) return;
+    if (!recentCount || !track) {
+      counter.textContent = '0 / 0';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
+    const firstSlide = track.querySelector('.recent-slide');
+    const step = firstSlide ? (firstSlide.offsetWidth + 10) : 280;
+    let idx = Math.min(recentCount, Math.max(1, Math.round(track.scrollLeft / step) + 1));
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) idx = recentCount;
+    counter.textContent = idx + ' / ' + recentCount;
+    if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+    if (nextBtn) nextBtn.disabled = (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8);
+  }
+  function slideRecent(dir) {
+    const track = document.getElementById('recentTrack');
+    if (!track) return;
+    const firstSlide = track.querySelector('.recent-slide');
+    track.scrollBy({ left: dir * ((firstSlide ? firstSlide.offsetWidth : 270) + 10), behavior: 'smooth' });
+    setTimeout(updateRecentCounter, 260);
+  }
+
+  function renderBills() {
+    const d = document.getElementById('billDateFilter').value || '';
+    const f = document.getElementById('billFilter').value;
+    const arr = [...db.bills]
+      .sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')))
+      .filter(b => (f === 'all' || (f === 'open' ? ['open', 'partial'].includes(b.status) : b.status === 'paid')) && (!d || b.date === d));
+    const totalForDate = d ? db.bills.filter(b => b.date === d).length : db.bills.length;
+    document.getElementById('billDayCount').textContent = d ? (d + ': ' + totalForDate + ' bill (' + arr.length + ')') : (totalForDate + ' bill (' + arr.length + ')');
+    document.getElementById('billList').innerHTML = arr.length ? arr.map(b => {
+      const paid = paidAmount(b);
+      const hasPayment = paid > 0;
+      const editable = !hasPayment && b.status !== 'paid';
+      const typeLbl = b.type === 'pool' ? t('poolPass') : b.type === 'bbq' ? t('bbqPass') : b.type === 'staff' ? t('staffFree') : t('drinksOther');
+      const stLbl = (b.type === 'staff' && Number(b.total || 0) === 0) ? '0đ' : (b.status === 'paid' ? t('paid') : hasPayment ? t('partial') : t('open'));
+      const pTime = getPaidTime(b);
+      const timeInfo = (b.status === 'paid' || hasPayment) && pTime ? ' · ' + (lang === 'en' ? 'Paid' : 'Thanh toán') + ': ' + esc(pTime) : '';
+      const due = Math.max(0, Number(b.total || 0) - paid);
+      return '<article class="bill"><div class="between"><div><h3>' + esc(b.code) + (b.customer ? ' · ' + esc(b.customer) : '') + '</h3><div class="small muted">' + esc(b.date) + ' · ' + typeLbl + timeInfo + '</div></div><span class="pill ' + (b.status === 'paid' ? 'ok' : 'warn') + '">' + stLbl + '</span></div>' +
+        '<div class="items">' + (b.items || []).map(i => esc(i.name) + ' × ' + i.qty + (i.free ? ' (' + t('freeTag') + ')' : '')).join(' · ') + '</div>' +
+        '<div class="between"><span class="billtotal">' + money(b.total) + (hasPayment && due > 0 ? ' <small class="small amber">· ' + t('remain') + ' ' + money(due) + '</small>' : '') + '</span>' +
+        '<div class="actions">' +
+        (editable ? '<button type="button" class="btn secondary" data-action="editBill" data-id="' + esc(b.id) + '">' + t('editBtn') + '</button>' : '<span class="small muted">' + t('lockedMsg') + '</span>') +
+        '<button type="button" class="btn danger" data-action="deleteBill" data-id="' + esc(b.id) + '">' + t('delBtn') + '</button>' +
+        (b.status !== 'paid' ? '<button type="button" class="btn greenbtn" data-action="payBill" data-id="' + esc(b.id) + '">' + t('collectBtn') + ' ' + money(due) + '</button>' : '') +
+        '</div></div></article>';
+    }).join('') : '<div class="card empty" style="grid-column:1/-1">' + t('noBill') + '</div>';
+  }
+
+  function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+
+  function deleteBill(id) {
+    const b = db.bills.find(x => x.id === id);
+    if (!b) return;
+    document.getElementById('modalRoot').innerHTML = '<div class="modalback"><div class="modal"><h2>' + (lang === 'en' ? 'Confirm deletion' : 'Xác nhận xóa bill') + '</h2><div class="notice">' + esc(b.code) + '</div><div class="actions" style="justify-content:flex-end"><button type="button" class="btn secondary" data-action="closeModal">' + (lang === 'en' ? 'Keep' : 'Giữ lại') + '</button><button type="button" class="btn danger" data-action="confirmDeleteBill" data-id="' + esc(b.id) + '">' + (lang === 'en' ? 'Delete' : 'Xóa') + '</button></div></div></div>';
+  }
+  function confirmDeleteBill(id) {
+    const i = db.bills.findIndex(x => x.id === id);
+    if (i < 0) return closeModal();
+    const bDate = db.bills[i].date;
+    db.bills.splice(i, 1);
+    if (bDate) recalcClosingCashForDate(bDate, false);
+    saveDb();
+    closeModal();
+    renderAll();
+  }
+
+  function openBillModal(existing, defaultType) {
+    const b = existing ? JSON.parse(JSON.stringify(existing)) : null;
+    const type = b ? b.type : (defaultType || 'pool');
+    const repDate = document.getElementById('reportDate').value || today();
+    document.getElementById('modalRoot').innerHTML =
+      '<div class="modalback" id="modalBack"><div class="modal"><div class="between"><h2>' + (b ? esc(b.code) : (lang === 'en' ? 'Create new bill' : 'Tạo bill mới')) + '</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
+      '<div class="formgrid">' +
+      '<div class="field"><label>' + (lang === 'en' ? 'Type' : 'Loại') + '</label><select id="bType" ' + (b ? 'disabled' : '') + '><option value="pool" ' + (type === 'pool' ? 'selected' : '') + '>Pool Pass</option><option value="bbq" ' + (type === 'bbq' ? 'selected' : '') + '>BBQ Pass</option><option value="staff" ' + (type === 'staff' ? 'selected' : '') + '>' + t('staffFree') + '</option><option value="other" ' + (type === 'other' ? 'selected' : '') + '>' + t('drinksOther') + '</option></select></div>' +
+      '<div class="field"><label>' + (lang === 'en' ? 'People' : 'Số người') + '</label><input id="bPeople" type="number" min="1" value="' + (b ? b.people : 1) + '" ' + (b ? 'disabled' : '') + '></div>' +
+      '<div class="field"><label>' + (lang === 'en' ? 'Guest / note' : 'Tên khách') + '</label><input id="bCustomer" value="' + esc(b?.customer || '') + '"></div>' +
+      '<div class="field"><label>' + (lang === 'en' ? 'Date' : 'Ngày') + '</label><input id="bDate" type="date" value="' + esc(b?.date || repDate) + '" ' + (b ? 'disabled' : '') + '></div>' +
+      '</div><div id="billLines"></div><div class="between" style="margin-top:14px"><b>' + (lang === 'en' ? 'Total' : 'Tổng bill') + '</b><div class="billtotal" id="billTotal">0đ</div></div>' +
+      '<div id="quickPayBox" class="hidden" style="margin-top:12px;padding:12px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px"><div class="actions" style="justify-content:flex-end"><button type="button" class="btn secondary" data-action="toggleQuickPay" data-show="0">' + (lang === 'en' ? 'Back' : 'Quay lại') + '</button><button type="button" class="btn greenbtn" data-action="saveBillPay" data-id="' + esc(b?.id || '') + '" data-method="cash">💵 ' + (lang === 'en' ? 'Cash' : 'Tiền mặt') + '</button><button type="button" class="btn" data-action="saveBillPay" data-id="' + esc(b?.id || '') + '" data-method="transfer">🏦 ' + (lang === 'en' ? 'Transfer' : 'Chuyển khoản') + '</button></div></div>' +
+      '<div id="billMainActions" class="actions" style="justify-content:flex-end;margin-top:15px"><button type="button" class="btn secondary" data-action="closeModal">' + (lang === 'en' ? 'Cancel' : 'Hủy') + '</button><button type="button" class="btn" data-action="saveBill" data-id="' + esc(b?.id || '') + '">' + (lang === 'en' ? 'Save bill' : 'Lưu bill') + '</button><button type="button" class="btn greenbtn ' + (type === 'staff' ? 'hidden' : '') + '" id="btnPayNowMain" data-action="toggleQuickPay" data-show="1">✓ ' + (lang === 'en' ? 'Pay now' : 'Thanh toán luôn') + '</button></div>' +
+      '</div></div>';
+
+    currentBillItems = b ? b.items : [];
+    currentBillExisting = b;
+    if (!b && (type === 'pool' || type === 'staff')) syncPoolFreeItems(Math.max(1, Number(document.getElementById('bPeople').value) || 1));
+    renderBillLines();
+
+    const bTypeEl = document.getElementById('bType');
+    const bPeopleEl = document.getElementById('bPeople');
+    bTypeEl.addEventListener('change', () => {
+      if (b) return;
+      currentBillItems = [];
+      const curT = bTypeEl.value;
+      document.getElementById('btnPayNowMain').classList.toggle('hidden', curT === 'staff');
+      if (curT === 'pool' || curT === 'staff') syncPoolFreeItems(Math.max(1, Number(bPeopleEl.value) || 1));
+      renderBillLines();
+    });
+    bPeopleEl.addEventListener('input', () => {
+      const curT = bTypeEl.value;
+      if (!b && (curT === 'pool' || curT === 'staff')) syncPoolFreeItems(Math.max(1, Number(bPeopleEl.value) || 1));
+      renderBillLines();
+    });
+  }
+
+  const MENU_CATS = [
+    { key: 'soft', vi: 'SOFT DRINKS*' }, { key: 'coffee_tea', vi: 'COFFEE & TEA*' }, { key: 'juices', vi: 'JUICES*' },
+    { key: 'beer_cider', vi: 'BEER/CIDER' }, { key: 'spirits', vi: 'SPIRITS' }, { key: 'cocktails', vi: 'COCKTAILS' },
+    { key: 'wine', vi: 'WINE' }, { key: 'all', vi: 'Tất cả' }
+  ];
+  function getMenuCategory(m) { return (m && m.cat) || 'soft'; }
+  function getDefaultFreeDrink() { return db.menu.find(m => m.free && String(m.name).toLowerCase().includes('huda')) || db.menu.find(m => m.free) || db.menu[0]; }
+  function syncPoolFreeItems(peopleCount) {
+    const curType = document.getElementById('bType')?.value || 'pool';
+    const targetFree = Math.max(0, peopleCount * (curType === 'staff' ? 1 : Math.max(0, Number(db.settings.freeQty) || 0)));
+    const pick = getDefaultFreeDrink();
+    if (!pick) return;
+    currentBillItems = currentBillItems.filter(i => !i._autoFreePlaceholder);
+    let curFree = currentBillItems.filter(i => i.free).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+    while (curFree < targetFree) {
+      currentBillItems.unshift({ menuId: pick.id, name: pick.name, qty: 1, free: true, price: pick.price, _autoFreePlaceholder: true });
+      curFree++;
+    }
+  }
+  function renderBillLines() {
+    const b = currentBillExisting;
+    const type = document.getElementById('bType').value;
+    const people = Number(document.getElementById('bPeople').value) || 1;
+    const curCat = activeOrderCat || 'soft';
+    const list = curCat === 'all' ? db.menu : db.menu.filter(m => getMenuCategory(m) === curCat);
+    const starDrinks = db.menu.filter(m => Boolean(m.free));
+    let freeSlotIdx = 0;
+    const rows = currentBillItems.map((it, n) => {
+      if (String(it.menuId || '').startsWith('pass-')) return '<div class="selected-row"><div class="selected-info"><div class="selected-name">' + esc(it.name) + '</div><div class="selected-sub">' + money(it.price) + ' × ' + it.qty + '</div></div><span class="pill">×' + it.qty + '</span></div>';
+      if (it.free && (type === 'pool' || type === 'staff')) {
+        freeSlotIdx++;
+        return '<div class="selected-row" style="background:#f4fbf7"><div class="selected-info"><span class="pill ok">Free #' + freeSlotIdx + '</span><select class="free-slot-select" data-idx="' + n + '" style="width:100%;margin-top:4px;padding:6px">' + starDrinks.map(m => '<option value="' + esc(m.id) + '" ' + (m.id === it.menuId ? 'selected' : '') + '>' + esc(m.name) + ' *</option>').join('') + '</select></div><button type="button" class="qty-btn minus" data-action="stepQty" data-idx="' + n + '" data-delta="-1">×</button></div>';
+      }
+      return '<div class="selected-row"><div class="selected-info"><div class="selected-name">' + esc(it.name) + '</div><div class="selected-sub">' + money(it.price) + '</div></div><div class="qty-stepper"><button type="button" class="qty-btn minus" data-action="stepQty" data-idx="' + n + '" data-delta="-1">−</button><span class="qty-val">' + it.qty + '</span><button type="button" class="qty-btn" data-action="stepQty" data-idx="' + n + '" data-delta="1">+</button></div></div>';
+    }).join('');
+    document.getElementById('billLines').innerHTML =
+      '<div class="cat-chips">' + MENU_CATS.map(c => '<button type="button" class="cat-chip ' + (curCat === c.key ? 'active' : '') + '" data-action="setCat" data-cat="' + c.key + '">' + c.vi + '</button>').join('') + '</div>' +
+      '<div class="quick-menu-grid">' + list.map(m => '<button type="button" class="quick-drink-btn" data-action="pickMenu" data-id="' + esc(m.id) + '"><span class="qname">' + esc(m.name) + (m.free ? ' *' : '') + '</span><span class="qprice">' + money(m.price) + '</span></button>').join('') + '</div>' + rows;
+    const passExtra = (!b && (type === 'pool' || type === 'bbq')) ? ((type === 'pool' ? Number(db.settings.pool || 0) : Number(db.settings.bbq || 0)) * people) : 0;
+    document.getElementById('billTotal').textContent = money(passExtra + currentBillItems.reduce((s, i) => s + (i.free ? 0 : i.price * i.qty), 0));
+  }
+
+  function saveBill(id, payMethod) {
+    let b = id ? db.bills.find(x => x.id === id) : null;
+    const type = b ? b.type : document.getElementById('bType').value;
+    const people = b ? b.people : Math.max(1, Number(document.getElementById('bPeople').value) || 1);
+    const items = currentBillItems.map(it => {
+      const copy = Object.assign({}, it);
+      delete copy._autoFreePlaceholder;
+      return copy;
+    });
+    let total = items.reduce((s, i) => s + (i.free ? 0 : i.price * i.qty), 0);
+    if (b) {
+      b.items = items;
+      b.total = total;
+      b.customer = document.getElementById('bCustomer').value;
+    } else {
+      b = {
+        id: uid(),
+        code: 'OAS-' + String(db.bills.length + 1).padStart(4, '0'),
+        paidAmount: 0,
+        payments: [],
+        date: document.getElementById('bDate').value || today(),
+        type,
+        people,
+        customer: document.getElementById('bCustomer').value,
+        items,
+        total,
+        status: 'open',
+        method: 'cash',
+        created: new Date().toISOString()
+      };
+      if (type === 'pool' || type === 'bbq') {
+        const price = type === 'pool' ? db.settings.pool : db.settings.bbq;
+        b.items.unshift({ menuId: 'pass-' + type, name: type === 'pool' ? 'Pool Pass' : 'BBQ Pass', qty: people, price, free: false });
+        b.total += price * people;
+      }
+      db.bills.push(b);
+    }
+    if (b.type === 'staff' && b.total === 0) {
+      b.status = 'paid';
+      b.paidTime = b.paidTime || nowTime();
+      b.paidAt = b.paidAt || new Date().toISOString();
+    } else if (payMethod) {
+      const pTime = nowTime();
+      b.payments = [{ amount: b.total, method: payMethod, date: b.date || today(), time: pTime, created: new Date().toISOString() }];
+      b.paidAmount = b.total;
+      b.status = 'paid';
+      b.method = payMethod;
+      b.paidTime = pTime;
+      b.paidAt = new Date().toISOString();
+    }
+    if (b.date) recalcClosingCashForDate(b.date, false);
+    saveDb();
+    closeModal();
+    renderAll();
+  }
+
+  function payBill(id) {
+    const b = db.bills.find(x => x.id === id);
+    if (!b) return;
+    const due = Math.max(0, Number(b.total || 0) - paidAmount(b));
+    document.getElementById('modalRoot').innerHTML =
+      '<div class="modalback"><div class="modal"><div class="between"><h2>' + esc(b.code) + '</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
+      '<div class="field"><label>' + (lang === 'en' ? 'Amount' : 'Số tiền') + '</label><input id="payAmount" type="number" value="' + due + '"></div>' +
+      '<div class="field"><label>' + (lang === 'en' ? 'Method' : 'Phương thức') + '</label><select id="payMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div>' +
+      '<div class="actions" style="justify-content:flex-end"><button type="button" class="btn greenbtn" data-action="confirmPay" data-id="' + esc(b.id) + '">Xác nhận thu</button></div></div></div>';
+  }
+  function confirmBillPayment(id) {
+    const b = db.bills.find(x => x.id === id);
+    if (!b) return;
+    const amount = Number(document.getElementById('payAmount').value);
+    const method = document.getElementById('payMethod').value;
+    const pTime = nowTime();
+    if (!Array.isArray(b.payments)) b.payments = [];
+    b.payments.push({ amount, method, date: today(), time: pTime, created: new Date().toISOString() });
+    b.paidAmount = paidAmount(b);
+    b.status = b.paidAmount >= Number(b.total || 0) ? 'paid' : 'partial';
+    b.method = method;
+    b.paidTime = pTime;
+    b.paidAt = new Date().toISOString();
+    if (b.date) recalcClosingCashForDate(b.date, false);
+    saveDb();
+    closeModal();
+    renderAll();
+  }
+
+  function renderStockIn() {
+    const m = document.getElementById('stockInMonthFilter').value || '';
+    const arr = [...(db.stockIns || [])]
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      .filter(x => !m || (x.date && x.date.startsWith(m)) || (x.paidDate && x.paidDate.startsWith(m)));
+    const totalAmt = arr.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const paidSum = arr.filter(x => x.status === 'paid').reduce((s, x) => s + Number(x.amount || 0), 0);
+    const pendingSum = arr.filter(x => x.status === 'pending').reduce((s, x) => s + Number(x.amount || 0), 0);
+    document.getElementById('stockInSummaryPill').textContent = (m || 'Tất cả') + ': ' + arr.length + ' phiếu · ' + money(totalAmt) + ' (Đã trả: ' + money(paidSum) + ' · Nợ: ' + money(pendingSum) + ')';
+    document.getElementById('stockInRows').innerHTML = arr.length ? arr.map(x => {
+      const isPaid = x.status === 'paid';
+      const pTime = getPaidTime(x);
+      return '<div class="ice-card ' + (isPaid ? 'is-paid' : 'is-pending') + '"><div class="ice-card-main"><div class="ice-card-title"><span class="pill ' + (isPaid ? 'ok' : 'warn') + '">' + (isPaid ? 'Đã trả' : 'Chưa trả') + '</span><b>' + esc(formatStockName(x.stockName)) + '</b> <span class="pill ok">+' + Number(x.qty) + '</span></div><div class="ice-card-sub">Ngày: <b>' + esc(x.date) + '</b>' + (isPaid ? ' · Trả: ' + esc(x.paidDate || x.date) + (pTime ? ' ' + esc(pTime) : '') : '') + ' · ' + (x.method === 'cash' ? 'Tiền mặt' : 'Chuyển khoản') + '</div></div><div class="ice-card-side"><b class="money red">-' + money(x.amount) + '</b><div class="actions">' + (!isPaid ? '<button type="button" class="btn greenbtn" data-action="settleStockIn" data-id="' + esc(x.id) + '">✓ Đã trả</button>' : '') + '<button type="button" class="btn danger" data-action="deleteStockIn" data-id="' + esc(x.id) + '">Xóa</button></div></div></div>';
+    }).join('') : '<div class="card empty">Chưa có phiếu hàng nhập.</div>';
+  }
+  function openStockInPurchase() {
+    document.getElementById('modalRoot').innerHTML =
+      '<div class="modalback"><div class="modal"><div class="between"><h2>Ghi hàng nhập kho</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
+      '<div class="formgrid"><div class="field"><label>Ngày</label><input type="date" id="siDate" value="' + today() + '"></div><div class="field"><label>Tên hàng</label><input id="siStockItem"></div></div>' +
+      '<div class="stock-suggest-chips">' + STOCK_ITEMS.map(it => '<button type="button" class="stock-suggest-btn" data-action="pickStock" data-name="' + esc(lang === 'en' ? it.en : it.vi) + '">' + esc(lang === 'en' ? it.en : it.vi) + '</button>').join('') + '</div>' +
+      '<div class="formgrid"><div class="field"><label>Số lượng</label><input type="number" id="siQty" value="1"></div><div class="field"><label>Tổng tiền</label><input type="number" id="siAmount"></div><div class="field"><label>Trạng thái</label><select id="siStatus"><option value="paid">Đã thanh toán</option><option value="pending">Chưa thanh toán</option></select></div><div class="field"><label>Phương thức</label><select id="siMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div></div>' +
+      '<div class="actions" style="justify-content:flex-end"><button type="button" class="btn greenbtn" data-action="saveStockIn">Lưu</button></div></div></div>';
+  }
+  function saveStockInPurchase() {
+    const date = document.getElementById('siDate').value || today();
+    const stockName = document.getElementById('siStockItem').value.trim();
+    const qty = Number(document.getElementById('siQty').value) || 0;
+    const amount = Number(document.getElementById('siAmount').value) || 0;
+    const status = document.getElementById('siStatus').value;
+    const method = document.getElementById('siMethod').value;
+    if (!stockName || qty <= 0 || amount <= 0) return alert('Nhập đủ thông tin hợp lệ.');
+    const pTime = status === 'paid' ? nowTime() : '';
+    db.stockIns.push({ id: uid(), date, paidDate: status === 'paid' ? date : '', paidTime: pTime, paidAt: status === 'paid' ? new Date().toISOString() : '', stockName, qty, price: Math.round(amount / qty), amount, status, method, note: 'Nhập hàng: ' + qty + ' ' + stockName, stockAdd: { name: stockName, qty } });
+    recalcClosingCashForDate(date, false);
+    saveDb();
+    closeModal();
+    renderAll();
+  }
+
+  function openCash() {
+    document.getElementById('modalRoot').innerHTML =
+      '<div class="modalback"><div class="modal"><div class="between"><h2>Ghi lần giao đá</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
+      '<div class="formgrid"><div class="field"><label>Ngày</label><input type="date" id="cDate" value="' + today() + '"></div><div class="field"><label>Ghi chú</label><input id="cNote" value="Đá viên"></div><div class="field"><label>Số bao</label><input id="cQty" type="number" value="1"></div><div class="field"><label>Đơn giá</label><input id="cPrice" type="number" value="25000"></div><div class="field"><label>Trạng thái</label><select id="cStatus"><option value="pending">Chưa thanh toán</option><option value="paid">Đã thanh toán</option></select></div><div class="field"><label>Phương thức</label><select id="cMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div></div>' +
+      '<div class="actions" style="justify-content:flex-end"><button type="button" class="btn" data-action="saveCash">Lưu</button></div></div></div>';
+  }
+  function saveCash() {
+    const qty = Math.max(1, Number(document.getElementById('cQty').value) || 1);
+    const price = Number(document.getElementById('cPrice').value) || 0;
+    const cDate = document.getElementById('cDate').value || today();
+    const cStatus = document.getElementById('cStatus').value;
+    const pTime = cStatus === 'paid' ? nowTime() : '';
+    db.cash.push({ id: uid(), date: cDate, paidDate: cStatus === 'paid' ? cDate : '', paidTime: pTime, paidAt: cStatus === 'paid' ? new Date().toISOString() : '', type: 'out', note: document.getElementById('cNote').value.trim() || 'Đá viên', qty, price, amount: qty * price, status: cStatus, method: document.getElementById('cMethod').value });
+    recalcClosingCashForDate(cDate, false);
+    saveDb();
+    closeModal();
+    renderAll();
+  }
+  function renderCash() {
+    const pendingIceItems = db.cash.filter(x => x.type === 'out' && x.status === 'pending');
+    const pendingIceBags = pendingIceItems.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+    const pendingIceAmt = pendingIceItems.reduce((s, x) => s + Number(x.amount || 0), 0);
+    document.getElementById('kUnpaidOutPill').textContent = pendingIceBags + ' bao / ' + money(pendingIceAmt);
+    document.getElementById('unpaidOutList').innerHTML = pendingIceItems.length
+      ? pendingIceItems.map(x => '<div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>' + esc(x.note) + '</b><div class="small muted">' + esc(x.date) + ' · ' + x.qty + ' bao</div></div><div><b class="money red">-' + money(x.amount) + '</b><div class="actions" style="margin-top:4px"><button type="button" class="btn greenbtn" data-action="toggleCashPaid" data-id="' + esc(x.id) + '">✓ Đã trả</button><button type="button" class="btn danger" data-action="deleteCash" data-id="' + esc(x.id) + '">×</button></div></div></div>').join('')
+      : '<div class="empty">Không có nợ đá.</div>';
+    const curMonth = String(document.getElementById('reportDate').value || today()).slice(0, 7);
+    const baseList = db.cash.filter(x => x.type === 'out' && ((x.date && x.date.startsWith(curMonth)) || (x.paidDate && x.paidDate.startsWith(curMonth))));
+    document.getElementById('cashSummaryPill').textContent = 'Tháng ' + curMonth + ': ' + baseList.reduce((s, x) => s + (Number(x.qty) || 0), 0) + ' bao · Tổng ' + money(baseList.reduce((s, x) => s + Number(x.amount || 0), 0));
+  }
+
+  const COCKTAIL_DRINKS = [{ name: 'MOJITO', text: '60ml Bacardi, 25ml syrup, lime, mint, soda.' }];
+  const POOL_GUIDES = [{ name: 'Draining the sump', text: 'Switch off pump -> drain -> rinse -> normal.' }];
+  function renderRecipes() {
+    const sel = document.getElementById('recipeSelect');
+    if (!sel.options.length) sel.innerHTML = COCKTAIL_DRINKS.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
+    const d = COCKTAIL_DRINKS[Number(sel.value) || 0];
+    document.getElementById('recipeDisplay').textContent = d.name + '\n\n' + d.text;
+  }
+  function renderDrain() {
+    const sel = document.getElementById('drainSelect');
+    if (!sel.options.length) sel.innerHTML = POOL_GUIDES.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
+    const d = POOL_GUIDES[Number(sel.value) || 0];
+    document.getElementById('drainDisplay').textContent = d.name + '\n\n' + d.text;
+  }
+  function renderSettings() {
+    document.getElementById('poolPrice').value = db.settings.pool;
+    document.getElementById('bbqPrice').value = db.settings.bbq;
+    document.getElementById('freeQty').value = db.settings.freeQty;
+  }
+
+  function buildExportPayload(onlyDay) {
+    const d = onlyDay ? (document.getElementById('exportDate').value || today()) : today();
+    const matchDate = dt => !onlyDay || String(dt || '') === d;
+    const normalizeAsOf = x => Object.assign({}, x, { paidDate: x.paidDate || '', paidTime: getPaidTime(x) });
+    return Object.assign({}, db, {
+      bills: (db.bills || []).filter(b => matchDate(b.date)),
+      cash: (db.cash || []).map(normalizeAsOf).filter(x => matchDate(x.status === 'paid' ? (x.paidDate || x.date) : x.date)),
+      allCash: (db.cash || []).map(normalizeAsOf),
+      stockIns: (db.stockIns || []).map(normalizeAsOf).filter(x => matchDate(x.status === 'paid' ? (x.paidDate || x.date) : x.date)),
+      date: d,
+      exportVersion: 59
+    });
+  }
+  function exportData(onlyDay) {
+    const d = onlyDay ? (document.getElementById('exportDate').value || today()) : today();
+    const json = JSON.stringify(buildExportPayload(onlyDay), null, 2);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    a.download = (onlyDay ? ('oasis-daily-' + d) : ('oasis-backup-' + today())) + '.json';
+    a.click();
+  }
+  function exportCSV() {
+    const rows = [['date', 'paidDate', 'paidTime', 'type', 'description', 'quantity', 'amount', 'status', 'method']];
+    db.cash.forEach(x => rows.push([x.date, x.paidDate || '', getPaidTime(x), x.type, x.note, x.qty, x.amount, x.status, x.method]));
+    (db.stockIns || []).forEach(x => rows.push([x.date, x.paidDate || '', getPaidTime(x), 'out', formatStockNote(x), x.qty, x.amount, x.status, x.method]));
+    db.bills.forEach(x => rows.push([x.date, x.status === 'paid' ? (x.paidAt ? x.paidAt.slice(0, 10) : x.date) : '', getPaidTime(x), 'sale', x.code, x.people, x.total, x.status, x.method]));
+    const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'oasis-transactions-' + today() + '.csv';
+    a.click();
+  }
+
+  function renderAll() {
+    renderHome();
+    renderBills();
+    renderCash();
+    renderStockIn();
+    renderRecipes();
+    renderDrain();
+    renderSettings();
+  }
+
+  // Event delegation (single source of truth, zero inline onclick failures)
+  document.addEventListener('click', e => {
+    const navBtn = e.target.closest('#nav button[data-tab]');
+    if (navBtn) { showTab(navBtn.dataset.tab); return; }
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const act = btn.dataset.action;
+    if (act === 'setLang') setLang(btn.dataset.lang);
+    else if (act === 'openBill') openBillModal(null, btn.dataset.type || 'pool');
+    else if (act === 'openingCash') onOpeningCashAction();
+    else if (act === 'slideRecent') slideRecent(Number(btn.dataset.dir || 1));
+    else if (act === 'clearBillDate') { document.getElementById('billDateFilter').value = ''; renderBills(); }
+    else if (act === 'editBill') {
+      const b = db.bills.find(x => x.id === btn.dataset.id);
+      if (b && ((paidAmount(b) > 0 || b.status === 'paid') && b.type !== 'staff')) return alert('Bill đã khóa chỉnh sửa.');
+      if (b) openBillModal(b);
+    }
+    else if (act === 'deleteBill') deleteBill(btn.dataset.id);
+    else if (act === 'confirmDeleteBill') confirmDeleteBill(btn.dataset.id);
+    else if (act === 'payBill') payBill(btn.dataset.id);
+    else if (act === 'confirmPay') confirmBillPayment(btn.dataset.id);
+    else if (act === 'closeModal') closeModal();
+    else if (act === 'toggleQuickPay') {
+      const show = btn.dataset.show === '1';
+      document.getElementById('quickPayBox').classList.toggle('hidden', !show);
+      document.getElementById('billMainActions').classList.toggle('hidden', show);
+    }
+    else if (act === 'saveBill') saveBill(btn.dataset.id || '', null);
+    else if (act === 'saveBillPay') saveBill(btn.dataset.id || '', btn.dataset.method || 'cash');
+    else if (act === 'setCat') { activeOrderCat = btn.dataset.cat; renderBillLines(); }
+    else if (act === 'pickMenu') {
+      const m = db.menu.find(x => x.id === btn.dataset.id);
+      if (!m) return;
+      const type = document.getElementById('bType')?.value || 'pool';
+      const people = Math.max(1, Number(document.getElementById('bPeople')?.value) || 1);
+      const freeLimit = type === 'pool' ? people * (Number(db.settings.freeQty) || 0) : (type === 'staff' ? people : 0);
+      if ((type === 'pool' || type === 'staff') && m.free) {
+        const phIdx = currentBillItems.findIndex(it => it._autoFreePlaceholder && it.free);
+        if (phIdx >= 0) { Object.assign(currentBillItems[phIdx], { menuId: m.id, name: m.name, price: m.price, _autoFreePlaceholder: false }); return renderBillLines(); }
+        const usedFree = currentBillItems.filter(i => i.free).reduce((s, i) => s + (Number(i.qty) || 0), 0);
+        if (usedFree < freeLimit) { currentBillItems.push({ menuId: m.id, name: m.name, qty: 1, free: true, price: m.price }); return renderBillLines(); }
+      }
+      const ex = currentBillItems.find(it => it.menuId === m.id && !it.free);
+      if (ex) ex.qty += 1; else currentBillItems.push({ menuId: m.id, name: m.name, qty: 1, free: false, price: m.price });
+      renderBillLines();
+    }
+    else if (act === 'stepQty') {
+      const idx = Number(btn.dataset.idx);
+      const delta = Number(btn.dataset.delta);
+      const it = currentBillItems[idx];
+      if (!it) return;
+      const next = (Number(it.qty) || 1) + delta;
+      if (next <= 0) currentBillItems.splice(idx, 1);
+      else { it._autoFreePlaceholder = false; it.qty = next; }
+      renderBillLines();
+    }
+    else if (act === 'openCash') openCash();
+    else if (act === 'saveCash') saveCash();
+    else if (act === 'toggleCashPaid') {
+      const x = db.cash.find(i => i.id === btn.dataset.id);
+      if (!x) return;
+      const oldDate = x.paidDate || x.date;
+      if (x.status === 'pending') { x.status = 'paid'; x.paidDate = document.getElementById('reportDate').value || today(); x.paidTime = nowTime(); x.paidAt = new Date().toISOString(); }
+      else { x.status = 'pending'; x.paidDate = ''; x.paidTime = ''; x.paidAt = ''; }
+      const newDate = x.paidDate || x.date;
+      if (oldDate) recalcClosingCashForDate(oldDate, false);
+      if (newDate && newDate !== oldDate) recalcClosingCashForDate(newDate, false);
+      saveDb();
+      renderAll();
+    }
+    else if (act === 'deleteCash') {
+      const target = db.cash.find(x => x.id === btn.dataset.id);
+      db.cash = db.cash.filter(x => x.id !== btn.dataset.id);
+      if (target && (target.paidDate || target.date)) recalcClosingCashForDate(target.paidDate || target.date, false);
+      saveDb();
+      renderAll();
+    }
+    else if (act === 'settleAllCash') {
+      const pd = today(), pTime = nowTime(), pAt = new Date().toISOString();
+      db.cash.forEach(x => { if (x.type === 'out' && x.status === 'pending') { x.status = 'paid'; x.paidDate = pd; x.paidTime = pTime; x.paidAt = pAt; } });
+      recalcClosingCashForDate(pd, false);
+      saveDb();
+      renderAll();
+    }
+    else if (act === 'openStockIn') openStockInPurchase();
+    else if (act === 'pickStock') { document.getElementById('siStockItem').value = btn.dataset.name; }
+    else if (act === 'saveStockIn') saveStockInPurchase();
+    else if (act === 'clearStockInMonth') { document.getElementById('stockInMonthFilter').value = ''; renderStockIn(); }
+    else if (act === 'settleStockIn') {
+      const x = (db.stockIns || []).find(i => i.id === btn.dataset.id);
+      if (!x) return;
+      x.status = 'paid'; x.paidDate = document.getElementById('reportDate').value || today(); x.paidTime = nowTime(); x.paidAt = new Date().toISOString();
+      recalcClosingCashForDate(x.paidDate, false);
+      saveDb();
+      renderAll();
+    }
+    else if (act === 'deleteStockIn') {
+      const target = (db.stockIns || []).find(i => i.id === btn.dataset.id);
+      db.stockIns = (db.stockIns || []).filter(i => i.id !== btn.dataset.id);
+      if (target && (target.paidDate || target.date)) recalcClosingCashForDate(target.paidDate || target.date, false);
+      saveDb();
+      renderAll();
+    }
+    else if (act === 'exportDaily') exportData(true);
+    else if (act === 'exportFull') exportData(false);
+    else if (act === 'triggerImport') {
+      const inp = document.getElementById('importBackupInput');
+      inp.value = '';
+      inp.click();
+    }
+    else if (act === 'exportCsv') exportCSV();
+    else if (act === 'saveSettings') {
+      db.settings.pool = Number(document.getElementById('poolPrice').value) || 0;
+      db.settings.bbq = Number(document.getElementById('bbqPrice').value) || 0;
+      db.settings.freeQty = Math.max(0, Number(document.getElementById('freeQty').value) || 0);
+      saveDb();
+      alert('Đã lưu.');
+    }
+    else if (act === 'resetMenu') { db.menu = JSON.parse(JSON.stringify(defaultMenu)); saveDb(); renderSettings(); }
+    else if (act === 'addMenu') {
+      const name = prompt('Tên món:');
+      if (!name) return;
+      db.menu.push({ id: uid(), name, price: Number(prompt('Giá:', '0')) || 0, free: false });
+      saveDb();
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const sel = e.target.closest('.free-slot-select');
+    if (sel) {
+      const idx = Number(sel.dataset.idx);
+      const m = db.menu.find(x => x.id === sel.value);
+      if (m && currentBillItems[idx]) {
+        Object.assign(currentBillItems[idx], { menuId: m.id, name: m.name, price: m.price, _autoFreePlaceholder: false });
+        renderBillLines();
+      }
+    }
+  });
+
+  document.getElementById('openingCashInput').addEventListener('input', e => {
+    const el = e.target;
+    const start = el.selectionStart || 0;
+    const digitsBefore = el.value.slice(0, start).replace(/\D/g, '').length;
+    const formatted = formatDotDigits(el.value);
+    el.value = formatted;
+    if (document.activeElement === el && el.setSelectionRange) {
+      let pos = 0, seen = 0;
+      while (pos < formatted.length && seen < digitsBefore) { if (/\d/.test(formatted[pos])) seen++; pos++; }
+      el.setSelectionRange(pos, pos);
+    }
+  });
+  document.getElementById('reportDate').value = today();
+  document.getElementById('reportDate').addEventListener('change', () => { openingCashEditingDate = null; renderHome(); renderCash(); });
+  document.getElementById('exportDate').value = today();
+  document.getElementById('billDateFilter').addEventListener('change', renderBills);
+  document.getElementById('billFilter').addEventListener('change', renderBills);
+  document.getElementById('stockInMonthFilter').value = today().slice(0, 7);
+  document.getElementById('stockInMonthFilter').addEventListener('change', renderStockIn);
+  document.getElementById('recipeSelect').addEventListener('change', renderRecipes);
+  document.getElementById('drainSelect').addEventListener('change', renderDrain);
+  document.getElementById('importBackupInput').addEventListener('change', e => {
+    const f = e.target?.files?.[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try { db = JSON.parse(r.result); saveDb(); location.reload(); } catch (err) { alert('File lỗi'); }
+    };
+    r.readAsText(f);
+  });
+
   applyStaticLang();
   renderAll();
-}
-function applyStaticLang() {
-  document.getElementById('langVi').classList.toggle('active', lang === 'vi');
-  document.getElementById('langEn').classList.toggle('active', lang === 'en');
-  const ids = [
-    'navHome', 'navBills', 'navCash', 'navStockIn', 'navRecipes', 'navDrain', 'navSettings',
-    'secStockIn', 'subStockIn', 'btnNewStockIn', 'lblReportDate', 'btnNewBillHome',
-    'lblOpeningCash', 'btnSaveOpeningCash', 'lblEndingCash', 'btnSaveClosingCash', 'lblDayOutList',
-    'lblKSales', 'subKSales', 'lblKExpense', 'subKExpense', 'lblKCashIn', 'subKCashIn',
-    'lblKUnpaid', 'subKUnpaid', 'secUnpaidOut', 'secRecent', 'secBills', 'subBills',
-    'btnStaffFreeTab', 'btnNewBillTab', 'optBillAll', 'optBillOpen', 'optBillPaid',
-    'secCash', 'subCash', 'btnNewCash', 'btnAllStockInMonths', 'btnClearBillDate',
-    'secRecipes', 'subRecipes', 'secDrain', 'subDrain', 'secSettings', 'subSettings',
-    'hDataMgmt', 'btnExportJson', 'btnExportFullJson', 'lblImportBackup', 'btnExportCsv',
-    'exportNotice', 'hTicketInfo', 'lblPoolPrice', 'lblBbqPrice', 'lblFreeQty', 'btnSaveSettings',
-    'hMenu', 'subMenu', 'btnAddMenu', 'menuFootnote', 'footerText'
-  ];
-  ids.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t(id); });
-  const ph = lang === 'en' ? 'e.g. 1.000.000' : 'VD: 1.000.000';
-  const openInp = document.getElementById('openingCashInput');
-  const closeInp = document.getElementById('closingCashInput');
-  if (openInp) openInp.placeholder = ph;
-  if (closeInp) closeInp.placeholder = ph;
-  document.getElementById('todayText').textContent = new Date().toLocaleDateString(t('locale'), {
-    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-  });
-}
-
-const money = n => new Intl.NumberFormat('vi-VN').format(Number(n) || 0) + 'đ';
-const today = () => new Date().toLocaleDateString('en-CA');
-const nowTime = () => {
-  const dt = new Date();
-  return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
-};
-function formatTimeHM(v) {
-  if (!v) return '';
-  const s = String(v);
-  if (/^\d{1,2}:\d{2}/.test(s)) return s.slice(0, 5);
-  const dt = new Date(s);
-  if (Number.isNaN(dt.getTime())) return '';
-  return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
-}
-function getPaidTime(item) {
-  if (!item) return '';
-  if (item.paidTime) return String(item.paidTime).slice(0, 5);
-  if (item.paidAt) return formatTimeHM(item.paidAt);
-  if (Array.isArray(item.payments) && item.payments.length) {
-    const last = item.payments[item.payments.length - 1];
-    return formatTimeHM(last.time || last.created || '');
-  }
-  return '';
-}
-const uid = () => Math.random().toString(36).slice(2, 8).toUpperCase();
-function prevIsoDate(isoDate) {
-  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
-  const [y, m, d] = isoDate.split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d));
-  dt.setUTCDate(dt.getUTCDate() - 1);
-  return dt.toISOString().slice(0, 10);
-}
-function formatDMY(isoDate) {
-  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
-  const [y, m, d] = isoDate.split('-');
-  return `${d}/${m}/${y}`;
-}
-function formatDotDigits(val) {
-  const digits = String(val ?? '').replace(/\D/g, '');
-  if (!digits) return '';
-  return String(Number(digits)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-}
-function formatSignedDotMoney(val) {
-  const num = Math.round(Number(val) || 0);
-  return (num < 0 ? '-' : '') + String(Math.abs(num)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-}
-function parseDotMoney(val) {
-  const digits = String(val ?? '').replace(/\D/g, '');
-  return digits ? Number(digits) : NaN;
-}
-function onMoneyInput(el) {
-  const start = el.selectionStart || 0;
-  const digitsBefore = el.value.slice(0, start).replace(/\D/g, '').length;
-  const formatted = formatDotDigits(el.value);
-  el.value = formatted;
-  if (document.activeElement === el && el.setSelectionRange) {
-    let pos = 0, seen = 0;
-    while (pos < formatted.length && seen < digitsBefore) { if (/\d/.test(formatted[pos])) seen++; pos++; }
-    el.setSelectionRange(pos, pos);
-  }
-}
-
-const defaultMenu = [
-  ['Water', 20, true, 'soft'], ['Coke', 30, true, 'soft'], ['Coke Zero', 30, true, 'soft'],
-  ['Tonic', 30, true, 'soft'], ['Soda', 30, true, 'soft'], ['Red Bull', 40, true, 'soft'],
-  ['Black Coffee', 25, true, 'coffee_tea'], ['Milk Coffee', 30, true, 'coffee_tea'], ['White Coffee', 35, true, 'coffee_tea'],
-  ['Coconut Coffee', 40, true, 'coffee_tea'], ['Teas - Ginger/Green/Lemon', 40, true, 'coffee_tea'], ['Lychee/Peach/Strawberry', 40, true, 'coffee_tea'],
-  ['Orange Juice', 40, true, 'juices'], ['Pineapple Juice', 40, true, 'juices'], ['Watermelon Juice', 40, true, 'juices'], ['Coconuts', 40, true, 'juices'],
-  ['Huda', 35, true, 'beer_cider'], ['Heineken 0% Lager', 50, false, 'beer_cider'], ['Somersby Cider Original', 60, false, 'beer_cider'],
-  ['Somersby Cider Blackberry', 60, false, 'beer_cider'], ['Bia 1664 Blanc', 70, false, 'beer_cider'],
-  ['Cointreau', 50, false, 'spirits'], ['Kahlua', 50, false, 'spirits'], ['Jose Cuervo Gold', 60, false, 'spirits'],
-  ['Malibu', 60, false, 'spirits'], ['Gordons Gin', 60, false, 'spirits'], ['Smirnoff', 60, false, 'spirits'],
-  ['Bacardi', 60, false, 'spirits'], ['Johnny Walker Red', 60, false, 'spirits'], ['Jack Daniels', 70, false, 'spirits'], ['Jameson', 70, false, 'spirits'],
-  ['Long Island Ice Tea', 120, false, 'cocktails'], ['Espresso Martini', 120, false, 'cocktails'], ['Mango Martini', 120, false, 'cocktails'],
-  ['Margarita', 120, false, 'cocktails'], ['Pina Colada', 120, false, 'cocktails'], ['Mojito', 120, false, 'cocktails'],
-  ['Mojito (small)', 85, false, 'cocktails'], ['Mojito Orange', 120, false, 'cocktails'], ['Mojito Orange (small)', 85, false, 'cocktails'],
-  ['Mojito Watermelon', 120, false, 'cocktails'], ['Mojito Watermelon (small)', 85, false, 'cocktails'],
-  ['Mojito Pineapple', 120, false, 'cocktails'], ['Mojito Pineapple (small)', 85, false, 'cocktails'],
-  ['Mojito Passion Fruit', 120, false, 'cocktails'], ['Mojito Passion Fruit (small)', 85, false, 'cocktails'],
-  ['Vang Đà Lạt Trắng', 350, false, 'wine'], ['Vang Đà Lạt Đỏ', 350, false, 'wine'], ['Sam Banh 95 Vang Sủi Trắng', 500, false, 'wine'],
-  ['Towel / Khăn tắm (thêm)', 20, false, 'towel']
-].map((x, i) => ({ id: 'm' + i, name: x[0], price: x[1] * 1000, free: x[2], cat: x[3] }));
-
-let __memDb = null;
-function readStore() { try { return localStorage.getItem('oasisManagerV1'); } catch (e) { return __memDb; } }
-function writeStore(v) { __memDb = v; try { localStorage.setItem('oasisManagerV1', v); } catch (e) {} }
-
-let db = load();
-function load() {
-  try {
-    const raw = readStore();
-    const d = raw ? JSON.parse(raw) : null;
-    if (d) {
-      if (!Array.isArray(d.menu) || !d.menu.length) d.menu = JSON.parse(JSON.stringify(defaultMenu));
-      if (!Array.isArray(d.stockIns)) d.stockIns = [];
-      if (!d.openingCash || typeof d.openingCash !== 'object') d.openingCash = {};
-      if (!d.openingCashAuto || typeof d.openingCashAuto !== 'object') d.openingCashAuto = {};
-      if (!d.closingCash || typeof d.closingCash !== 'object') d.closingCash = {};
-      (d.bills || []).forEach(b => {
-        if (b.status === 'voided') {
-          b.status = Number(b.paidAmount || 0) > 0 ? (Number(b.paidAmount) >= Number(b.total || 0) ? 'paid' : 'partial') : 'open';
-        }
-      });
-      return d;
-    }
-  } catch (e) {}
-  return {
-    menu: JSON.parse(JSON.stringify(defaultMenu)),
-    bills: [], cash: [], stockIns: [],
-    openingCash: {}, openingCashAuto: {}, closingCash: {}, counts: {},
-    settings: { pool: 100000, bbq: 100000, freeQty: 1 }
-  };
-}
-function save() { try { writeStore(JSON.stringify(db)); } catch (e) {} }
-
-function tab(name) {
-  document.querySelectorAll('.page').forEach(x => x.classList.add('hidden'));
-  document.getElementById(name).classList.remove('hidden');
-  document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
-  if (name === 'home') renderHome();
-  if (name === 'bills') renderBills();
-  if (name === 'cash') renderCash();
-  if (name === 'stockin') renderStockIn();
-  if (name === 'recipes') renderRecipes();
-  if (name === 'drain') renderDrain();
-  if (name === 'settings') renderSettings();
-}
-document.getElementById('nav').addEventListener('click', e => {
-  const b = e.target.closest('button[data-tab]');
-  if (b) tab(b.dataset.tab);
-});
-
-function dayBills(d) { return db.bills.filter(b => b.date === d && b.status !== 'voided'); }
-function paidAmount(b) {
-  return Array.isArray(b.payments)
-    ? b.payments.reduce((s, p) => s + Number(p.amount || 0), 0)
-    : Number(b.paidAmount ?? (b.status === 'paid' ? b.total : 0));
-}
-function cashSales(d) {
-  return dayBills(d).reduce((s, b) => s + (
-    Array.isArray(b.payments)
-      ? b.payments.filter(p => p.method === 'cash').reduce((a, p) => a + p.amount, 0)
-      : (b.method === 'cash' ? paidAmount(b) : 0)
-  ), 0);
-}
-
-let openingCashEditingDate = null;
-function calcDayCashFlow(d) {
-  const cashInBills = cashSales(d);
-  const cashInOther = (db.cash || []).filter(x => (x.paidDate || x.date) === d && x.type === 'in' && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + Number(x.amount || 0), 0);
-  const cashOutIce = (db.cash || []).filter(x => (x.paidDate || x.date) === d && x.type === 'out' && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + Number(x.amount || 0), 0);
-  const cashOutStock = (db.stockIns || []).filter(x => (x.paidDate || x.date) === d && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + Number(x.amount || 0), 0);
-  return { cashIn: cashInBills + cashInOther, cashOut: cashOutIce + cashOutStock };
-}
-function syncOpeningCashFromPrevDay(dateKey) {
-  const d = dateKey || today();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > today()) return;
-  const prevD = prevIsoDate(d);
-  if (!prevD || db.closingCash[prevD] === undefined || db.closingCash[prevD] === null) return;
-  const hasManualVal = db.openingCash[d] !== undefined && db.openingCash[d] !== null && !db.openingCashAuto[d];
-  if (hasManualVal) return;
-  const nextAmt = Number(db.closingCash[prevD]) || 0;
-  if (db.openingCash[d] !== nextAmt || !db.openingCashAuto[d]) {
-    db.openingCash[d] = nextAmt;
-    db.openingCashAuto[d] = true;
-    save();
-  }
-}
-function recalcClosingCashForDate(dateKey, shouldSave = true) {
-  const d = dateKey || today();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return 0;
-  syncOpeningCashFromPrevDay(d);
-  const { cashIn, cashOut } = calcDayCashFlow(d);
-  const nextClosing = (Number(db.openingCash?.[d] || 0)) + cashIn - cashOut;
-  if (db.closingCash[d] !== nextClosing) {
-    db.closingCash[d] = nextClosing;
-    if (shouldSave) save();
-  }
-  return nextClosing;
-}
-function isOpeningCashLocked(d) { return openingCashEditingDate !== d; }
-function renderOpeningCashDisplay(dateKey) {
-  const d = dateKey || document.getElementById('reportDate')?.value || today();
-  syncOpeningCashFromPrevDay(d);
-  const amt = Number(db.openingCash[d] || 0);
-  const locked = isOpeningCashLocked(d);
-  const vInp = document.getElementById('openingCashInput');
-  const btn = document.getElementById('btnSaveOpeningCash');
-  if (vInp) { vInp.value = formatSignedDotMoney(amt); vInp.disabled = locked; }
-  if (btn) { btn.textContent = locked ? t('btnEditCash') : t('btnSaveOpeningCash'); btn.classList.toggle('secondary', locked); }
-  document.getElementById('openingCashDisplay').textContent = `${formatDMY(d)} - ${money(amt)}`;
-}
-function onOpeningCashAction() {
-  const d = document.getElementById('reportDate')?.value || today();
-  if (isOpeningCashLocked(d)) {
-    openingCashEditingDate = d;
-    renderOpeningCashDisplay(d);
-    const vInp = document.getElementById('openingCashInput');
-    if (vInp) { vInp.focus(); if (vInp.select) vInp.select(); }
-    return;
-  }
-  saveOpeningCash();
-}
-function saveOpeningCash() {
-  const d = document.getElementById('reportDate')?.value || today();
-  const amt = parseDotMoney(document.getElementById('openingCashInput')?.value);
-  if (!Number.isFinite(amt) || amt < 0) return alert(lang === 'en' ? 'Invalid opening cash.' : 'Số tiền đầu ca không hợp lệ.');
-  db.openingCash[d] = amt;
-  delete db.openingCashAuto[d];
-  openingCashEditingDate = null;
-  recalcClosingCashForDate(d, false);
-  save();
-  renderHome();
-}
-function renderClosingCashDisplay(dateKey) {
-  const d = dateKey || document.getElementById('reportDate')?.value || today();
-  const amt = recalcClosingCashForDate(d, true);
-  const vInp = document.getElementById('closingCashInput');
-  if (vInp) { vInp.value = formatSignedDotMoney(amt); vInp.disabled = true; }
-  document.getElementById('endingCashDisplay').textContent = `${formatDMY(d)} - ${money(amt)}`;
-}
-
-function renderHome() {
-  const d = document.getElementById('reportDate').value || today();
-  renderOpeningCashDisplay(d);
-  renderClosingCashDisplay(d);
-
-  const bs = dayBills(d);
-  const sales = bs.reduce((s, b) => s + paidAmount(b), 0);
-  const unpaid = bs.filter(b => b.status !== 'paid').reduce((s, b) => s + b.total, 0);
-
-  const dayIceList = db.cash.filter(x => (x.paidDate || x.date) === d && x.type === 'out' && x.status === 'paid');
-  const dayStockList = (db.stockIns || []).filter(x => (x.paidDate || x.date) === d && x.status === 'paid');
-  const expIceDay = dayIceList.reduce((s, x) => s + Number(x.amount || 0), 0);
-  const iceBagsDay = dayIceList.reduce((s, x) => s + (Number(x.qty) || 0), 0);
-  const expStockDay = dayStockList.reduce((s, x) => s + Number(x.amount || 0), 0);
-  const expDay = expIceDay + expStockDay;
-  const cin = db.cash.filter(x => (x.paidDate || x.date) === d && x.type === 'in' && x.status === 'paid' && x.method === 'cash').reduce((s, x) => s + x.amount, 0);
-  const totalCashInDay = cashSales(d) + cin;
-
-  document.getElementById('dayOutTotalDisplay').textContent = (expDay > 0 ? '-' : '') + money(expDay);
-  const iceRowHtml = `<div class="out-day-row"><div style="min-width:0;flex:1"><b>${lang === 'en' ? 'Ice (daily total)' : 'Đá (tổng trong ngày)'}</b><div class="small muted">${dayIceList.length ? `${iceBagsDay} ${lang === 'en' ? 'bags' : 'bao'}` : (lang === 'en' ? 'No paid ice today' : 'Chưa có chi đá hôm nay')}</div></div><b class="money red">${expIceDay > 0 ? '-' : ''}${money(expIceDay)}</b></div>`;
-  const stockRowsHtml = dayStockList.length ? dayStockList.map(x => {
-    const pTime = getPaidTime(x);
-    return `<div class="out-day-row"><div style="min-width:0;flex:1"><b>${esc(formatStockName(x.stockName))}</b> <span class="pill ok">+${Number(x.qty)}</span><div class="small muted">${lang === 'en' ? 'Stock in' : 'Hàng nhập'} · ${x.method === 'cash' ? (lang === 'en' ? 'Cash' : 'Tiền mặt') : (lang === 'en' ? 'Transfer' : 'Chuyển khoản')}${pTime ? ' · ' + esc(pTime) : ''}</div></div><b class="money red">-${money(x.amount)}</b></div>`;
-  }).join('') : `<div class="out-day-row"><div style="min-width:0;flex:1"><b>${lang === 'en' ? 'Stock In' : 'Hàng nhập'}</b><div class="small muted">${lang === 'en' ? 'No paid stock-in today' : 'Chưa có chi hàng nhập hôm nay'}</div></div><b class="money red">0đ</b></div>`;
-  document.getElementById('dayOutBreakdown').innerHTML = iceRowHtml + stockRowsHtml;
-
-  document.getElementById('kSales').textContent = money(sales);
-  document.getElementById('kExpense').textContent = money(expDay);
-  document.getElementById('kCashIn').textContent = money(totalCashInDay);
-  document.getElementById('kUnpaid').textContent = money(unpaid);
-
-  const rawRecent = [
-    ...db.cash.map(x => ({ ...x, date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x), label: x.note || '' })),
-    ...(db.stockIns || []).map(x => ({ id: x.id, date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x), type: 'out', amount: x.amount, label: formatStockNote(x) })),
-    ...db.bills.filter(x => x.status !== 'voided').map(x => ({ id: x.id, date: x.date, time: getPaidTime(x), type: 'sale', amount: x.total, label: t('billPrefix') + ' ' + x.code }))
-  ];
-  const seen = new Set();
-  const recent = rawRecent.filter(x => {
-    const k = x.id ? String(x.id) : `${x.date}|${x.type}|${x.label}|${x.amount}`;
-    if (seen.has(k)) return false; seen.add(k); return true;
-  }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-
-  const byDate = new Map();
-  recent.forEach(x => { const dk = String(x.date || today()); if (!byDate.has(dk)) byDate.set(dk, []); byDate.get(dk).push(x); });
-  const dayGroups = Array.from(byDate.entries()).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14);
-  window._recentCount = dayGroups.length;
-  const recentEl = document.getElementById('recent');
-  recentEl.innerHTML = dayGroups.length ? `<div class="recent-track" id="recentTrack" onscroll="updateRecentCounter()">${dayGroups.map(([dk, items], idx) => `
-    <div class="recent-slide" data-idx="${idx}">
-      <div class="between"><span class="pill" style="background:var(--navy);color:#fff">${esc(dk)}</span><span class="small muted">${items.length} ${lang === 'en' ? 'entries' : 'mục'}</span></div>
-      <div>${items.map(x => `<div class="between" style="padding:7px 0;border-bottom:1px solid var(--line)"><div style="min-width:0;flex:1"><b style="font-size:13px">${esc(x.label || (lang === 'en' ? 'Transaction' : 'Giao dịch'))}</b><div class="small muted">${x.type === 'in' ? t('txIn') : x.type === 'out' ? t('txOut') : t('txSale')}${x.time ? ' · ' + esc(x.time) : ''}</div></div><b class="money ${x.type === 'out' ? 'red' : 'green'}">${x.type === 'out' ? '-' : '+'}${money(x.amount)}</b></div>`).join('')}</div>
-    </div>`).join('')}</div>` : `<div class="card empty">${t('noTx')}</div>`;
-  updateRecentCounter();
-}
-
-function updateRecentCounter() {
-  const total = window._recentCount || 0;
-  const counter = document.getElementById('recentCounter');
-  const prevBtn = document.getElementById('recentPrev');
-  const nextBtn = document.getElementById('recentNext');
-  const track = document.getElementById('recentTrack');
-  if (!counter) return;
-  if (!total || !track) { counter.textContent = '0 / 0'; if (prevBtn) prevBtn.disabled = true; if (nextBtn) nextBtn.disabled = true; return; }
-  const firstSlide = track.querySelector('.recent-slide');
-  const step = firstSlide ? (firstSlide.offsetWidth + 10) : 280;
-  let idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / step) + 1));
-  if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) idx = total;
-  counter.textContent = `${idx} / ${total}`;
-  if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
-  if (nextBtn) nextBtn.disabled = (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8);
-}
-function slideRecent(dir) {
-  const track = document.getElementById('recentTrack');
-  if (!track) return;
-  const firstSlide = track.querySelector('.recent-slide');
-  track.scrollBy({ left: dir * ((firstSlide ? firstSlide.offsetWidth : 270) + 10), behavior: 'smooth' });
-  setTimeout(updateRecentCounter, 260);
-}
-
-document.getElementById('reportDate').value = today();
-document.getElementById('reportDate').addEventListener('change', () => { openingCashEditingDate = null; renderHome(); renderCash(); });
-const exportDateInput = document.getElementById('exportDate');
-if (exportDateInput) exportDateInput.value = today();
-
-function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-function clearBillDateFilter() { document.getElementById('billDateFilter').value = ''; renderBills(); }
-
-function renderBills() {
-  const d = document.getElementById('billDateFilter')?.value || '';
-  const f = document.getElementById('billFilter').value;
-  const arr = [...db.bills].sort((a, b) => (b.created || '').localeCompare(a.created || '')).filter(b => (f === 'all' || (f === 'open' ? ['open', 'partial'].includes(b.status) : b.status === 'paid')) && (!d || b.date === d));
-  const totalForDate = d ? db.bills.filter(b => b.date === d).length : db.bills.length;
-  document.getElementById('billDayCount').textContent = d ? `${d}: ${totalForDate} bill (${arr.length})` : `${totalForDate} bill (${arr.length})`;
-  document.getElementById('billList').innerHTML = arr.length ? arr.map(b => {
-    const hasPayment = paidAmount(b) > 0;
-    const editable = !hasPayment && b.status !== 'paid';
-    const typeLbl = b.type === 'pool' ? t('poolPass') : b.type === 'bbq' ? t('bbqPass') : b.type === 'staff' ? t('staffFree') : t('drinksOther');
-    const stLbl = (b.type === 'staff' && Number(b.total || 0) === 0) ? '0đ' : (b.status === 'paid' ? t('paid') : hasPayment ? t('partial') : t('open'));
-    const pTime = getPaidTime(b);
-    const timeInfo = (b.status === 'paid' || hasPayment) && pTime ? ` · ${lang === 'en' ? 'Paid' : 'Thanh toán'}: ${esc(pTime)}` : '';
-    return `<article class="bill"><div class="between"><div><h3>${esc(b.code)} ${b.customer ? '· ' + esc(b.customer) : ''}</h3><div class="small muted">${b.date} · ${typeLbl}${timeInfo}</div></div><span class="pill ${b.status === 'paid' ? 'ok' : 'warn'}">${stLbl}</span></div><div class="items">${(b.items || []).map(i => `${esc(i.name)} × ${i.qty}${i.free ? ' (' + t('freeTag') + ')' : ''}`).join(' · ')}</div><div class="between"><span class="billtotal">${money(b.total)}${hasPayment && paidAmount(b) < b.total ? ` <small class="small amber">· ${t('remain')} ${money(b.total - paidAmount(b))}</small>` : ''}</span><div class="actions">${editable ? `<button class="btn secondary" onclick="editBill('${b.id}')">${t('editBtn')}</button>` : `<span class="small muted">${t('lockedMsg')}</span>`}<button class="btn danger" onclick="deleteBill('${b.id}')">${t('delBtn')}</button>${b.status !== 'paid' ? `<button class="btn greenbtn" onclick="payBill('${b.id}')">${t('collectBtn')} ${money(b.total - paidAmount(b))}</button>` : ''}</div></div></article>`;
-  }).join('') : `<div class="card empty" style="grid-column:1/-1">${t('noBill')}</div>`;
-}
-
-function deleteBill(id) {
-  const b = db.bills.find(x => x.id === id); if (!b) return;
-  document.getElementById('modalRoot').innerHTML = `<div class="modalback"><div class="modal"><h2>${lang === 'en' ? 'Confirm deletion' : 'Xác nhận xóa bill'}</h2><div class="notice">${esc(b.code)}</div><div class="actions" style="justify-content:flex-end"><button class="btn secondary" onclick="closeModal()">${lang === 'en' ? 'Keep' : 'Giữ lại'}</button><button class="btn danger" onclick="confirmDeleteBill('${b.id}')">${lang === 'en' ? 'Delete' : 'Xóa'}</button></div></div></div>`;
-}
-function confirmDeleteBill(id) {
-  const i = db.bills.findIndex(x => x.id === id); if (i < 0) return closeModal();
-  const bDate = db.bills[i].date; db.bills.splice(i, 1);
-  if (bDate) recalcClosingCashForDate(bDate, false);
-  save(); closeModal(); renderAll();
-}
-function openBill(defaultType = 'pool') { billModal(null, defaultType); }
-function editBill(id) {
-  const b = db.bills.find(x => x.id === id); if (!b) return;
-  if ((paidAmount(b) > 0 || b.status === 'paid') && b.type !== 'staff') return alert('Bill đã khóa chỉnh sửa.');
-  billModal(b);
-}
-function billModal(existing, defaultType = 'pool') {
-  const b = existing ? JSON.parse(JSON.stringify(existing)) : null;
-  const type = b ? b.type : (defaultType || 'pool');
-  const repDate = document.getElementById('reportDate')?.value || today();
-  document.getElementById('modalRoot').innerHTML = `<div class="modalback" id="modalBack"><div class="modal"><div class="between"><h2>${b ? esc(b.code) : (lang === 'en' ? 'Create new bill' : 'Tạo bill mới')}</h2><button class="btn secondary" onclick="closeModal()">✕</button></div><div class="formgrid"><div class="field"><label>${lang === 'en' ? 'Type' : 'Loại'}</label><select id="bType" ${b ? 'disabled' : ''}><option value="pool" ${type === 'pool' ? 'selected' : ''}>Pool Pass</option><option value="bbq" ${type === 'bbq' ? 'selected' : ''}>BBQ Pass</option><option value="staff" ${type === 'staff' ? 'selected' : ''}>${t('staffFree')}</option><option value="other" ${type === 'other' ? 'selected' : ''}>${t('drinksOther')}</option></select></div><div class="field"><label>${lang === 'en' ? 'People' : 'Số người'}</label><input id="bPeople" type="number" min="1" value="${b ? b.people : 1}" ${b ? 'disabled' : ''}></div><div class="field"><label>${lang === 'en' ? 'Guest / note' : 'Tên khách'}</label><input id="bCustomer" value="${esc(b?.customer || '')}"></div><div class="field"><label>${lang === 'en' ? 'Date' : 'Ngày'}</label><input id="bDate" type="date" value="${b?.date || repDate}" ${b ? 'disabled' : ''}></div></div><div id="billLines"></div><div class="between" style="margin-top:14px"><b>${lang === 'en' ? 'Total' : 'Tổng bill'}</b><div class="billtotal" id="billTotal">0đ</div></div><div id="quickPayBox" class="hidden" style="margin-top:12px;padding:12px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px"><div class="actions" style="justify-content:flex-end"><button type="button" class="btn secondary" onclick="toggleQuickPayBox(false)">${lang === 'en' ? 'Back' : 'Quay lại'}</button><button type="button" class="btn greenbtn" onclick="saveBillAndPay('${b?.id || ''}','cash')">💵 ${lang === 'en' ? 'Cash' : 'Tiền mặt'}</button><button type="button" class="btn" onclick="saveBillAndPay('${b?.id || ''}','transfer')">🏦 ${lang === 'en' ? 'Transfer' : 'Chuyển khoản'}</button></div></div><div id="billMainActions" class="actions" style="justify-content:flex-end;margin-top:15px"><button type="button" class="btn secondary" onclick="closeModal()">${lang === 'en' ? 'Cancel' : 'Hủy'}</button><button type="button" class="btn" onclick="saveBill('${b?.id || ''}')">${lang === 'en' ? 'Save bill' : 'Lưu bill'}</button><button type="button" class="btn greenbtn ${type === 'staff' ? 'hidden' : ''}" id="btnPayNowMain" onclick="toggleQuickPayBox(true)">✓ ${lang === 'en' ? 'Pay now' : 'Thanh toán luôn'}</button></div></div></div>`;
-  window.currentBillItems = b ? b.items : [];
-  window.currentBillExisting = b;
-  if (!b && (type === 'pool' || type === 'staff')) syncPoolFreeItems(Math.max(1, Number(document.getElementById('bPeople').value) || 1));
-  renderBillLines();
-  document.getElementById('bType').addEventListener('change', () => {
-    if (b) return;
-    window.currentBillItems = [];
-    const curT = document.getElementById('bType').value;
-    document.getElementById('btnPayNowMain').classList.toggle('hidden', curT === 'staff');
-    if (curT === 'pool' || curT === 'staff') syncPoolFreeItems(Math.max(1, Number(document.getElementById('bPeople').value) || 1));
-    renderBillLines();
-  });
-  document.getElementById('bPeople').addEventListener('input', () => {
-    const curT = document.getElementById('bType').value;
-    if (!b && (curT === 'pool' || curT === 'staff')) syncPoolFreeItems(Math.max(1, Number(document.getElementById('bPeople').value) || 1));
-    renderBillLines();
-  });
-}
-
-const MENU_CATS = [
-  { key: 'soft', vi: 'SOFT DRINKS*' }, { key: 'coffee_tea', vi: 'COFFEE & TEA*' }, { key: 'juices', vi: 'JUICES*' },
-  { key: 'beer_cider', vi: 'BEER/CIDER' }, { key: 'spirits', vi: 'SPIRITS' }, { key: 'cocktails', vi: 'COCKTAILS' },
-  { key: 'wine', vi: 'WINE' }, { key: 'all', vi: 'Tất cả' }
-];
-function getMenuCategory(m) { return m?.cat || 'soft'; }
-window.activeOrderCat = 'soft';
-function setOrderCat(k) { window.activeOrderCat = k; renderBillLines(); }
-function getDefaultFreeDrink() { return db.menu.find(m => m.free && String(m.name).toLowerCase().includes('huda')) || db.menu.find(m => m.free) || db.menu[0]; }
-function changeFreeSlotDrink(n, menuId) { const m = db.menu.find(x => x.id === menuId); if (!m || !window.currentBillItems[n]) return; Object.assign(window.currentBillItems[n], { menuId: m.id, name: m.name, price: m.price, _autoFreePlaceholder: false }); renderBillLines(); }
-function quickPickMenu(menuId) {
-  const m = db.menu.find(x => x.id === menuId); if (!m) return;
-  const type = document.getElementById('bType')?.value || 'pool';
-  const people = Math.max(1, Number(document.getElementById('bPeople')?.value) || 1);
-  const freeLimit = type === 'pool' ? people * (Number(db.settings.freeQty) || 0) : (type === 'staff' ? people : 0);
-  if ((type === 'pool' || type === 'staff') && m.free) {
-    const phIdx = window.currentBillItems.findIndex(it => it._autoFreePlaceholder && it.free);
-    if (phIdx >= 0) { Object.assign(window.currentBillItems[phIdx], { menuId: m.id, name: m.name, price: m.price, _autoFreePlaceholder: false }); return renderBillLines(); }
-    const usedFree = window.currentBillItems.filter(i => i.free).reduce((s, i) => s + (Number(i.qty) || 0), 0);
-    if (usedFree < freeLimit) { window.currentBillItems.push({ menuId: m.id, name: m.name, qty: 1, free: true, price: m.price }); return renderBillLines(); }
-  }
-  const ex = window.currentBillItems.find(it => it.menuId === m.id && !it.free);
-  if (ex) ex.qty += 1; else window.currentBillItems.push({ menuId: m.id, name: m.name, qty: 1, free: false, price: m.price });
-  renderBillLines();
-}
-function syncPoolFreeItems(peopleCount) {
-  const curType = document.getElementById('bType')?.value || 'pool';
-  const targetFree = Math.max(0, peopleCount * (curType === 'staff' ? 1 : Math.max(0, Number(db.settings.freeQty) || 0)));
-  const pick = getDefaultFreeDrink(); if (!pick) return;
-  window.currentBillItems = window.currentBillItems.filter(i => !i._autoFreePlaceholder);
-  let curFree = window.currentBillItems.filter(i => i.free).reduce((s, i) => s + (Number(i.qty) || 0), 0);
-  while (curFree < targetFree) { window.currentBillItems.unshift({ menuId: pick.id, name: pick.name, qty: 1, free: true, price: pick.price, _autoFreePlaceholder: true }); curFree++; }
-}
-function renderBillLines() {
-  const b = window.currentBillExisting;
-  const type = document.getElementById('bType').value;
-  const people = Number(document.getElementById('bPeople').value) || 1;
-  const curCat = window.activeOrderCat || 'soft';
-  const list = curCat === 'all' ? db.menu : db.menu.filter(m => getMenuCategory(m) === curCat);
-  const starDrinks = db.menu.filter(m => Boolean(m.free));
-  let freeSlotIdx = 0;
-  const rows = window.currentBillItems.map((it, n) => {
-    if (String(it.menuId || '').startsWith('pass-')) return `<div class="selected-row"><div class="selected-info"><div class="selected-name">${esc(it.name)}</div><div class="selected-sub">${money(it.price)} × ${it.qty}</div></div><span class="pill">×${it.qty}</span></div>`;
-    if (it.free && (type === 'pool' || type === 'staff')) {
-      freeSlotIdx++;
-      return `<div class="selected-row" style="background:#f4fbf7"><div class="selected-info"><span class="pill ok">Free #${freeSlotIdx}</span><select onchange="changeFreeSlotDrink(${n},this.value)" style="width:100%;margin-top:4px;padding:6px">${starDrinks.map(m => `<option value="${m.id}" ${m.id === it.menuId ? 'selected' : ''}>${esc(m.name)} *</option>`).join('')}</select></div><button type="button" class="qty-btn minus" onclick="stepLineQty(${n},-1)">×</button></div>`;
-    }
-    return `<div class="selected-row"><div class="selected-info"><div class="selected-name">${esc(it.name)}</div><div class="selected-sub">${money(it.price)}</div></div><div class="qty-stepper"><button type="button" class="qty-btn minus" onclick="stepLineQty(${n},-1)">−</button><span class="qty-val">${it.qty}</span><button type="button" class="qty-btn" onclick="stepLineQty(${n},1)">+</button></div></div>`;
-  }).join('');
-  document.getElementById('billLines').innerHTML = `<div class="cat-chips">${MENU_CATS.map(c => `<button type="button" class="cat-chip ${curCat === c.key ? 'active' : ''}" onclick="setOrderCat('${c.key}')">${c.vi}</button>`).join('')}</div><div class="quick-menu-grid">${list.map(m => `<button type="button" class="quick-drink-btn" onclick="quickPickMenu('${m.id}')"><span class="qname">${esc(m.name)}${m.free ? ' *' : ''}</span><span class="qprice">${money(m.price)}</span></button>`).join('')}</div>${rows}`;
-  const passExtra = (!b && (type === 'pool' || type === 'bbq')) ? ((type === 'pool' ? Number(db.settings.pool || 0) : Number(db.settings.bbq || 0)) * people) : 0;
-  document.getElementById('billTotal').textContent = money(passExtra + window.currentBillItems.reduce((s, i) => s + (i.free ? 0 : i.price * i.qty), 0));
-}
-function stepLineQty(n, delta) {
-  const it = window.currentBillItems[n]; if (!it) return;
-  const next = (Number(it.qty) || 1) + delta;
-  if (next <= 0) window.currentBillItems.splice(n, 1); else { it._autoFreePlaceholder = false; it.qty = next; }
-  renderBillLines();
-}
-function toggleQuickPayBox(show) {
-  document.getElementById('quickPayBox').classList.toggle('hidden', !show);
-  document.getElementById('billMainActions').classList.toggle('hidden', show);
-}
-function saveBillAndPay(id, method) { saveBill(id, method || 'cash'); }
-function saveBill(id, payMethod = null) {
-  let b = id ? db.bills.find(x => x.id === id) : null;
-  const type = b ? b.type : document.getElementById('bType').value;
-  const people = b ? b.people : Math.max(1, Number(document.getElementById('bPeople').value) || 1);
-  const items = window.currentBillItems.map(({ _autoFreePlaceholder, ...rest }) => rest);
-  let total = items.reduce((s, i) => s + (i.free ? 0 : i.price * i.qty), 0);
-  if (b) { b.items = items; b.total = total; b.customer = document.getElementById('bCustomer').value; }
-  else {
-    b = { id: uid(), code: 'OAS-' + String(db.bills.length + 1).padStart(4, '0'), paidAmount: 0, payments: [], date: document.getElementById('bDate').value, type, people, customer: document.getElementById('bCustomer').value, items, total, status: 'open', method: 'cash', created: new Date().toISOString() };
-    if (type === 'pool' || type === 'bbq') {
-      const price = type === 'pool' ? db.settings.pool : db.settings.bbq;
-      b.items.unshift({ menuId: 'pass-' + type, name: type === 'pool' ? 'Pool Pass' : 'BBQ Pass', qty: people, price, free: false });
-      b.total += price * people;
-    }
-    db.bills.push(b);
-  }
-  if (b.type === 'staff' && b.total === 0) {
-    b.status = 'paid'; b.paidTime = b.paidTime || nowTime(); b.paidAt = b.paidAt || new Date().toISOString();
-  } else if (payMethod) {
-    const pTime = nowTime();
-    b.payments = [{ amount: b.total, method: payMethod, date: b.date || today(), time: pTime, created: new Date().toISOString() }];
-    b.paidAmount = b.total; b.status = 'paid'; b.method = payMethod; b.paidTime = pTime; b.paidAt = new Date().toISOString();
-  }
-  if (b.date) recalcClosingCashForDate(b.date, false);
-  save(); closeModal(); renderAll();
-}
-function payBill(id) {
-  const b = db.bills.find(x => x.id === id); if (!b) return;
-  const due = Math.max(0, Number(b.total || 0) - paidAmount(b));
-  document.getElementById('modalRoot').innerHTML = `<div class="modalback"><div class="modal"><div class="between"><h2>${esc(b.code)}</h2><button class="btn secondary" onclick="closeModal()">✕</button></div><div class="field"><label>${lang === 'en' ? 'Amount' : 'Số tiền'}</label><input id="payAmount" type="number" value="${due}"></div><div class="field"><label>${lang === 'en' ? 'Method' : 'Phương thức'}</label><select id="payMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div><div class="actions" style="justify-content:flex-end"><button class="btn greenbtn" onclick="confirmBillPayment('${b.id}')">Xác nhận thu</button></div></div></div>`;
-}
-function confirmBillPayment(id) {
-  const b = db.bills.find(x => x.id === id); if (!b) return;
-  const amount = Number(document.getElementById('payAmount').value);
-  const method = document.getElementById('payMethod').value;
-  const pTime = nowTime();
-  if (!Array.isArray(b.payments)) b.payments = [];
-  b.payments.push({ amount, method, date: today(), time: pTime, created: new Date().toISOString() });
-  b.paidAmount = paidAmount(b);
-  b.status = b.paidAmount >= Number(b.total || 0) ? 'paid' : 'partial';
-  b.method = method; b.paidTime = pTime; b.paidAt = new Date().toISOString();
-  if (b.date) recalcClosingCashForDate(b.date, false);
-  save(); closeModal(); renderAll();
-}
-function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
-
-function clearStockInMonthFilter() { document.getElementById('stockInMonthFilter').value = ''; renderStockIn(); }
-function renderStockIn() {
-  const m = document.getElementById('stockInMonthFilter')?.value || '';
-  const arr = [...(db.stockIns || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).filter(x => !m || (x.date && x.date.startsWith(m)) || (x.paidDate && x.paidDate.startsWith(m)));
-  const totalAmt = arr.reduce((s, x) => s + Number(x.amount || 0), 0);
-  const paidSum = arr.filter(x => x.status === 'paid').reduce((s, x) => s + Number(x.amount || 0), 0);
-  const pendingSum = arr.filter(x => x.status === 'pending').reduce((s, x) => s + Number(x.amount || 0), 0);
-  document.getElementById('stockInSummaryPill').textContent = `${m || 'Tất cả'}: ${arr.length} phiếu · ${money(totalAmt)} (Đã trả: ${money(paidSum)} · Nợ: ${money(pendingSum)})`;
-  document.getElementById('stockInRows').innerHTML = arr.length ? arr.map(x => {
-    const isPaid = x.status === 'paid';
-    const pTime = getPaidTime(x);
-    return `<div class="ice-card ${isPaid ? 'is-paid' : 'is-pending'}"><div class="ice-card-main"><div class="ice-card-title"><span class="pill ${isPaid ? 'ok' : 'warn'}">${isPaid ? 'Đã trả' : 'Chưa trả'}</span><b>${esc(formatStockName(x.stockName))}</b> <span class="pill ok">+${Number(x.qty)}</span></div><div class="ice-card-sub">Ngày: <b>${esc(x.date)}</b>${isPaid ? ` · Trả: ${esc(x.paidDate || x.date)}${pTime ? ' ' + esc(pTime) : ''}` : ''} · ${x.method === 'cash' ? 'Tiền mặt' : 'Chuyển khoản'}</div></div><div class="ice-card-side"><b class="money red">-${money(x.amount)}</b><div class="actions">${!isPaid ? `<button class="btn greenbtn" onclick="settleStockIn('${x.id}')">✓ Đã trả</button>` : ''}<button class="btn danger" onclick="deleteStockIn('${x.id}')">Xóa</button></div></div></div>`;
-  }).join('') : `<div class="card empty">Chưa có phiếu hàng nhập.</div>`;
-}
-function settleStockIn(id) {
-  const x = (db.stockIns || []).find(i => i.id === id); if (!x) return;
-  x.status = 'paid'; x.paidDate = document.getElementById('reportDate')?.value || today(); x.paidTime = nowTime(); x.paidAt = new Date().toISOString();
-  recalcClosingCashForDate(x.paidDate, false); save(); renderAll();
-}
-function deleteStockIn(id) {
-  const target = (db.stockIns || []).find(i => i.id === id);
-  db.stockIns = (db.stockIns || []).filter(i => i.id !== id);
-  if (target?.paidDate || target?.date) recalcClosingCashForDate(target.paidDate || target.date, false);
-  save(); renderAll();
-}
-function pickStockSuggestion(name) { document.getElementById('siStockItem').value = name; }
-function openStockInPurchase() {
-  document.getElementById('modalRoot').innerHTML = `<div class="modalback"><div class="modal"><div class="between"><h2>Ghi hàng nhập kho</h2><button class="btn secondary" onclick="closeModal()">✕</button></div><div class="formgrid"><div class="field"><label>Ngày</label><input type="date" id="siDate" value="${today()}"></div><div class="field"><label>Tên hàng</label><input id="siStockItem"></div></div><div class="stock-suggest-chips">${STOCK_ITEMS.map(it => `<button type="button" class="stock-suggest-btn" onclick="pickStockSuggestion('${esc(lang === 'en' ? it.en : it.vi)}')">${esc(lang === 'en' ? it.en : it.vi)}</button>`).join('')}</div><div class="formgrid"><div class="field"><label>Số lượng</label><input type="number" id="siQty" value="1"></div><div class="field"><label>Tổng tiền</label><input type="number" id="siAmount"></div><div class="field"><label>Trạng thái</label><select id="siStatus"><option value="paid">Đã thanh toán</option><option value="pending">Chưa thanh toán</option></select></div><div class="field"><label>Phương thức</label><select id="siMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div></div><div class="actions" style="justify-content:flex-end"><button class="btn greenbtn" onclick="saveStockInPurchase()">Lưu</button></div></div></div>`;
-}
-function saveStockInPurchase() {
-  const date = document.getElementById('siDate').value || today();
-  const stockName = document.getElementById('siStockItem').value.trim();
-  const qty = Number(document.getElementById('siQty').value) || 0;
-  const amount = Number(document.getElementById('siAmount').value) || 0;
-  const status = document.getElementById('siStatus').value;
-  const method = document.getElementById('siMethod').value;
-  if (!stockName || qty <= 0 || amount <= 0) return alert('Nhập đủ thông tin hợp lệ.');
-  const pTime = status === 'paid' ? nowTime() : '';
-  db.stockIns.push({ id: uid(), date, paidDate: status === 'paid' ? date : '', paidTime: pTime, paidAt: status === 'paid' ? new Date().toISOString() : '', stockName, qty, price: Math.round(amount / qty), amount, status, method, note: `Nhập hàng: ${qty} ${stockName}`, stockAdd: { name: stockName, qty } });
-  recalcClosingCashForDate(date, false); save(); closeModal(); renderAll();
-}
-
-function openCash() {
-  document.getElementById('modalRoot').innerHTML = `<div class="modalback"><div class="modal"><div class="between"><h2>Ghi lần giao đá</h2><button class="btn secondary" onclick="closeModal()">✕</button></div><div class="formgrid"><div class="field"><label>Ngày</label><input type="date" id="cDate" value="${today()}"></div><div class="field"><label>Ghi chú</label><input id="cNote" value="Đá viên"></div><div class="field"><label>Số bao</label><input id="cQty" type="number" value="1"></div><div class="field"><label>Đơn giá</label><input id="cPrice" type="number" value="25000"></div><div class="field"><label>Trạng thái</label><select id="cStatus"><option value="pending">Chưa thanh toán</option><option value="paid">Đã thanh toán</option></select></div><div class="field"><label>Phương thức</label><select id="cMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div></div><div class="actions" style="justify-content:flex-end"><button class="btn" onclick="saveCash()">Lưu</button></div></div></div>`;
-}
-function saveCash() {
-  const qty = Math.max(1, Number(document.getElementById('cQty').value) || 1);
-  const price = Number(document.getElementById('cPrice').value) || 0;
-  const cDate = document.getElementById('cDate').value;
-  const cStatus = document.getElementById('cStatus').value;
-  const pTime = cStatus === 'paid' ? nowTime() : '';
-  db.cash.push({ id: uid(), date: cDate, paidDate: cStatus === 'paid' ? cDate : '', paidTime: pTime, paidAt: cStatus === 'paid' ? new Date().toISOString() : '', type: 'out', note: document.getElementById('cNote').value.trim() || 'Đá viên', qty, price, amount: qty * price, status: cStatus, method: document.getElementById('cMethod').value });
-  if (cDate) recalcClosingCashForDate(cDate, false); save(); closeModal(); renderAll();
-}
-function toggleCashPaidQuick(id) {
-  const x = db.cash.find(i => i.id === id); if (!x) return;
-  const oldDate = x.paidDate || x.date;
-  if (x.status === 'pending') { x.status = 'paid'; x.paidDate = document.getElementById('reportDate')?.value || today(); x.paidTime = nowTime(); x.paidAt = new Date().toISOString(); }
-  else { x.status = 'pending'; x.paidDate = ''; x.paidTime = ''; x.paidAt = ''; }
-  const newDate = x.paidDate || x.date;
-  if (oldDate) recalcClosingCashForDate(oldDate, false);
-  if (newDate && newDate !== oldDate) recalcClosingCashForDate(newDate, false);
-  save(); renderAll();
-}
-function renderCash() {
-  const pendingIceItems = db.cash.filter(x => x.type === 'out' && x.status === 'pending');
-  const pendingIceBags = pendingIceItems.reduce((s, x) => s + (Number(x.qty) || 0), 0);
-  const pendingIceAmt = pendingIceItems.reduce((s, x) => s + Number(x.amount || 0), 0);
-  document.getElementById('kUnpaidOutPill').textContent = `${pendingIceBags} bao / ${money(pendingIceAmt)}`;
-  document.getElementById('unpaidOutList').innerHTML = pendingIceItems.length ? pendingIceItems.map(x => `<div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.note)}</b><div class="small muted">${x.date} · ${x.qty} bao</div></div><div><b class="money red">-${money(x.amount)}</b><div class="actions" style="margin-top:4px"><button class="btn greenbtn" onclick="toggleCashPaidQuick('${x.id}')">✓ Đã trả</button><button class="btn danger" onclick="deleteCash('${x.id}')">×</button></div></div></div>`).join('') : `<div class="empty">Không có nợ đá.</div>`;
-  const curMonth = String(document.getElementById('reportDate')?.value || today()).slice(0, 7);
-  const baseList = db.cash.filter(x => x.type === 'out' && ((x.date && x.date.startsWith(curMonth)) || (x.paidDate && x.paidDate.startsWith(curMonth))));
-  document.getElementById('cashSummaryPill').textContent = `Tháng ${curMonth}: ${baseList.reduce((s, x) => s + (Number(x.qty) || 0), 0)} bao · Tổng ${money(baseList.reduce((s, x) => s + Number(x.amount || 0), 0))}`;
-}
-function settleAllPendingCash() {
-  const pd = today(), pTime = nowTime(), pAt = new Date().toISOString();
-  db.cash.forEach(x => { if (x.type === 'out' && x.status === 'pending') { x.status = 'paid'; x.paidDate = pd; x.paidTime = pTime; x.paidAt = pAt; } });
-  recalcClosingCashForDate(pd, false); save(); renderAll();
-}
-function deleteCash(id) {
-  const target = db.cash.find(x => x.id === id);
-  db.cash = db.cash.filter(x => x.id !== id);
-  if (target?.paidDate || target?.date) recalcClosingCashForDate(target.paidDate || target.date, false);
-  save(); renderAll();
-}
-
-const COCKTAIL_DRINKS = [{ name: 'MOJITO', text: '60ml Bacardi, 25ml syrup, lime, mint, soda.' }];
-const POOL_GUIDES = [{ name: 'Draining the sump', text: 'Switch off pump -> drain -> rinse -> normal.' }];
-function renderRecipes() {
-  const sel = document.getElementById('recipeSelect');
-  if (!sel.options.length) sel.innerHTML = COCKTAIL_DRINKS.map((d, i) => `<option value="${i}">${d.name}</option>`).join('');
-  const d = COCKTAIL_DRINKS[Number(sel.value) || 0];
-  document.getElementById('recipeDisplay').textContent = d.name + '\n\n' + d.text;
-}
-function renderDrain() {
-  const sel = document.getElementById('drainSelect');
-  if (!sel.options.length) sel.innerHTML = POOL_GUIDES.map((d, i) => `<option value="${i}">${d.name}</option>`).join('');
-  const d = POOL_GUIDES[Number(sel.value) || 0];
-  document.getElementById('drainDisplay').textContent = d.name + '\n\n' + d.text;
-}
-function renderSettings() {
-  document.getElementById('poolPrice').value = db.settings.pool;
-  document.getElementById('bbqPrice').value = db.settings.bbq;
-  document.getElementById('freeQty').value = db.settings.freeQty;
-}
-function saveSettings() {
-  db.settings.pool = Number(document.getElementById('poolPrice').value) || 0;
-  db.settings.bbq = Number(document.getElementById('bbqPrice').value) || 0;
-  db.settings.freeQty = Math.max(0, Number(document.getElementById('freeQty').value) || 0);
-  save(); alert('Đã lưu.');
-}
-function resetMenuToDefault() { db.menu = JSON.parse(JSON.stringify(defaultMenu)); save(); renderSettings(); }
-function addMenuItem() { const name = prompt('Tên món:'); if (!name) return; db.menu.push({ id: uid(), name, price: Number(prompt('Giá:', '0')) || 0, free: false }); save(); }
-
-function buildExportPayload(onlyDay = true) {
-  const d = onlyDay ? (document.getElementById('exportDate')?.value || today()) : today();
-  const matchDate = dt => !onlyDay || String(dt || '') === d;
-  const normalizeAsOf = x => ({ ...x, paidDate: x.paidDate || '', paidTime: getPaidTime(x) });
-  return {
-    ...db,
-    bills: (db.bills || []).filter(b => matchDate(b.date)),
-    cash: (db.cash || []).map(normalizeAsOf).filter(x => matchDate(x.status === 'paid' ? (x.paidDate || x.date) : x.date)),
-    allCash: (db.cash || []).map(normalizeAsOf),
-    stockIns: (db.stockIns || []).map(normalizeAsOf).filter(x => matchDate(x.status === 'paid' ? (x.paidDate || x.date) : x.date)),
-    date: d,
-    exportVersion: 59
-  };
-}
-async function exportData(onlyDay = true) {
-  const d = onlyDay ? (document.getElementById('exportDate')?.value || today()) : today();
-  const json = JSON.stringify(buildExportPayload(onlyDay), null, 2);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-  a.download = (onlyDay ? `oasis-daily-${d}` : `oasis-backup-${today()}`) + '.json';
-  a.click();
-}
-function triggerImportBackup() { const inp = document.getElementById('importBackupInput'); inp.value = ''; inp.click(); }
-function importData(e) {
-  const f = e?.target?.files?.[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { try { db = JSON.parse(r.result); save(); location.reload(); } catch (err) { alert('File lỗi'); } };
-  r.readAsText(f);
-}
-function exportCSV() {
-  const rows = [['date', 'paidDate', 'paidTime', 'type', 'description', 'quantity', 'amount', 'status', 'method']];
-  db.cash.forEach(x => rows.push([x.date, x.paidDate || '', getPaidTime(x), x.type, x.note, x.qty, x.amount, x.status, x.method]));
-  (db.stockIns || []).forEach(x => rows.push([x.date, x.paidDate || '', getPaidTime(x), 'out', formatStockNote(x), x.qty, x.amount, x.status, x.method]));
-  db.bills.forEach(x => rows.push([x.date, x.status === 'paid' ? (x.paidAt ? x.paidAt.slice(0, 10) : x.date) : '', getPaidTime(x), 'sale', x.code, x.people, x.total, x.status, x.method]));
-  const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `oasis-transactions-${today()}.csv`;
-  a.click();
-}
-
-function renderAll() { renderHome(); renderBills(); renderCash(); renderStockIn(); renderRecipes(); renderDrain(); renderSettings(); }
-const stockInMonthInput = document.getElementById('stockInMonthFilter');
-if (stockInMonthInput) stockInMonthInput.value = today().slice(0, 7);
-applyStaticLang();
-renderAll();
+})();
 </script>
 </body>
 </html>
