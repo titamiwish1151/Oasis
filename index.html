@@ -1,3 +1,37 @@
+Dưới đây là toàn bộ file index.html đã được cập nhật đầy đủ theo các yêu cầu của
+bạn:
+
+Các điểm đã sửa & bổ sung
+
+1.  Sửa triệt để lỗi tràn khung ô ngày/tháng (Sales Bills, Ghi hàng nhập kho,
+    Hàng nhập, Tạo bill):
+      - Chuyển thanh lọc của Sale (#billDateFilter) và Hàng nhập
+        (#stockInMonthFilter) sang CSS Grid minmax(0, 1fr) auto.
+      - Đổi .formgrid trên mobile từ 1fr sang minmax(0, 1fr), thêm min-width: 0;
+        overflow: hidden cho .field và ép input[type=date], input[type=month]
+        không vượt quá khung trên iOS/Android.
+2.  Nút Extra Towel & danh mục đồ uống đồng đều, set cứng:
+      - Bỏ tab TOWEL khỏi thanh danh mục, thêm nút riêng 🧻 Extra Towel: 20.000
+        VND ngay bên dưới cụm danh mục trong modal tạo bill.
+      - Sắp xếp lại 8 danh mục đồng đều thành lưới 4×2 (Tất cả, Soft Drinks*,
+        Coffee & Tea*, Juices*, Beer & Cider, Spirits, Cocktails, Wine), cùng
+        kích thước, không còn bị khuất ngang.
+      - Nâng menuVersion: 62 và đồng bộ lại toàn bộ danh mục món trong loadDb()
+        để các món trong từng danh mục luôn cố định đúng nhóm chuẩn Oasis.
+3.  Bổ sung nội dung đầy đủ cho Công thức (Recipes) & Thoát hồ (Pool Drain):
+      - Recipes: Giữ đủ 15 công thức cũ và bổ sung thêm Mango Martini (đúng theo
+        menu Oasis).
+      - Pool Drain (Thoát hồ): Bổ sung đầy đủ 5 quy trình vận hành hồ (Thoát
+        nước hố thu / Draining the sump, Hạ mực nước hồ / Drain to Waste, Rửa
+        ngược & Rửa xuôi / Backwash & Rinse, Lọc tuần hoàn bình thường, Hút vệ
+        sinh đáy hồ) kèm hướng dẫn song ngữ Anh - Việt.
+4.  Xóa sạch mốc thời gian bill cũ & chỉ lấy giờ khi bấm thanh toán:
+      - Thêm bước chuyển đổi tự động (billTimeResetV1) xóa toàn bộ created,
+        paidTime, paidAt trên các bill cũ đã lưu.
+      - Từ hôm nay, bill mới tạo sẽ không gắn giờ tạo; chỉ khi bấm nút thanh
+        toán (Thanh toán luôn hoặc Thu → Xác nhận thu) hệ thống mới ghi và hiển
+        thị giờ thanh toán.
+
 <!doctype html>
 <html lang="vi">
 <head>
@@ -143,7 +177,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
 .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.field { display: flex; flex-direction: column; gap: 5px; margin: 9px 0; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 5px; margin: 9px 0; min-width: 0; max-width: 100%; overflow: hidden; }
 .field label { font-size: 12px; color: var(--muted); font-weight: 700; }
 .field input, .field select, .field textarea {
   width: 100%;
@@ -153,9 +187,29 @@ button { cursor: pointer; touch-action: manipulation; }
   background: #fff;
   color: var(--text);
   min-width: 0;
+  max-width: 100%;
 }
 .field textarea { min-height: 70px; resize: vertical; }
-.formgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.formgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; width: 100%; }
+.filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  width: 100%;
+  max-width: 100%;
+}
+.filter-bar > * { min-width: 0; max-width: 100%; }
+.filter-bar select {
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--text);
+}
 .ice-card-list { display: flex; flex-direction: column; gap: 6px; }
 .ice-card {
   background: #fff;
@@ -235,6 +289,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .modal {
   background: #fff;
   width: min(650px, 100%);
+  max-width: 100%;
   max-height: 88vh;
   overflow-y: auto;
   overflow-x: hidden;
@@ -258,7 +313,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .footer { padding: 20px 4px; color: var(--muted); font-size: 11px; text-align: center; }
 .right { text-align: right; }
 .money { font-variant-numeric: tabular-nums; }
-.dateinput { max-width: 180px; }
+.dateinput { width: 100%; max-width: 180px; }
 .shift-card {
   margin-top: 12px;
   padding: 13px 14px;
@@ -333,12 +388,12 @@ button { cursor: pointer; touch-action: manipulation; }
 
 @media(max-width:760px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .billlist { grid-template-columns: 1fr; }
+  .billlist { grid-template-columns: minmax(0, 1fr); }
   .wrap { padding: 10px; }
   .card { padding: 12px; }
   .stat .value { font-size: 18px; }
   .top { padding: 11px 12px; }
-  .formgrid { grid-template-columns: 1fr; }
+  .formgrid { grid-template-columns: minmax(0, 1fr); }
   .section { align-items: flex-start; margin: 14px 0 8px; }
   .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .nav button { padding: 9px 8px; font-size: 13px; }
@@ -383,17 +438,45 @@ button { cursor: pointer; touch-action: manipulation; }
   line-height: 1.55;
   color: var(--text);
 }
-.cat-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
+.cat-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0;
+}
 .cat-chip {
   border: 1px solid var(--line);
   background: #f7f8fc;
   color: var(--text);
-  border-radius: 20px;
-  padding: 5px 10px;
-  font-size: 12px;
+  border-radius: 10px;
+  padding: 5px 4px;
+  height: 38px;
+  font-size: 11.5px;
   font-weight: 700;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: break-word;
 }
 .cat-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.extra-towel-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0 0 6px;
+  border: 1px solid #c7d4f6;
+  background: #edf1fb;
+  color: var(--navy);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 750;
+}
+.extra-towel-btn:active { background: #dce6fc; }
 .selected-row {
   display: flex;
   align-items: center;
@@ -515,20 +598,30 @@ button { cursor: pointer; touch-action: manipulation; }
 }
 @media(min-width:761px) { .recent-slide { flex: 0 0 320px; } }
 
-/* Ô ngày: không tràn khung (iOS/Android) */
+/* Ô ngày/tháng: tuyệt đối không tràn khung (iOS/Android) */
 input[type=date], input[type=month] {
   -webkit-appearance: none;
   appearance: none;
-  min-width: 0;
-  max-width: 100%;
+  display: block;
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100% !important;
   height: 42px;
-  line-height: 1.2;
-  text-align: left;
+  padding: 0 10px;
+  border: 1px solid #d9dfeb;
+  border-radius: 9px;
   background: #fff;
+  color: var(--text);
+  line-height: 40px;
+  text-align: left;
+  overflow: hidden;
 }
-input[type=date]::-webkit-date-and-time-value, input[type=month]::-webkit-date-and-time-value { text-align: left; min-height: 1.2em; margin: 0; }
-.field input[type=date] { display: block; width: 100%; }
-input.dateinput { max-width: 180px; }
+input[type=date]::-webkit-date-and-time-value, input[type=month]::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 1.2em;
+  margin: 0;
+}
+input.dateinput { width: 100%; max-width: 180px; }
 
 /* Khung "Tạo bill mới" cố định: không đổi chiều cao khi thêm/bớt món */
 .bill-modal {
@@ -548,22 +641,11 @@ input.dateinput { max-width: 180px; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 10px;
 }
-.bill-form .field { margin: 4px 0; }
+.bill-form .field { margin: 4px 0; min-width: 0; }
 .bill-form .field input, .bill-form .field select { height: 42px; padding: 0 10px; }
 .bill-menu-area { flex: 0 0 auto; }
-.bill-modal .cat-chips {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  height: 38px;
-  margin: 6px 0;
-  align-items: center;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.bill-modal .cat-chips::-webkit-scrollbar { display: none; }
-.bill-modal .cat-chip { flex: 0 0 auto; white-space: nowrap; }
 .bill-modal .quick-menu-grid {
-  height: 172px;
+  height: 150px;
   max-height: none;
   margin: 0 0 6px;
   grid-auto-rows: 52px;
@@ -590,7 +672,7 @@ input.dateinput { max-width: 180px; }
 .bill-total-row { margin-bottom: 8px; }
 .bill-actions { flex-wrap: nowrap; justify-content: flex-end; }
 .bill-actions .btn { flex: 1 1 auto; min-width: 0; padding: 11px 6px; font-size: 13px; white-space: nowrap; }
-@media (max-height: 700px) { .bill-modal .quick-menu-grid { height: 120px; } }
+@media (max-height: 700px) { .bill-modal .quick-menu-grid { height: 108px; } }
 .menu-edit-row {
   display: grid;
   grid-template-columns: minmax(0, 2fr) 110px minmax(0, 1.3fr) auto auto;
@@ -708,10 +790,10 @@ input.dateinput { max-width: 180px; }
    <button type="button" class="btn" id="btnNewBillTab" data-action="openBill" data-type="pool">＋ Tạo bill</button>
   </div>
  </div>
- <div class="row" style="margin-bottom:10px">
-  <input type="date" id="billDateFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px">
+ <div class="filter-bar">
+  <input type="date" id="billDateFilter">
   <button type="button" class="btn secondary" id="btnClearBillDate" data-action="clearBillDate">Xóa ngày</button>
-  <select id="billFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px">
+  <select id="billFilter">
    <option value="open" id="optBillOpen" selected>Chưa thanh toán</option>
    <option value="all" id="optBillAll">Tất cả bill</option>
    <option value="paid" id="optBillPaid">Đã thanh toán</option>
@@ -746,8 +828,8 @@ input.dateinput { max-width: 180px; }
   <div><h2 id="secStockIn">Hàng nhập</h2><div class="small muted" id="subStockIn">Ghi hàng mua về theo từng tháng (tự động cộng kho STORE khi xuất JSON)</div></div>
   <button type="button" class="btn" id="btnNewStockIn" data-action="openStockIn">＋ Ghi hàng nhập</button>
  </div>
- <div class="row" style="margin-bottom:8px">
-   <input type="month" id="stockInMonthFilter" style="padding:9px;border:1px solid var(--line);border-radius:9px">
+ <div class="filter-bar">
+   <input type="month" id="stockInMonthFilter">
    <button type="button" class="btn secondary" id="btnAllStockInMonths" data-action="clearStockInMonth">Tất cả tháng</button>
  </div>
  <div style="margin-bottom:10px">
@@ -790,7 +872,7 @@ input.dateinput { max-width: 180px; }
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none">
    <button type="button" class="btn secondary" id="btnExportCsv" data-action="exportCsv">Xuất giao dịch CSV</button>
   </div>
-  <div class="notice" id="exportNotice">OASIS MANAGEMENT v59: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
+  <div class="notice" id="exportNotice">OASIS MANAGEMENT v60: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
   <h3 id="hTicketInfo">Thông tin vé</h3>
   <div class="formgrid">
@@ -811,7 +893,7 @@ input.dateinput { max-width: 180px; }
  </div>
 </section>
 
-<div class="footer" id="footerText">OASIS MANAGEMENT v59 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
+<div class="footer" id="footerText">OASIS MANAGEMENT v60 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên</div>
 </main>
 <div id="modalRoot"></div>
 
@@ -848,7 +930,7 @@ input.dateinput { max-width: 180px; }
       lblFreeQty: 'Số free drink / Pool Pass', btnSaveSettings: 'Lưu cài đặt', hMenu: 'Menu đồ uống',
       subMenu: 'Giá và món ban đầu được nhập theo ảnh menu Oasis. Có thể chỉnh sửa hoặc thêm món.',
       btnAddMenu: '＋ Thêm món menu', menuFootnote: 'Lưu ý: các nhóm có dấu * trên menu ảnh được đánh dấu đủ điều kiện free drink.',
-      footerText: 'OASIS MANAGEMENT v59 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
+      footerText: 'OASIS MANAGEMENT v60 · Phiên bản offline · Hãy sao lưu dữ liệu thường xuyên',
       locale: 'vi-VN', noTx: 'Chưa có giao dịch.', noBill: 'Chưa có bill phù hợp.',
       txIn: 'IN', txOut: 'OUT', txSale: 'Bán hàng', billPrefix: 'Bill',
       paid: 'Đã thanh toán', partial: 'Đã thu một phần', open: 'Chưa thanh toán', remain: 'Còn',
@@ -882,7 +964,7 @@ input.dateinput { max-width: 180px; }
       lblFreeQty: 'Free drinks / Pool Pass', btnSaveSettings: 'Save settings', hMenu: 'Drink menu',
       subMenu: 'Initial items and prices from Oasis menu.', btnAddMenu: '＋ Add menu item',
       menuFootnote: 'Note: groups marked with * on the menu are free-drink eligible.',
-      footerText: 'OASIS MANAGEMENT v59 · Offline edition · Back up your data regularly',
+      footerText: 'OASIS MANAGEMENT v60 · Offline edition · Back up your data regularly',
       locale: 'en-US', noTx: 'No transactions yet.', noBill: 'No matching bills.',
       txIn: 'IN', txOut: 'OUT', txSale: 'Sales', billPrefix: 'Bill',
       paid: 'Paid', partial: 'Partially paid', open: 'Unpaid', remain: 'Due',
@@ -1005,9 +1087,12 @@ input.dateinput { max-width: 180px; }
       const raw = readStore();
       const d = raw ? JSON.parse(raw) : null;
       if (d && typeof d === 'object') {
-        if (!Array.isArray(d.menu) || !d.menu.length || d.menuVersion !== 60) {
+        let dirty = false;
+        if (!Array.isArray(d.menu) || !d.menu.length || d.menuVersion !== 62) {
           d.menu = JSON.parse(JSON.stringify(defaultMenu));
-          d.menuVersion = 60;
+          d.menuVersion = 62;
+          d.menuCatFix = 2;
+          dirty = true;
         }
         if (!Array.isArray(d.bills)) d.bills = [];
         if (!Array.isArray(d.cash)) d.cash = [];
@@ -1016,13 +1101,25 @@ input.dateinput { max-width: 180px; }
         if (!d.openingCashAuto || typeof d.openingCashAuto !== 'object') d.openingCashAuto = {};
         if (!d.closingCash || typeof d.closingCash !== 'object') d.closingCash = {};
         if (!d.settings || typeof d.settings !== 'object') d.settings = { pool: 100000, bbq: 100000, freeQty: 1 };
+
+        // Đảm bảo nội dung nước uống trong từng danh mục luôn cố định đúng nhóm
         d.menu.forEach(m => {
           const dm = defaultMenu.find(x => String(x.name).trim().toLowerCase() === String(m.name || '').trim().toLowerCase());
-          if (d.menuCatFix !== 1 && dm) m.cat = dm.cat;
-          else if (!KNOWN_CATS.includes(m.cat)) m.cat = dm ? dm.cat : 'soft';
+          if (dm) {
+            if (m.cat !== dm.cat) { m.cat = dm.cat; dirty = true; }
+          } else if (!KNOWN_CATS.includes(m.cat)) {
+            m.cat = 'soft';
+            dirty = true;
+          }
           m.price = Number(m.price) || 0;
         });
-        d.menuCatFix = 1;
+        defaultMenu.forEach(dm => {
+          const exists = d.menu.some(m => String(m.name || '').trim().toLowerCase() === dm.name.toLowerCase());
+          if (!exists) { d.menu.push(JSON.parse(JSON.stringify(dm))); dirty = true; }
+        });
+
+        // Xóa sạch mốc thời gian trên toàn bộ bill cũ (chỉ ghi giờ từ hôm nay khi bấm thanh toán)
+        const resetOldBillTimes = d.billTimeResetV1 !== 1;
         d.bills.forEach(b => {
           if (!Array.isArray(b.items)) b.items = [];
           if (!Array.isArray(b.payments)) b.payments = [];
@@ -1030,14 +1127,27 @@ input.dateinput { max-width: 180px; }
           if (b.status === 'voided') {
             b.status = Number(b.paidAmount || 0) > 0 ? (Number(b.paidAmount) >= Number(b.total || 0) ? 'paid' : 'partial') : 'open';
           }
+          if (resetOldBillTimes) {
+            b.created = '';
+            b.paidTime = '';
+            b.paidAt = '';
+            b.payments.forEach(p => { p.time = ''; p.created = ''; });
+            dirty = true;
+          }
         });
+        if (resetOldBillTimes) {
+          d.billTimeResetV1 = 1;
+          dirty = true;
+        }
+        if (dirty) writeStore(JSON.stringify(d));
         return d;
       }
     } catch (e) {}
     return {
       menu: JSON.parse(JSON.stringify(defaultMenu)),
       bills: [], cash: [], stockIns: [],
-      openingCash: {}, openingCashAuto: {}, closingCash: {}, counts: {}, menuVersion: 60,
+      openingCash: {}, openingCashAuto: {}, closingCash: {}, counts: {},
+      menuVersion: 62, menuCatFix: 2, billTimeResetV1: 1,
       settings: { pool: 100000, bbq: 100000, freeQty: 1 }
     };
   }
@@ -1217,7 +1327,7 @@ input.dateinput { max-width: 180px; }
     const rawRecent = [
       ...db.cash.map(x => Object.assign({}, x, { date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x) || formatTimeHM(x.created), label: x.note || '' })),
       ...(db.stockIns || []).map(x => ({ id: x.id, date: (x.status === 'paid' && x.paidDate) ? x.paidDate : x.date, time: getPaidTime(x), type: 'out', amount: x.amount, label: formatStockNote(x) })),
-      ...db.bills.filter(x => x.status !== 'voided').map(x => ({ id: x.id, date: x.date, time: getPaidTime(x) || formatTimeHM(x.created), type: 'sale', amount: x.total, label: t('billPrefix') + ' ' + x.code }))
+      ...db.bills.filter(x => x.status !== 'voided').map(x => ({ id: x.id, date: x.date, time: getPaidTime(x), type: 'sale', amount: x.total, label: t('billPrefix') + ' ' + x.code }))
     ];
     const seen = new Set();
     const recent = rawRecent.filter(x => {
@@ -1281,7 +1391,11 @@ input.dateinput { max-width: 180px; }
     const d = document.getElementById('billDateFilter').value || '';
     const f = document.getElementById('billFilter').value;
     const arr = [...db.bills]
-      .sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')))
+      .sort((a, b) =>
+        String(b.date || '').localeCompare(String(a.date || '')) ||
+        String(b.paidAt || b.created || '').localeCompare(String(a.paidAt || a.created || '')) ||
+        String(b.code || '').localeCompare(String(a.code || ''))
+      )
       .filter(b => (f === 'all' || (f === 'open' ? ['open', 'partial'].includes(b.status) : b.status === 'paid')) && (!d || b.date === d));
     const totalForDate = d ? db.bills.filter(b => b.date === d).length : db.bills.length;
     document.getElementById('billDayCount').textContent = d ? (d + ': ' + totalForDate + ' bill (' + arr.length + ')') : (totalForDate + ' bill (' + arr.length + ')');
@@ -1292,8 +1406,10 @@ input.dateinput { max-width: 180px; }
       const typeLbl = b.type === 'pool' ? t('poolPass') : b.type === 'bbq' ? t('bbqPass') : b.type === 'staff' ? t('staffFree') : t('drinksOther');
       const stLbl = (b.type === 'staff' && Number(b.total || 0) === 0) ? '0đ' : (b.status === 'paid' ? t('paid') : hasPayment ? t('partial') : t('open'));
       const pTime = getPaidTime(b);
-      const cTime = formatTimeHM(b.created);
-      const timeInfo = (cTime ? ' · ' + (lang === 'en' ? 'Created' : 'Tạo') + ': ' + esc(cTime) : '') + ((b.status === 'paid' || hasPayment) && pTime ? ' · ' + (lang === 'en' ? 'Paid' : 'Thanh toán') + ': ' + esc(pTime) : '');
+      // Chỉ hiển thị thời gian sau khi bấm nút thanh toán (không hiển thị giờ tạo bill)
+      const timeInfo = ((b.status === 'paid' || hasPayment) && pTime)
+        ? ' · ' + (lang === 'en' ? 'Paid' : 'Thanh toán') + ': ' + esc(pTime)
+        : '';
       const due = Math.max(0, Number(b.total || 0) - paid);
       return '<article class="bill"><div class="between"><div><h3>' + esc(b.code) + (b.customer ? ' · ' + esc(b.customer) : '') + '</h3><div class="small muted">' + esc(b.date) + ' · ' + typeLbl + timeInfo + '</div></div><span class="pill ' + (b.status === 'paid' ? 'ok' : 'warn') + '">' + stLbl + '</span></div>' +
         '<div class="items">' + (b.items || []).map(i => esc(i.name) + ' × ' + i.qty + (i.free ? ' (' + t('freeTag') + ')' : '')).join(' · ') + '</div>' +
@@ -1324,12 +1440,18 @@ input.dateinput { max-width: 180px; }
     renderAll();
   }
 
+  function getExtraTowelPrice() {
+    const m = db.menu.find(x => x.cat === 'towel' || /towel|khăn/i.test(x.name || ''));
+    return m ? (Number(m.price) || 20000) : 20000;
+  }
+
   function openBillModal(existing, defaultType) {
     const b = existing ? JSON.parse(JSON.stringify(existing)) : null;
     const type = b ? b.type : (defaultType || 'pool');
     const repDate = document.getElementById('reportDate').value || today();
     const L = (vi, en) => (lang === 'en' ? en : vi);
     const bid = esc(b?.id || '');
+    const towelPriceFmt = new Intl.NumberFormat('vi-VN').format(getExtraTowelPrice()) + ' VND';
     document.getElementById('modalRoot').innerHTML = `
 <div class="modalback" id="modalBack"><div class="modal bill-modal">
   <div class="between bill-head"><h2>${b ? esc(b.code) : L('Tạo bill mới', 'Create new bill')}</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>
@@ -1339,7 +1461,11 @@ input.dateinput { max-width: 180px; }
     <div class="field"><label>${L('Tên khách', 'Guest / note')}</label><input id="bCustomer" type="text" value="${esc(b?.customer || '')}"></div>
     <div class="field"><label>${L('Ngày', 'Date')}</label><input id="bDate" type="date" value="${esc(b?.date || repDate)}" ${b ? 'disabled' : ''}></div>
   </div>
-  <div class="bill-menu-area"><div id="billCats" class="cat-chips"></div><div id="billMenuGrid" class="quick-menu-grid"></div></div>
+  <div class="bill-menu-area">
+    <div id="billCats" class="cat-chips"></div>
+    <button type="button" class="extra-towel-btn" data-action="addExtraTowel"><span>🧻 Extra Towel</span><span>${towelPriceFmt}</span></button>
+    <div id="billMenuGrid" class="quick-menu-grid"></div>
+  </div>
   <div id="billLines" class="bill-selected"></div>
   <div class="bill-foot">
     <div class="between bill-total-row"><b>${L('Tổng bill', 'Total')}</b><div class="billtotal" id="billTotal">0đ</div></div>
@@ -1374,10 +1500,17 @@ input.dateinput { max-width: 180px; }
   }
 
   const MENU_CATS = [
-    { key: 'soft', vi: 'SOFT DRINKS*' }, { key: 'coffee_tea', vi: 'COFFEE & TEA*' }, { key: 'juices', vi: 'JUICES*' },
-    { key: 'beer_cider', vi: 'BEER/CIDER' }, { key: 'spirits', vi: 'SPIRITS' }, { key: 'cocktails', vi: 'COCKTAILS/MOCKTAILS' },
-    { key: 'wine', vi: 'WINE' }, { key: 'towel', vi: 'TOWEL' }
+    { key: 'all', vi: 'Tất cả', en: 'All' },
+    { key: 'soft', vi: 'Soft Drinks*', en: 'Soft Drinks*' },
+    { key: 'coffee_tea', vi: 'Coffee & Tea*', en: 'Coffee & Tea*' },
+    { key: 'juices', vi: 'Juices*', en: 'Juices*' },
+    { key: 'beer_cider', vi: 'Beer & Cider', en: 'Beer & Cider' },
+    { key: 'spirits', vi: 'Spirits', en: 'Spirits' },
+    { key: 'cocktails', vi: 'Cocktails', en: 'Cocktails' },
+    { key: 'wine', vi: 'Wine', en: 'Wine' }
   ];
+  const ORDER_CAT_KEYS = MENU_CATS.map(c => c.key);
+
   function getMenuCategory(m) { return (m && m.cat) || 'soft'; }
   function getDefaultFreeDrink() { return db.menu.find(m => m.free && String(m.name).toLowerCase().includes('huda')) || db.menu.find(m => m.free) || db.menu[0]; }
   function syncPoolFreeItems(peopleCount) {
@@ -1393,16 +1526,18 @@ input.dateinput { max-width: 180px; }
     }
   }
   function renderBillMenu() {
-    const curCat = KNOWN_CATS.includes(activeOrderCat) ? activeOrderCat : 'soft';
+    const curCat = ORDER_CAT_KEYS.includes(activeOrderCat) ? activeOrderCat : 'soft';
     activeOrderCat = curCat;
     const chips = document.getElementById('billCats');
     const grid = document.getElementById('billMenuGrid');
     if (!chips || !grid) return;
     if (!chips.children.length) {
-      chips.innerHTML = MENU_CATS.map(c => '<button type="button" class="cat-chip" data-action="setCat" data-cat="' + c.key + '">' + c.vi + '</button>').join('');
+      chips.innerHTML = MENU_CATS.map(c => '<button type="button" class="cat-chip" data-action="setCat" data-cat="' + c.key + '">' + (lang === 'en' ? c.en : c.vi) + '</button>').join('');
     }
     chips.querySelectorAll('.cat-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.cat === curCat));
-    const list = db.menu.filter(m => getMenuCategory(m) === curCat);
+    const list = curCat === 'all'
+      ? db.menu.filter(m => getMenuCategory(m) !== 'towel')
+      : db.menu.filter(m => getMenuCategory(m) === curCat);
     grid.innerHTML = list.length
       ? list.map(m => '<button type="button" class="quick-drink-btn" data-action="pickMenu" data-id="' + esc(m.id) + '"><span class="qname">' + esc(m.name) + (m.free ? ' *' : '') + '</span><span class="qprice">' + money(m.price) + '</span></button>').join('')
       : '<div class="empty" style="grid-column:1/-1;padding:12px;font-size:13px">' + (lang === 'en' ? 'No items in this group.' : 'Chưa có món trong nhóm này.') + '</div>';
@@ -1465,7 +1600,7 @@ input.dateinput { max-width: 180px; }
         total,
         status: 'open',
         method: 'cash',
-        created: new Date().toISOString()
+        created: ''
       };
       if (type === 'pool' || type === 'bbq') {
         const price = type === 'pool' ? db.settings.pool : db.settings.bbq;
@@ -1479,16 +1614,18 @@ input.dateinput { max-width: 180px; }
     }
     if (b.type === 'staff' && b.total === 0) {
       b.status = 'paid';
-      b.paidTime = b.paidTime || nowTime();
-      b.paidAt = b.paidAt || new Date().toISOString();
+      b.paidTime = '';
+      b.paidAt = '';
     } else if (payMethod) {
+      // Chỉ lấy mốc thời gian khi người dùng bấm thanh toán
       const pTime = nowTime();
-      b.payments = [{ amount: b.total, method: payMethod, date: b.date || today(), time: pTime, created: new Date().toISOString() }];
+      const pAt = new Date().toISOString();
+      b.payments = [{ amount: b.total, method: payMethod, date: b.date || today(), time: pTime, created: pAt }];
       b.paidAmount = b.total;
       b.status = 'paid';
       b.method = payMethod;
       b.paidTime = pTime;
-      b.paidAt = new Date().toISOString();
+      b.paidAt = pAt;
     }
     if (b.date) recalcClosingCashForDate(b.date, false);
     saveDb();
@@ -1512,13 +1649,14 @@ input.dateinput { max-width: 180px; }
     const amount = Number(document.getElementById('payAmount').value);
     const method = document.getElementById('payMethod').value;
     const pTime = nowTime();
+    const pAt = new Date().toISOString();
     if (!Array.isArray(b.payments)) b.payments = [];
-    b.payments.push({ amount, method, date: today(), time: pTime, created: new Date().toISOString() });
+    b.payments.push({ amount, method, date: today(), time: pTime, created: pAt });
     b.paidAmount = paidAmount(b);
     b.status = b.paidAmount >= Number(b.total || 0) ? 'paid' : 'partial';
     b.method = method;
     b.paidTime = pTime;
-    b.paidAt = new Date().toISOString();
+    b.paidAt = pAt;
     if (b.date) recalcClosingCashForDate(b.date, false);
     saveDb();
     closeModal();
@@ -1614,6 +1752,11 @@ input.dateinput { max-width: 180px; }
       'Shake hard for 1 minute',
       'Double strain into chilled cocktail glass',
       'Grate chocolate over the top']) },
+    { name: 'MANGO MARTINI', text: numberSteps([
+      'Add 45ml of vodka, 15ml of Cointreau (triple sec), 60ml of fresh mango puree/juice, 15ml of lime juice and 10ml of sugar syrup into shaker with ice',
+      'Shake hard for 15-20 seconds until well chilled',
+      'Double strain into a chilled martini glass',
+      'Garnish with a thin slice of mango or lime twist']) },
     { name: 'MOJITO', text: numberSteps([
       'Put juice of 1/2 a lime and cut other half into 4 pieces, 25ml of sugar syrup, 60ml of Bacardi and a large handful of mint into a shaker',
       'Muddle',
@@ -1683,37 +1826,71 @@ input.dateinput { max-width: 180px; }
       'Squeeze an orange twist over the glass and then drop into the glass']) }
   ];
   const POOL_GUIDES = [
-    { name: 'Draining the sump', text: numberSteps([
-      'Switch off pump',
-      'Close left hand side valve',
-      'Open valve inside pump house',
-      'Move valve to drain to sewage',
-      'Switch on pump',
-      'Switch off pump',
-      'Close valve inside pump house',
-      'Open left hand valve / turn on pump / 15 secs',
-      'Move valve to rinse (1pm)',
-      'Turn on pump (30 secs)',
-      'Turn off pump',
-      'Set valve back to normal',
-      'Switch on pump']) }
+    { name: 'Draining the sump / Thoát nước hố thu (Sump Drain)', text: numberSteps([
+      'Switch off pump / Tắt máy bơm',
+      'Close left hand side valve / Đóng van bên tay trái',
+      'Open valve inside pump house / Mở van bên trong phòng bơm',
+      'Move valve to drain to sewage / Chuyển van sang chế độ xả cống (Waste)',
+      'Switch on pump / Bật máy bơm cho thoát nước',
+      'Switch off pump / Tắt máy bơm khi thoát xong',
+      'Close valve inside pump house / Đóng van bên trong phòng bơm',
+      'Open left hand valve / turn on pump / 15 secs (Mở van trái, bật bơm 15 giây)',
+      'Move valve to rinse (1pm) / Xoay van sang chế độ Rinse (vị trí 1 giờ)',
+      'Turn on pump (30 secs) / Bật máy bơm 30 giây',
+      'Turn off pump / Tắt máy bơm',
+      'Set valve back to normal / Đưa van về chế độ lọc bình thường (Filter)',
+      'Switch on pump / Bật lại máy bơm']) },
+    { name: 'Drain to Waste / Hạ mực nước hồ (Xả bỏ)', text: numberSteps([
+      'Switch off pump completely before turning any valve / Tắt hoàn toàn máy bơm trước khi xoay van',
+      'Open main drain / waste line valve / Mở van đường ống xả thải',
+      'Set multiport valve to WASTE (Drain) / Xoay van đa năng sang chế độ WASTE',
+      'Switch on pump and monitor pool water level / Bật máy bơm và theo dõi mực nước hồ',
+      'Switch off pump immediately once desired water level is reached / Tắt bơm ngay khi mực nước đạt mức mong muốn',
+      'Set multiport valve back to FILTER / Đưa van đa năng về lại chế độ FILTER',
+      'Switch on pump for normal circulation / Bật máy bơm để lọc tuần hoàn bình thường']) },
+    { name: 'Backwash & Rinse / Rửa ngược & Rửa xuôi bình lọc', text: numberSteps([
+      'Switch off pump / Tắt máy bơm',
+      'Turn multiport valve to BACKWASH / Xoay van đa năng sang vị trí BACKWASH',
+      'Switch on pump for 2–3 minutes until sight glass runs clear / Bật bơm 2–3 phút cho đến khi ống kính quan sát thấy nước trong',
+      'Switch off pump / Tắt máy bơm',
+      'Turn multiport valve to RINSE / Xoay van đa năng sang vị trí RINSE',
+      'Switch on pump for 30–45 seconds / Bật bơm 30–45 giây để làm sạch cặn còn sót',
+      'Switch off pump / Tắt máy bơm',
+      'Return valve to FILTER and switch pump back on / Đưa van về vị trí FILTER và bật lại máy bơm']) },
+    { name: 'Vacuum Pool Floor / Hút vệ sinh đáy hồ', text: numberSteps([
+      'Connect vacuum head, pole and hose / Lắp bàn hút, sào nhôm và ống mềm',
+      'Submerge hose slowly to remove all air bubbles / Nhấn chìm ống từ từ để đuổi hết bọt khí',
+      'Switch off pump briefly if connecting to skimmer / Tắt bơm nhanh nếu đấu ống vào họng hút Skimmer',
+      'Set valve to FILTER (or WASTE if pool is very dirty) / Chọn van FILTER (hoặc WASTE nếu đáy quá bẩn)',
+      'Switch on pump and vacuum slowly in overlapping passes / Bật bơm và hút chậm từng dải chồng lên nhau',
+      'Clean pump basket & skimmer basket after vacuuming / Vệ sinh giỏ rác bơm & skimmer sau khi hút xong']) },
+    { name: 'Normal Filtration / Lọc tuần hoàn bình thường', text: numberSteps([
+      'Ensure pump basket and skimmer baskets are clean / Đảm bảo giỏ rác máy bơm và skimmer sạch',
+      'Verify multiport valve is set to FILTER / Kiểm tra van đa năng đang ở chế độ FILTER',
+      'Open skimmer and main drain suction valves / Mở van hút mặt (skimmer) và hút đáy',
+      'Open return inlet valves to the pool / Mở van trả nước về hồ',
+      'Switch on pump and check pressure gauge (normal range) / Bật bơm và kiểm tra đồng hồ áp suất']) }
   ];
   function renderRecipes() {
     const sel = document.getElementById('recipeSelect');
-    if (!sel.options.length) sel.innerHTML = COCKTAIL_DRINKS.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
+    const prevIdx = Number(sel.value) || 0;
+    sel.innerHTML = COCKTAIL_DRINKS.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
+    sel.value = String(prevIdx < COCKTAIL_DRINKS.length ? prevIdx : 0);
     const d = COCKTAIL_DRINKS[Number(sel.value) || 0];
     document.getElementById('recipeDisplay').textContent = d.name + '\n\n' + d.text;
   }
   function renderDrain() {
     const sel = document.getElementById('drainSelect');
-    if (!sel.options.length) sel.innerHTML = POOL_GUIDES.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
+    const prevIdx = Number(sel.value) || 0;
+    sel.innerHTML = POOL_GUIDES.map((d, i) => '<option value="' + i + '">' + d.name + '</option>').join('');
+    sel.value = String(prevIdx < POOL_GUIDES.length ? prevIdx : 0);
     const d = POOL_GUIDES[Number(sel.value) || 0];
     document.getElementById('drainDisplay').textContent = d.name + '\n\n' + d.text;
   }
   function renderMenuSettings() {
     const box = document.getElementById('menuSettings');
     if (!box) return;
-    const cats = MENU_CATS.filter(c => c.key !== 'all');
+    const cats = [...MENU_CATS.filter(c => c.key !== 'all'), { key: 'towel', vi: 'Towel / Khăn' }];
     box.innerHTML = db.menu.map(m => {
       const id = esc(m.id);
       return '<div class="menu-edit-row">' +
@@ -1775,7 +1952,6 @@ input.dateinput { max-width: 180px; }
     renderSettings();
   }
 
-  // Event delegation (single source of truth, zero inline onclick failures)
   document.addEventListener('click', e => {
     const navBtn = e.target.closest('#nav button[data-tab]');
     if (navBtn) { showTab(navBtn.dataset.tab); return; }
@@ -1805,6 +1981,16 @@ input.dateinput { max-width: 180px; }
     else if (act === 'saveBill') saveBill(btn.dataset.id || '', null);
     else if (act === 'saveBillPay') saveBill(btn.dataset.id || '', btn.dataset.method || 'cash');
     else if (act === 'setCat') { activeOrderCat = btn.dataset.cat; renderBillMenu(); }
+    else if (act === 'addExtraTowel') {
+      const towelItem = db.menu.find(m => m.cat === 'towel' || /towel|khăn/i.test(m.name || ''));
+      const mId = towelItem ? towelItem.id : 'm-towel';
+      const mName = towelItem ? towelItem.name : 'Extra Towel';
+      const mPrice = towelItem ? (Number(towelItem.price) || 20000) : 20000;
+      const ex = currentBillItems.find(it => (it.menuId === mId || /towel|khăn/i.test(it.name || '')) && !it.free);
+      if (ex) ex.qty += 1;
+      else currentBillItems.push({ menuId: mId, name: mName, qty: 1, free: false, price: mPrice });
+      renderBillLines();
+    }
     else if (act === 'pickMenu') {
       const m = db.menu.find(x => x.id === btn.dataset.id);
       if (!m) return;
