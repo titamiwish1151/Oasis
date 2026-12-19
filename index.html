@@ -918,6 +918,7 @@ button { cursor: pointer; touch-action: manipulation; }
     ['Towel / Khăn tắm (thêm)', 20, false, 'towel']
   ].map((x, i) => ({ id: 'm' + i, name: x[0], price: x[1] * 1000, free: x[2], cat: x[3] }));
 
+  const KNOWN_CATS = ['soft', 'coffee_tea', 'juices', 'beer_cider', 'spirits', 'cocktails', 'wine', 'towel'];
   let memDb = null;
   function readStore() { try { return localStorage.getItem('oasisManagerV1'); } catch (e) { return memDb; } }
   function writeStore(v) { memDb = v; try { localStorage.setItem('oasisManagerV1', v); } catch (e) {} }
@@ -936,9 +937,12 @@ button { cursor: pointer; touch-action: manipulation; }
         if (!d.closingCash || typeof d.closingCash !== 'object') d.closingCash = {};
         if (!d.settings || typeof d.settings !== 'object') d.settings = { pool: 100000, bbq: 100000, freeQty: 1 };
         d.menu.forEach(m => {
-          if (!m.cat) { const dm = defaultMenu.find(x => x.name === m.name); m.cat = dm ? dm.cat : 'soft'; }
+          const dm = defaultMenu.find(x => String(x.name).trim().toLowerCase() === String(m.name || '').trim().toLowerCase());
+          if (d.menuCatFix !== 1 && dm) m.cat = dm.cat;
+          else if (!KNOWN_CATS.includes(m.cat)) m.cat = dm ? dm.cat : 'soft';
           m.price = Number(m.price) || 0;
         });
+        d.menuCatFix = 1;
         d.bills.forEach(b => {
           if (!Array.isArray(b.items)) b.items = [];
           if (!Array.isArray(b.payments)) b.payments = [];
@@ -1281,7 +1285,7 @@ button { cursor: pointer; touch-action: manipulation; }
   const MENU_CATS = [
     { key: 'soft', vi: 'SOFT DRINKS*' }, { key: 'coffee_tea', vi: 'COFFEE & TEA*' }, { key: 'juices', vi: 'JUICES*' },
     { key: 'beer_cider', vi: 'BEER/CIDER' }, { key: 'spirits', vi: 'SPIRITS' }, { key: 'cocktails', vi: 'COCKTAILS' },
-    { key: 'wine', vi: 'WINE' }, { key: 'all', vi: 'Tất cả' }
+    { key: 'wine', vi: 'WINE' }, { key: 'towel', vi: 'TOWEL' }
   ];
   function getMenuCategory(m) { return (m && m.cat) || 'soft'; }
   function getDefaultFreeDrink() { return db.menu.find(m => m.free && String(m.name).toLowerCase().includes('huda')) || db.menu.find(m => m.free) || db.menu[0]; }
@@ -1301,8 +1305,8 @@ button { cursor: pointer; touch-action: manipulation; }
     const b = currentBillExisting;
     const type = document.getElementById('bType').value;
     const people = Number(document.getElementById('bPeople').value) || 1;
-    const curCat = activeOrderCat || 'soft';
-    const list = curCat === 'all' ? db.menu : db.menu.filter(m => getMenuCategory(m) === curCat);
+    const curCat = KNOWN_CATS.includes(activeOrderCat) ? activeOrderCat : 'soft';
+    const list = db.menu.filter(m => getMenuCategory(m) === curCat);
     const starDrinks = db.menu.filter(m => Boolean(m.free));
     let freeSlotIdx = 0;
     const rows = currentBillItems.map((it, n) => {
@@ -1506,7 +1510,7 @@ button { cursor: pointer; touch-action: manipulation; }
       return '<div class="menu-edit-row">' +
         '<input type="text" class="menu-name" data-mfield="name" data-id="' + id + '" value="' + esc(m.name) + '" placeholder="' + (lang === 'en' ? 'Item name' : 'Tên món') + '">' +
         '<input type="number" min="0" step="1000" inputmode="numeric" data-mfield="price" data-id="' + id + '" value="' + (Number(m.price) || 0) + '" aria-label="' + (lang === 'en' ? 'Price' : 'Giá') + '">' +
-        '<select data-mfield="cat" data-id="' + id + '">' + cats.map(c => '<option value="' + c.key + '"' + (getMenuCategory(m) === c.key ? ' selected' : '') + '>' + c.vi + '</option>').join('') + '<option value="towel"' + (getMenuCategory(m) === 'towel' ? ' selected' : '') + '>TOWEL</option></select>' +
+        '<select data-mfield="cat" data-id="' + id + '">' + cats.map(c => '<option value="' + c.key + '"' + (getMenuCategory(m) === c.key ? ' selected' : '') + '>' + c.vi + '</option>').join('') + '</select>' +
         '<label class="menu-free"><input type="checkbox" data-mfield="free" data-id="' + id + '"' + (m.free ? ' checked' : '') + '> Free *</label>' +
         '<button type="button" class="btn danger" data-action="deleteMenu" data-id="' + id + '" style="padding:7px 11px">×</button>' +
         '</div>';
