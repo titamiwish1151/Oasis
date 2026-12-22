@@ -1196,6 +1196,13 @@ input.dateinput { width: 100%; max-width: 180px; }
           d.autoIceCleanupV1 = 1;
           dirty = true;
         }
+        if (d.autoIceBillCleanupV1 !== 1) {
+          const beforeBills = d.bills.length;
+          d.bills = d.bills.filter(b => !(b && (b.autoIceBill || String(b.id || '').startsWith('AUTO-ICE-BILL-'))));
+          if (d.bills.length !== beforeBills) dirty = true;
+          d.autoIceBillCleanupV1 = 1;
+          dirty = true;
+        }
         if (dirty) writeStore(JSON.stringify(d));
         return d;
       }
@@ -1240,28 +1247,6 @@ input.dateinput { width: 100%; max-width: 180px; }
         amount: AUTO_ICE_BAGS * price,
         status: 'pending',
         method: 'cash'
-      });
-      changed = true;
-    }
-    const autoBillId = 'AUTO-ICE-BILL-' + d;
-    const hasAutoBill = db.bills.some(b => b.id === autoBillId || (b.date === d && b.autoIceBill));
-    if (!hasAutoBill) {
-      const price = getDefaultIcePrice();
-      db.bills.push({
-        id: autoBillId,
-        code: 'ICE-' + d.replace(/-/g, ''),
-        autoIceBill: true,
-        paidAmount: 0,
-        payments: [],
-        date: d,
-        type: 'other',
-        people: 1,
-        customer: lang === 'en' ? 'Daily Ice (auto 2 bags)' : 'Đá viên tự động (2 bao)',
-        items: [{ menuId: 'auto-ice', name: lang === 'en' ? 'Ice (2 bags)' : 'Đá viên (2 bao)', qty: AUTO_ICE_BAGS, price, free: false }],
-        total: AUTO_ICE_BAGS * price,
-        status: 'pending',
-        method: 'cash',
-        created: ''
       });
       changed = true;
     }
@@ -1345,7 +1330,7 @@ input.dateinput { width: 100%; max-width: 180px; }
     if (name === 'settings') renderSettings();
   }
 
-  function dayBills(d) { return db.bills.filter(b => b.date === d && b.status !== 'voided'); }
+  function dayBills(d) { return db.bills.filter(b => b.date === d && b.status !== 'voided' && !b.autoIceBill && !String(b.id || '').startsWith('AUTO-ICE-BILL-')); }
   function paidAmount(b) {
     return Array.isArray(b.payments)
       ? b.payments.reduce((s, p) => s + Number(p.amount || 0), 0)
@@ -1539,7 +1524,7 @@ input.dateinput { width: 100%; max-width: 180px; }
         String(b.paidAt || b.created || '').localeCompare(String(a.paidAt || a.created || '')) ||
         String(b.code || '').localeCompare(String(a.code || ''))
       )
-      .filter(b => (f === 'all' || (f === 'open' ? ['open', 'partial'].includes(b.status) : b.status === 'paid')) && (!d || b.date === d));
+      .filter(b => !b.autoIceBill && !String(b.id || '').startsWith('AUTO-ICE-BILL-') && (f === 'all' || (f === 'open' ? ['open', 'partial'].includes(b.status) : b.status === 'paid')) && (!d || b.date === d));
     const totalForDate = d ? db.bills.filter(b => b.date === d).length : db.bills.length;
     document.getElementById('billDayCount').textContent = d ? (d + ': ' + totalForDate + ' bill (' + arr.length + ')') : (totalForDate + ' bill (' + arr.length + ')');
     document.getElementById('billList').innerHTML = arr.length ? arr.map(b => {
