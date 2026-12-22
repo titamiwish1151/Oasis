@@ -803,7 +803,7 @@ input.dateinput { width: 100%; max-width: 180px; }
     <b style="font-size:13.5px" id="lblDayOutList">Tổng OUT</b>
     <b class="money red" style="font-size:15px" id="dayOutTotalDisplay">0đ</b>
    </div>
-   <div id="dayOutBreakdown"></div>
+   <div id="dayOutBreakdown" style="border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fafbfe"></div>
   </div>
  </div>
 
@@ -1148,6 +1148,12 @@ input.dateinput { width: 100%; max-width: 180px; }
         }
         if (!Array.isArray(d.bills)) d.bills = [];
         if (!Array.isArray(d.cash)) d.cash = [];
+        d.cash.forEach(x => {
+          if (x && x.autoMorning && /tự động sáng|morning ice/i.test(String(x.note || ''))) {
+            x.note = 'Đá viên';
+            dirty = true;
+          }
+        });
         if (!Array.isArray(d.stockIns)) d.stockIns = [];
         if (!d.openingCash || typeof d.openingCash !== 'object') d.openingCash = {};
         if (!d.openingCashAuto || typeof d.openingCashAuto !== 'object') d.openingCashAuto = {};
@@ -1241,7 +1247,7 @@ input.dateinput { width: 100%; max-width: 180px; }
         paidAt: '',
         type: 'out',
         autoMorning: true,
-        note: lang === 'en' ? 'Morning ice (auto 2 bags)' : 'Đá viên tự động sáng (2 bao)',
+        note: lang === 'en' ? 'Ice' : 'Đá viên',
         qty: AUTO_ICE_BAGS,
         price,
         amount: AUTO_ICE_BAGS * price,
@@ -1440,7 +1446,7 @@ input.dateinput { width: 100%; max-width: 180px; }
     const totalCashInDay = cashSales(d) + cin;
 
     document.getElementById('dayOutTotalDisplay').textContent = (expDay > 0 ? '-' : '') + money(expDay);
-    const iceRowHtml = '<div class="out-day-row"><div style="min-width:0;flex:1"><b>' + (lang === 'en' ? 'Ice (daily total)' : 'Đá (tổng trong ngày)') + '</b><div class="small muted">' + (dayIceList.length ? (iceBagsDay + (lang === 'en' ? ' bags' : ' bao')) : (lang === 'en' ? 'No paid ice today' : 'Chưa có chi đá hôm nay')) + '</div></div><b class="money red">' + (expIceDay > 0 ? '-' : '') + money(expIceDay) + '</b></div>';
+    const iceRowHtml = '<div class="out-day-row"><div style="min-width:0;flex:1"><b>' + (lang === 'en' ? 'Ice' : 'Đá viên') + '</b>' + (dayIceList.length ? '<div class="small muted">' + iceBagsDay + (lang === 'en' ? ' bags' : ' bao') + '</div>' : '') + '</div><b class="money red">' + (expIceDay > 0 ? '-' : '') + money(expIceDay) + '</b></div>';
     const stockRowsHtml = dayStockList.length ? dayStockList.map(x => {
       const pTime = getPaidTime(x);
       return '<div class="out-day-row"><div style="min-width:0;flex:1"><b>' + esc(formatStockName(x.stockName)) + '</b> <span class="pill ok">+' + Number(x.qty) + '</span><div class="small muted">' + (lang === 'en' ? 'Stock in' : 'Hàng nhập') + ' · ' + (x.method === 'cash' ? (lang === 'en' ? 'Cash' : 'Tiền mặt') : (lang === 'en' ? 'Transfer' : 'Chuyển khoản')) + (pTime ? ' · ' + esc(pTime) : '') + '</div></div><b class="money red">-' + money(x.amount) + '</b></div>';
