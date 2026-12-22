@@ -846,8 +846,6 @@ input.dateinput { width: 100%; max-width: 180px; }
   <div class="section">
    <div><h2 id="secCash">Sổ đá</h2><div class="small muted" id="subCash">Theo dõi nợ đá và bill đá trong tháng</div></div>
    <div class="actions">
-     <button type="button" class="btn secondary" data-action="quickAddIce" data-qty="1">＋1 bao</button>
-     <button type="button" class="btn secondary" data-action="quickAddIce" data-qty="2">＋2 bao</button>
      <button type="button" class="btn greenbtn" id="btnSettleAllCash" data-action="settleAllCash">✓ Trả hết nợ đá</button>
      <button type="button" class="btn" id="btnNewCash" data-action="openCash">＋ Ghi lần giao / mua</button>
    </div>
@@ -1787,12 +1785,13 @@ input.dateinput { width: 100%; max-width: 180px; }
     }).join('') : '<div class="card empty">Chưa có phiếu hàng nhập.</div>';
   }
   function openStockInPurchase() {
+    const L = (vi, en) => (lang === 'en' ? en : vi);
     document.getElementById('modalRoot').innerHTML =
-      '<div class="modalback"><div class="modal"><div class="between"><h2>Ghi hàng nhập kho</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
-      '<div class="formgrid"><div class="field"><label>Ngày</label><input type="date" id="siDate" value="' + today() + '"></div><div class="field"><label>Tên hàng</label><input id="siStockItem"></div></div>' +
+      '<div class="modalback"><div class="modal"><div class="between"><h2>' + L('Ghi hàng nhập kho', 'Log stock in') + '</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
+      '<div class="formgrid"><div class="field"><label>' + L('Ngày', 'Date') + '</label><input type="date" id="siDate" value="' + today() + '"></div><div class="field"><label>' + L('Tên hàng', 'Item name') + '</label><input id="siStockItem"></div></div>' +
       '<div class="stock-suggest-chips">' + STOCK_ITEMS.map(it => '<button type="button" class="stock-suggest-btn" data-action="pickStock" data-name="' + esc(lang === 'en' ? it.en : it.vi) + '">' + esc(lang === 'en' ? it.en : it.vi) + '</button>').join('') + '</div>' +
-      '<div class="formgrid"><div class="field"><label>Số lượng</label><input type="number" id="siQty" value="1"></div><div class="field"><label>Tổng tiền</label><input type="number" id="siAmount"></div><div class="field"><label>Trạng thái</label><select id="siStatus"><option value="paid">Đã thanh toán</option><option value="pending">Chưa thanh toán</option></select></div><div class="field"><label>Phương thức</label><select id="siMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div></div>' +
-      '<div class="actions" style="justify-content:flex-end"><button type="button" class="btn greenbtn" data-action="saveStockIn">Lưu</button></div></div></div>';
+      '<div class="formgrid"><div class="field"><label>' + L('Số lượng', 'Quantity') + '</label><input type="number" id="siQty" value="1"></div><div class="field"><label>' + L('Tổng tiền', 'Total amount') + '</label><input type="number" id="siAmount"></div><div class="field"><label>' + L('Trạng thái', 'Status') + '</label><select id="siStatus"><option value="paid">' + L('Đã thanh toán', 'Paid') + '</option><option value="pending">' + L('Chưa thanh toán', 'Unpaid') + '</option></select></div><div class="field"><label>' + L('Phương thức', 'Method') + '</label><select id="siMethod"><option value="cash">' + L('Tiền mặt', 'Cash') + '</option><option value="transfer">' + L('Chuyển khoản', 'Transfer') + '</option></select></div></div>' +
+      '<div class="actions" style="justify-content:flex-end"><button type="button" class="btn greenbtn" data-action="saveStockIn">' + L('Lưu', 'Save') + '</button></div></div></div>';
   }
   function saveStockInPurchase() {
     const date = document.getElementById('siDate').value || today();
@@ -1812,14 +1811,22 @@ input.dateinput { width: 100%; max-width: 180px; }
 
   function openCash() {
     const defPrice = getDefaultIcePrice();
+    const L = (vi, en) => (lang === 'en' ? en : vi);
     document.getElementById('modalRoot').innerHTML =
-      '<div class="modalback"><div class="modal"><div class="between"><h2>Ghi lần giao đá</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
-      '<div class="actions" style="margin-bottom:10px">' +
-      '<button type="button" class="btn secondary" data-action="setCashQty" data-qty="1">＋1 bao</button>' +
-      '<button type="button" class="btn secondary" data-action="setCashQty" data-qty="2">＋2 bao</button>' +
+      '<div class="modalback"><div class="modal"><div class="between"><h2>' + L('Ghi lần giao đá', 'Log ice delivery') + '</h2><button type="button" class="btn secondary" data-action="closeModal">✕</button></div>' +
+      '<div class="formgrid">' +
+      '<div class="field"><label>' + L('Ngày', 'Date') + '</label><input type="date" id="cDate" value="' + today() + '"></div>' +
+      '<div class="field"><label>' + L('Ghi chú', 'Note') + '</label><input id="cNote" value="' + L('Đá viên', 'Ice bags') + '"></div>' +
+      '<div class="field"><label>' + L('Số bao', 'Bags') + '</label>' +
+      '<div class="actions" id="cQtyPicker" role="group" aria-label="' + L('Số bao', 'Bags') + '">' +
+      '<button type="button" class="btn" data-action="setCashQty" data-qty="1">1</button>' +
+      '<button type="button" class="btn secondary" data-action="setCashQty" data-qty="2">2</button>' +
+      '</div><input type="hidden" id="cQty" value="1"></div>' +
+      '<div class="field"><label>' + L('Đơn giá', 'Unit price') + '</label><input id="cPrice" type="number" value="' + defPrice + '"></div>' +
+      '<div class="field"><label>' + L('Trạng thái', 'Status') + '</label><select id="cStatus"><option value="pending">' + L('Chưa thanh toán', 'Unpaid') + '</option><option value="paid">' + L('Đã thanh toán', 'Paid') + '</option></select></div>' +
+      '<div class="field"><label>' + L('Phương thức', 'Method') + '</label><select id="cMethod"><option value="cash">' + L('Tiền mặt', 'Cash') + '</option><option value="transfer">' + L('Chuyển khoản', 'Transfer') + '</option></select></div>' +
       '</div>' +
-      '<div class="formgrid"><div class="field"><label>Ngày</label><input type="date" id="cDate" value="' + today() + '"></div><div class="field"><label>Ghi chú</label><input id="cNote" value="Đá viên"></div><div class="field"><label>Số bao</label><input id="cQty" type="number" min="1" value="1"></div><div class="field"><label>Đơn giá</label><input id="cPrice" type="number" value="' + defPrice + '"></div><div class="field"><label>Trạng thái</label><select id="cStatus"><option value="pending">Chưa thanh toán</option><option value="paid">Đã thanh toán</option></select></div><div class="field"><label>Phương thức</label><select id="cMethod"><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select></div></div>' +
-      '<div class="actions" style="justify-content:flex-end"><button type="button" class="btn" data-action="saveCash">Lưu</button></div></div></div>';
+      '<div class="actions" style="justify-content:flex-end"><button type="button" class="btn" data-action="saveCash">' + L('Lưu', 'Save') + '</button></div></div></div>';
   }
   function saveCash() {
     const qty = Math.max(1, Number(document.getElementById('cQty').value) || 1);
@@ -2098,8 +2105,16 @@ input.dateinput { width: 100%; max-width: 180px; }
     else if (act === 'openCash') openCash();
     else if (act === 'quickAddIce') quickAddIce(btn.dataset.qty);
     else if (act === 'setCashQty') {
+      const q = (Number(btn.dataset.qty) === 2) ? 2 : 1;
       const inp = document.getElementById('cQty');
-      if (inp) inp.value = String(Math.max(1, Number(btn.dataset.qty) || 1));
+      if (inp) inp.value = String(q);
+      const picker = document.getElementById('cQtyPicker');
+      if (picker) {
+        picker.querySelectorAll('button[data-action="setCashQty"]').forEach(b => {
+          const isSel = Number(b.dataset.qty) === q;
+          b.classList.toggle('secondary', !isSel);
+        });
+      }
     }
     else if (act === 'saveCash') saveCash();
     else if (act === 'toggleCashPaid') {
