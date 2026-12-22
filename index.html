@@ -928,7 +928,7 @@ input.dateinput { width: 100%; max-width: 180px; }
    <button type="button" class="btn secondary" id="lblImportBackup" data-action="triggerImport">Nhập bản sao lưu</button>
    <input id="importBackupInput" type="file" accept=".json,application/json,text/plain,*/*" style="display:none">
    <button type="button" class="btn secondary" id="btnExportCsv" data-action="exportCsv">Xuất giao dịch CSV</button>
-   <button type="button" class="btn greenbtn" id="btnForceReload" data-action="forceReload">↻ Cập nhật bản mới</button>
+   
   </div>
   <div class="notice" id="exportNotice">OASIS MANAGEMENT v62: Chọn ngày thanh toán rồi xuất JSON. File mới có allCash (toàn bộ sổ công nợ) để STORE đối chiếu ID và cập nhật các khoản đã trả từ ngày cũ.</div>
   <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
@@ -957,7 +957,7 @@ input.dateinput { width: 100%; max-width: 180px; }
   const I18N = {
     vi: {
       navHome: 'Tổng quan', navBills: 'Sale', navCash: 'Sổ đá', navStockIn: 'Hàng nhập',
-      navRecipes: 'Công thức', navDrain: 'Thoát hồ', navMenuSettings: 'Setting Menu', navSettings: 'Cài đặt', btnForceReload: '↻ Cập nhật bản mới',
+      navRecipes: 'Công thức', navDrain: 'Thoát hồ', navMenuSettings: 'Setting Menu', navSettings: 'Cài đặt',
       lblReportDate: 'Ngày xem báo cáo', btnNewBillHome: '＋ Tạo bill mới',
       lblOpeningCash: 'Tiền đầu ca', btnSaveOpeningCash: 'Lưu', lblEndingCash: 'Tiền cuối ca',
       btnSaveClosingCash: 'Tự động', btnEditCash: 'Sửa', lblDayOutList: 'Tổng OUT',
@@ -991,7 +991,7 @@ input.dateinput { width: 100%; max-width: 180px; }
     },
     en: {
       navHome: 'Overview', navBills: 'Sales Bills', navCash: 'Ice Log', navStockIn: 'Stock In',
-      navRecipes: 'Recipes', navDrain: 'Pool Drain', navMenuSettings: 'Setting Menu', navSettings: 'Settings', btnForceReload: '↻ Force update',
+      navRecipes: 'Recipes', navDrain: 'Pool Drain', navMenuSettings: 'Setting Menu', navSettings: 'Settings',
       lblReportDate: 'Report date', btnNewBillHome: '＋ New bill',
       lblOpeningCash: 'Opening cash', btnSaveOpeningCash: 'Save', lblEndingCash: 'Closing cash',
       btnSaveClosingCash: 'Auto', btnEditCash: 'Edit', lblDayOutList: 'Total OUT',
@@ -2204,9 +2204,6 @@ input.dateinput { width: 100%; max-width: 180px; }
       inp.click();
     }
     else if (act === 'exportCsv') exportCSV();
-    else if (act === 'forceReload') {
-      window.location.href = window.location.pathname + '?v=' + Date.now();
-    }
     else if (act === 'saveSettings') {
       db.settings.pool = Number(document.getElementById('poolPrice').value) || 0;
       db.settings.bbq = Number(document.getElementById('bbqPrice').value) || 0;
